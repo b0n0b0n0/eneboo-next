@@ -246,6 +246,7 @@ mkdir -p "$SHAREDIR/images" "$SHAREDIR/forms" "$SHAREDIR/tables" \
          "$SHAREDIR/reports" "$SHAREDIR/tmp" "$SHAREDIR/doc" "$SHAREDIR/packages"
 
 cp -f "$ROOT/src/fllite/images/icon"*.png "$SHAREDIR/images" 2>/dev/null
+cp -f "$ROOT/src/images/reports/"*.png "$SHAREDIR/images" 2>/dev/null
 cp -f "$ROOT/src/forms/"*.ui "$SHAREDIR/forms" 2>/dev/null
 cp -f "$ROOT/src/tables/"*.mtd "$SHAREDIR/tables" 2>/dev/null
 cp -f "$ROOT/src/translations/"*.ts "$SHAREDIR/translations" 2>/dev/null

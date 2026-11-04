@@ -105,6 +105,54 @@ static QString applyCommaSeparator(const QString &numStr)
   return (negative ? "-" : "") + grouped + fracPart;
 }
 
+/** Formats val per f's dataType/precision/commaSeparator/currency/blankZero
+    and sets f->text (+ negative-value color) accordingly. Shared between a
+    plain Field's own value (setValueFromData, below) and a CalcField's
+    aggregated result (FLKutCalcField::setCalculatedValue) - a sum/average
+    etc. is still, say, a Currency-typed value and should be formatted
+    exactly like any other one, not with the DataType switch's "no
+    formatting at all" default. Only meaningful for Integer/Float/Currency;
+    other types fall back to a plain decimal string. */
+static void formatNumericValue(FLKutField *f, double val)
+{
+  switch (f->fieldName_dataType) {
+    case FLKutField::Integer:
+      if (f->blankZero && fabs(val) < 0.5) {
+        f->text = QString::null;
+        return;
+      }
+      f->text = QString::number(qRound(val));
+      if (f->commaSeparator)
+        f->text = applyCommaSeparator(f->text);
+      applyNegativeColor(f, val);
+      break;
+
+    case FLKutField::Currency:
+      if (f->blankZero && fabs(val) < 0.01) {
+        f->text = QString::null;
+        return;
+      }
+      f->text = QString::number(val, 'f', 2);
+      if (f->commaSeparator)
+        f->text = applyCommaSeparator(f->text);
+      applyNegativeColor(f, val);
+      f->text += f->currency;
+      break;
+
+    case FLKutField::Float:
+    default:
+      if (f->blankZero && fabs(val) < 1e-7) {
+        f->text = QString::null;
+        return;
+      }
+      f->text = QString::number(val, 'f', f->precision);
+      if (f->commaSeparator)
+        f->text = applyCommaSeparator(f->text);
+      applyNegativeColor(f, val);
+      break;
+  }
+}
+
 void FLKutField::setValueFromData(const QString &rawIn)
 {
   QString raw = rawIn;
@@ -123,45 +171,11 @@ void FLKutField::setValueFromData(const QString &rawIn)
       break;
     }
 
-    case Integer: {
-      double val = raw.toDouble();
-      if (blankZero && fabs(val) < 0.5) {
-        text = QString::null;
-        break;
-      }
-      text = QString::number(qRound(val));
-      if (commaSeparator)
-        text = applyCommaSeparator(text);
-      applyNegativeColor(this, val);
+    case Integer:
+    case Float:
+    case Currency:
+      formatNumericValue(this, raw.toDouble());
       break;
-    }
-
-    case Float: {
-      double val = raw.toDouble();
-      if (blankZero && fabs(val) < 1e-7) {
-        text = QString::null;
-        break;
-      }
-      text = QString::number(val, 'f', precision);
-      if (commaSeparator)
-        text = applyCommaSeparator(text);
-      applyNegativeColor(this, val);
-      break;
-    }
-
-    case Currency: {
-      double val = raw.toDouble();
-      if (blankZero && fabs(val) < 0.01) {
-        text = QString::null;
-        break;
-      }
-      text = QString::number(val, 'f', 2);
-      if (commaSeparator)
-        text = applyCommaSeparator(text);
-      applyNegativeColor(this, val);
-      text += currency;
-      break;
-    }
 
     case Date: {
       if (raw.isEmpty()) {
@@ -244,23 +258,17 @@ void FLKutCalcField::setCalculatedValue()
     case Count:
       text = QString::number(runningValues.count());
       break;
-    case Sum: {
-      double v = sumOf(runningValues);
-      text = QString::number(v, 'f');
-      applyNegativeColor(this, v);
+    case Sum:
+      formatNumericValue(this, sumOf(runningValues));
       break;
-    }
-    case Average: {
-      double v = averageOf(runningValues);
-      text = QString::number(v, 'f');
-      applyNegativeColor(this, v);
+    case Average:
+      formatNumericValue(this, averageOf(runningValues));
       break;
-    }
     case Variance:
-      text = QString::number(varianceOf(runningValues), 'f');
+      formatNumericValue(this, varianceOf(runningValues));
       break;
     case StandardDeviation:
-      text = QString::number(stdDeviationOf(runningValues), 'f');
+      formatNumericValue(this, stdDeviationOf(runningValues));
       break;
     case NoOperation:
       text = lastStringValue;
