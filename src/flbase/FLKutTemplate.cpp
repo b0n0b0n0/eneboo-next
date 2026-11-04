@@ -5,10 +5,13 @@
  ***************************************************************************/
 
 #include "FLKutTemplate.h"
+#include "AQConfig.h"
 
 #include <qregexp.h>
 #include <qapplication.h>
 #include <qdatetime.h>
+#include <qdir.h>
+#include <qfileinfo.h>
 #include <math.h>
 
 // ---------------------------------------------------------------------------
@@ -452,6 +455,33 @@ void FLKutTemplate::parseChildren(const QDomElement &el, FLKutSection &sec)
       FLKutField *fd = new FLKutField();
       parseFieldAttributes(ce, *fd);
       sec.fields.append(fd);
+    } else if (tag == "Picture") {
+      FLKutPicture *pic = new FLKutPicture();
+      pic->x = ce.attribute("X").toInt();
+      pic->y = ce.attribute("Y").toInt();
+      pic->w = ce.attribute("Width").toInt();
+      pic->h = ce.attribute("Height").toInt();
+      if (ce.hasAttribute("BackgroundColor")) {
+        QString bg = ce.attribute("BackgroundColor");
+        if (bg.upper() == QString::fromLatin1("NOCOLOR"))
+          pic->transparent = true;
+        else
+          FLKutObject::setRGB(pic->backgroundColor, bg);
+      } else {
+        pic->transparent = true;
+      }
+      if (ce.hasAttribute("BorderWidth"))
+        pic->borderWidth = ce.attribute("BorderWidth").toInt();
+      if (ce.hasAttribute("KeepAspectRatio"))
+        pic->keepAspectRatio = ce.attribute("KeepAspectRatio").toInt() != 0;
+      // A relative Source (no leading '/') resolves against AQ_DATA/images,
+      // same as the rest of this engine's static assets - an absolute path
+      // is used as given.
+      QString src = ce.attribute("Source");
+      if (!src.isEmpty() && QFileInfo(src).isRelative())
+        src = AQ_DATA + QString::fromLatin1("/images/") + src;
+      pic->source = src;
+      sec.pictures.append(pic);
     }
   }
 }

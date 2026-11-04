@@ -23,6 +23,7 @@
 #include <qpainter.h>
 #include <qrect.h>
 #include <qdatetime.h>
+#include <qpixmap.h>
 
 /** Base geometry/appearance shared by every drawable .kut object. */
 class FLKutObject
@@ -268,6 +269,52 @@ public:
   void setSpecialValue(const QDate &reportDate, int pageNumber);
 };
 
+/** A fixed, data-independent image (e.g. a letterhead/logo graphic).
+    Not part of the original Kugar ".kut" schema - genuine Kugar templates
+    only ever get an image onto the page via a Field/CalculatedField of
+    DataType=Pixmap bound to a record, which is always per-row/dynamic.
+    <Picture Source="..."> is a deliberate small extension of this
+    from-scratch engine for static artwork that repeats on every page
+    (ReportHeader/PageHeader is the natural place for it), resolved and
+    cached by FLKutRenderer, which is why draw() takes the already-loaded
+    QPixmap rather than loading Source itself. */
+class FLKutPicture : public FLKutObject
+{
+public:
+  FLKutPicture() : keepAspectRatio(true), loaded_(false) {}
+
+  QString source;
+  bool keepAspectRatio;
+
+  void draw(QPainter &p) const {
+    drawBase(p);
+    if (!loaded_) {
+      // Loaded once per FLKutPicture instance (i.e. once per template
+      // parse, not once per page/draw call) and kept here for the life
+      // of the report, even though the same band - and so this same
+      // picture - is drawn again on every page.
+      pixmap_.load(source);
+      loaded_ = true;
+    }
+    if (pixmap_.isNull() || w <= 0 || h <= 0)
+      return;
+    if (!keepAspectRatio) {
+      p.drawPixmap(QRect(0, 0, w, h), pixmap_);
+      return;
+    }
+    double sx = (double)w / (double)pixmap_.width();
+    double sy = (double)h / (double)pixmap_.height();
+    double s = sx < sy ? sx : sy;
+    int dw = (int)(pixmap_.width() * s);
+    int dh = (int)(pixmap_.height() * s);
+    p.drawPixmap(QRect((w - dw) / 2, (h - dh) / 2, dw, dh), pixmap_);
+  }
+
+private:
+  mutable QPixmap pixmap_;
+  mutable bool loaded_;
+};
+
 /** One report band (ReportHeader, PageHeader, Detail, DetailHeader,
     DetailFooter, PageFooter, ReportFooter). */
 class FLKutSection
@@ -284,6 +331,7 @@ public:
     specials.setAutoDelete(true);
     fields.setAutoDelete(true);
     calcFields.setAutoDelete(true);
+    pictures.setAutoDelete(true);
   }
 
   int height;
@@ -300,10 +348,12 @@ public:
   QPtrList<FLKutSpecial> specials;
   QPtrList<FLKutField> fields;
   QPtrList<FLKutCalcField> calcFields;
+  QPtrList<FLKutPicture> pictures;
 
   bool exists() const {
     return height > 0 || !lines.isEmpty() || !labels.isEmpty() ||
-           !specials.isEmpty() || !fields.isEmpty() || !calcFields.isEmpty();
+           !specials.isEmpty() || !fields.isEmpty() || !calcFields.isEmpty() ||
+           !pictures.isEmpty();
   }
 
   /** Whether this band should be skipped for the given data record,
@@ -355,6 +405,13 @@ public:
   int draw(QPainter &p, int xoffset, int yoffset,
            const QDate &reportDate = QDate(), int pageNumber = 0) const {
     int newH = height;
+    QPtrListIterator<FLKutPicture> itPic(pictures);
+    for (FLKutPicture *pic; (pic = itPic.current()); ++itPic) {
+      p.save();
+      p.translate(xoffset + pic->x, yoffset + pic->y);
+      pic->draw(p);
+      p.restore();
+    }
     QPtrListIterator<FLKutLine> itLine(lines);
     for (FLKutLine *ln; (ln = itLine.current()); ++itLine) {
       p.save();
