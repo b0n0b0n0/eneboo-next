@@ -490,6 +490,8 @@ public:
     detailHeaders.setAutoDelete(true);
     details.setAutoDelete(true);
     detailFooters.setAutoDelete(true);
+    addOnHeaders.setAutoDelete(true);
+    addOnFooters.setAutoDelete(true);
   }
 
   int pageSize;        // QPrinter::PageSize
@@ -505,6 +507,11 @@ public:
   QPtrList<FLKutSection> detailHeaders;
   QPtrList<FLKutSection> details;
   QPtrList<FLKutSection> detailFooters;
+  /** Redraw-on-continuation-page variants of DetailHeader/DetailFooter,
+      shown instead of/alongside them when a group's rows span a page
+      break (see FLKutRenderer::drawAddOnHeaderNow/drawAddOnFooterNow). */
+  QPtrList<FLKutSection> addOnHeaders;
+  QPtrList<FLKutSection> addOnFooters;
 
   FLKutSection *findByLevel(QPtrList<FLKutSection> &list, int level) const {
     QPtrListIterator<FLKutSection> it(list);
@@ -522,6 +529,12 @@ public:
   }
   FLKutSection *findDetailFooter(int level) const {
     return findByLevel(const_cast<QPtrList<FLKutSection>&>(detailFooters), level);
+  }
+  FLKutSection *findAddOnHeader(int level) const {
+    return findByLevel(const_cast<QPtrList<FLKutSection>&>(addOnHeaders), level);
+  }
+  FLKutSection *findAddOnFooter(int level) const {
+    return findByLevel(const_cast<QPtrList<FLKutSection>&>(addOnFooters), level);
   }
 
   /** Page width/height in .kut units (78 units-per-inch reference). */

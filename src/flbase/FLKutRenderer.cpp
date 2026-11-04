@@ -89,7 +89,7 @@ void FLKutRenderer::drawFixedSection(FLKutSection &sec, bool isFirstPage, bool i
   currY_ += h;
 }
 
-void FLKutRenderer::startPage(bool isFirstPage)
+void FLKutRenderer::startPage(bool isFirstPage, int levelAddOn, const QDomElement &bindRecord)
 {
   currX_ = tpl_->leftMargin;
   currY_ = tpl_->topMargin;
@@ -100,6 +100,11 @@ void FLKutRenderer::startPage(bool isFirstPage)
 
   drawFixedSection(tpl_->reportHeader, isFirstPage, false);
   drawFixedSection(tpl_->pageHeader, isFirstPage, false);
+
+  if (!isFirstPage && levelAddOn >= 0) {
+    for (int l = 0; l <= levelAddOn; ++l)
+      drawAddOnHeaderNow(l, bindRecord);
+  }
 }
 
 void FLKutRenderer::endPage()
@@ -110,11 +115,11 @@ void FLKutRenderer::endPage()
   drawFixedSection(tpl_->pageFooter, false, true);
 }
 
-void FLKutRenderer::newPage()
+void FLKutRenderer::newPage(int levelAddOn, const QDomElement &bindRecord)
 {
   // Close out the current page's footer, then start a fresh one.
   drawFixedSection(tpl_->pageFooter, false, false);
-  startPage(false);
+  startPage(false, levelAddOn, bindRecord);
 }
 
 bool FLKutRenderer::canDrawDetailHeader(int level, FLKutSection *dHeader, FLKutSection *detail)
@@ -228,7 +233,48 @@ void FLKutRenderer::setDetailFieldValues(FLKutSection &detail, const QDomElement
   }
 }
 
-void FLKutRenderer::drawDetailFooterNow(int level, FLKutSection *dFooter)
+void FLKutRenderer::drawAddOnHeaderNow(int level, const QDomElement &record)
+{
+  FLKutSection *aHeader = tpl_->findAddOnHeader(level);
+  if (!aHeader || !aHeader->mustBeDrawed(record))
+    return;
+  setDetailFieldValues(*aHeader, record);
+  drawSectionAt(*aHeader, currX_, currY_);
+  currY_ += aHeader->dynamicHeight(*painter_);
+}
+
+void FLKutRenderer::drawAddOnFooterNow(int level)
+{
+  FLKutSection *aFooter = tpl_->findAddOnFooter(level);
+  if (!aFooter)
+    return;
+  FLKutSection *dFooter = tpl_->findDetailFooter(level);
+  QPtrListIterator<FLKutCalcField> it(aFooter->calcFields);
+  for (FLKutCalcField *acf; (acf = it.current()); ++it) {
+    FLKutCalcField *src = 0;
+    if (dFooter) {
+      QPtrListIterator<FLKutCalcField> its(dFooter->calcFields);
+      for (FLKutCalcField *c; (c = its.current()); ++its) {
+        if (c->fieldName == acf->fieldName) {
+          src = c;
+          break;
+        }
+      }
+    }
+    // Mirror the DetailFooter calc field's current running total rather
+    // than resetting/consuming it - the group isn't finished, so its own
+    // accumulator still needs every value for the real DetailFooter later.
+    if (src) {
+      acf->runningValues = src->runningValues;
+      acf->lastStringValue = src->lastStringValue;
+    }
+    acf->setCalculatedValue();
+  }
+  drawSectionAt(*aFooter, currX_, currY_);
+  currY_ += aFooter->dynamicHeight(*painter_);
+}
+
+void FLKutRenderer::drawDetailFooterNow(int level, FLKutSection *dFooter, const QDomElement &boundRecord)
 {
   if (!dFooter)
     return;
@@ -237,8 +283,11 @@ void FLKutRenderer::drawDetailFooterNow(int level, FLKutSection *dFooter)
     cf->setCalculatedValue();
 
   int need = dFooter->dynamicHeight(*painter_);
-  if (currY_ + need > currHeight_)
+  if (currY_ + need > currHeight_) {
     newPage();
+    for (int l = 0; l <= level; ++l)
+      drawAddOnHeaderNow(l, boundRecord);
+  }
 
   drawSectionAt(*dFooter, currX_, currY_);
   currY_ += dFooter->dynamicHeight(*painter_);
@@ -250,27 +299,41 @@ void FLKutRenderer::drawDetail(int level, uint &currRecord, int initRow, int ini
   FLKutSection *dHeader = tpl_->findDetailHeader(level);
   FLKutSection *dFooter = tpl_->findDetailFooter(level);
 
+  // Kugar's own engine (MReportEngine::drawDetailHeader) binds this
+  // band's Fields/CalcFields to the first record of the group it is
+  // about to introduce - this is where header-style per-document data
+  // (e.g. an albaran's client/number/date) actually lives, as opposed
+  // to ReportHeader/PageHeader which are never bound to any record. It
+  // then keeps using this SAME first record for every AddOnHeader
+  // redraw of this group on every later page, however many page breaks
+  // happen while processing it - so this is captured once, here, not
+  // re-fetched per row. rowAt() on an out-of-range index safely yields a
+  // null element, so mustBeDrawed()/field lookups on it just resolve to
+  // "true"/empty, matching the original engine.
+  QDomElement firstRecord = rowAt(currRecord);
+
   if (dHeader) {
-    if (!canDrawDetailHeader(level, dHeader, detail))
-      newPage();
-    // Kugar's own engine (MReportEngine::drawDetailHeader) binds this
-    // band's Fields/CalcFields to the first record of the group it is
-    // about to introduce - this is where header-style per-document data
-    // (e.g. an albaran's client/number/date) actually lives, as opposed
-    // to ReportHeader/PageHeader which are never bound to any record.
-    // currRecord is that first record's index; rowAt() on an out-of-range
-    // index safely yields a null element, so mustBeDrawed()/field lookups
-    // on it just resolve to "true"/empty, matching the original engine.
-    QDomElement firstRecord = rowAt(currRecord);
-    if (dHeader->mustBeDrawed(firstRecord)) {
-      setDetailFieldValues(*dHeader, firstRecord);
-      drawSectionAt(*dHeader, currX_, currY_);
-      currY_ += dHeader->dynamicHeight(*painter_);
+    bool brokeForHeader = false;
+    if (!canDrawDetailHeader(level, dHeader, detail)) {
+      if (level > 0)
+        drawAddOnFooterNow(level - 1);
+      newPage(level, firstRecord);
+      brokeForHeader = true;
+    }
+    // If we just broke to a new page and this level has its own
+    // AddOnHeader, newPage()/startPage() already redrew it above -
+    // drawing the normal DetailHeader too would show it twice.
+    if (!(brokeForHeader && tpl_->findAddOnHeader(level))) {
+      if (dHeader->mustBeDrawed(firstRecord)) {
+        setDetailFieldValues(*dHeader, firstRecord);
+        drawSectionAt(*dHeader, currX_, currY_);
+        currY_ += dHeader->dynamicHeight(*painter_);
+      }
     }
   }
 
   if (!detail) {
-    drawDetailFooterNow(level, dFooter);
+    drawDetailFooterNow(level, dFooter, firstRecord);
     return;
   }
 
@@ -281,6 +344,13 @@ void FLKutRenderer::drawDetail(int level, uint &currRecord, int initRow, int ini
     currY_ = tpl_->topMargin + detail->height * (initRow > 0 ? initRow - 1 : 0);
   }
 
+  // Counts loop iterations (same-level rows drawn or sub-levels
+  // recursed into) across this whole drawDetail() call, page breaks
+  // included - never reset. Tells the page-break branch below whether
+  // this group has shown anything of its own yet: if not, a row that
+  // doesn't fit means the group as a whole hasn't started, so it's the
+  // PARENT's continuation that needs closing, not this (empty) one.
+  int loops = 0;
   int currLevel = level;
   while (currRecord < totalRows_ && currLevel >= level) {
     QDomElement record = rowAt(currRecord);
@@ -289,8 +359,13 @@ void FLKutRenderer::drawDetail(int level, uint &currRecord, int initRow, int ini
     if (recLevel == level) {
       feedAccumulators(level, record);
 
-      if (!canDrawDetail(level, currRecord))
-        newPage();
+      if (!canDrawDetail(level, currRecord)) {
+        if (loops)
+          drawAddOnFooterNow(level);
+        else if (level > 0)
+          drawAddOnFooterNow(level - 1);
+        newPage(level, firstRecord);
+      }
 
       if (detail->mustBeDrawed(record)) {
         setDetailFieldValues(*detail, record);
@@ -309,13 +384,14 @@ void FLKutRenderer::drawDetail(int level, uint &currRecord, int initRow, int ini
     } else {
       break;
     }
+    ++loops;
 
     currLevel = (currRecord < totalRows_)
                   ? (rowAt(currRecord).hasAttribute("level") ? rowAt(currRecord).attribute("level").toInt() : 0)
                   : -1;
   }
 
-  drawDetailFooterNow(level, dFooter);
+  drawDetailFooterNow(level, dFooter, firstRecord);
   if (dFooter && dFooter->newPage && currRecord < totalRows_)
     newPage();
 }

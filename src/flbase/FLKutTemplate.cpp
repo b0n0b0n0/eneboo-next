@@ -595,8 +595,17 @@ bool FLKutTemplate::parse(const QDomDocument &doc)
       float cols = (float)s->cols;
       s->width = (int)ceil((pw - leftMargin - rightMargin) / cols);
       details.append(s);
+    } else if (tag == "AddOnHeader") {
+      FLKutSection *s = new FLKutSection();
+      parseDetailAttributes(ce, *s);
+      s->width = pw - leftMargin - rightMargin;
+      addOnHeaders.append(s);
+    } else if (tag == "AddOnFooter") {
+      FLKutSection *s = new FLKutSection();
+      parseDetailAttributes(ce, *s);
+      s->width = pw - leftMargin - rightMargin;
+      addOnFooters.append(s);
     }
-    // AddOnHeader/AddOnFooter: intentionally not supported (see spec).
   }
 
   return true;

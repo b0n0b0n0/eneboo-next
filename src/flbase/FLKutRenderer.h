@@ -57,9 +57,15 @@ private:
 
   QDomElement rowAt(uint i) const;
 
-  void startPage(bool isFirstPage);
+  /** levelAddOn >= 0 (only possible when !isFirstPage) means this page
+      opened mid-group: redraws the AddOnHeader, if any, for every level
+      from 0 up to levelAddOn, bound to bindRecord - matches Kugar's
+      MReportEngine::startPage() redrawing "still open" group headers on
+      a continuation page. */
+  void startPage(bool isFirstPage, int levelAddOn = -1,
+                 const QDomElement &bindRecord = QDomElement());
   void endPage();
-  void newPage();
+  void newPage(int levelAddOn = -1, const QDomElement &bindRecord = QDomElement());
 
   void drawSectionAt(FLKutSection &sec, int xoffset, int yoffset);
 
@@ -73,7 +79,16 @@ private:
   void resetLevelAccumulators(int level);
   void feedAccumulators(int level, const QDomElement &record);
   void setDetailFieldValues(FLKutSection &detail, const QDomElement &record);
-  void drawDetailFooterNow(int level, FLKutSection *dFooter);
+  void drawDetailFooterNow(int level, FLKutSection *dFooter, const QDomElement &boundRecord);
+
+  /** Redraws this level's AddOnHeader (continuation of DetailHeader),
+      bound to the group's first record - a no-op if none is defined. */
+  void drawAddOnHeaderNow(int level, const QDomElement &record);
+  /** Redraws this level's AddOnFooter (a running "continues on next
+      page" subtotal) - a no-op if none is defined. Its CalcFields mirror
+      the matching (by field name) DetailFooter calc field's current
+      running total without resetting it, since the group isn't done. */
+  void drawAddOnFooterNow(int level);
 
   void drawDetail(int level, uint &currRecord, int initRow, int initCol);
 };
