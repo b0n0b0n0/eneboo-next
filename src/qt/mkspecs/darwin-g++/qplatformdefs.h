@@ -79,7 +79,13 @@
 #define QT_SNPRINTF		::snprintf
 #define QT_VSNPRINTF		::vsnprintf
 
-#define QT_AOUT_UNDERSCORE
-
+// NOTE: unlike the BSD mkspecs this file was derived from, Darwin's dlsym()
+// already prepends the leading underscore to Mach-O C symbol names itself,
+// so QT_AOUT_UNDERSCORE must NOT be defined here. Defining it made
+// QLibraryPrivate::resolveSymbol() look up "_ucm_instantiate" instead of
+// "ucm_instantiate", which dlsym always resolved to NULL -- silently
+// breaking every Qt plugin (SQL drivers, styles, etc.) while qmake's own
+// byte-level plugin *verification* (qt_unix_query(), which never calls
+// dlsym) kept passing, since it is independent of this bug.
 
 #endif // QPLATFORMDEFS_H
