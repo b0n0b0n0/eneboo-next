@@ -1,6 +1,7 @@
 *.o
 *~
 *.cache
+.DS_Store
 .moc
 .obj
 Makefile
@@ -27,6 +28,7 @@ bin
 /abanq-build
 /*-build-*
 /src/qt/include
+/src/qt/share
 /src/qt/tools/designer/designer
 /src/qt/tools/designer
 /src/qt/tools/linguist/linguist/about.*

@@ -44,7 +44,7 @@ done
 say() { echo; echo "==> $*"; }
 
 # ---------------------------------------------------------------------------
-say "1/5  Checking host dependencies"
+say "1/6  Checking host dependencies"
 # ---------------------------------------------------------------------------
 MISSING=0
 
@@ -81,7 +81,7 @@ if [ "$MISSING" = "1" ]; then
 fi
 
 # ---------------------------------------------------------------------------
-say "2/5  Bootstrapping qmake + the bundled Qt 3.3.8 (X11)"
+say "2/6  Bootstrapping qmake + the bundled Qt 3.3.8 (X11)"
 # ---------------------------------------------------------------------------
 if [ "$FORCE" = "1" ] && [ -x "$QTDIR/bin/qmake" ]; then
   echo "--> --force: removing previous Qt/qmake build"
@@ -114,7 +114,7 @@ fi
 echo "    Qt build: OK"
 
 # ---------------------------------------------------------------------------
-say "3/5  Generating project settings (settings.pro, AQConfig.{h,cpp})"
+say "3/6  Generating project settings (settings.pro, AQConfig.{h,cpp})"
 # ---------------------------------------------------------------------------
 if [ -f "$ROOT/settings.pro" ] && [ "$FORCE" != "1" ]; then
   echo "    settings.pro already exists -- skipping (pass --force to regenerate)"
@@ -217,7 +217,7 @@ CEOF
 fi
 
 # ---------------------------------------------------------------------------
-say "4/5  Building Eneboo (flbase, flmail, advance, plugins, ...)"
+say "4/6  Building Eneboo (flbase, flmail, advance, plugins, ...)"
 # ---------------------------------------------------------------------------
 export QTDIR
 export PATH="$QTDIR/bin:$PATH"
@@ -229,7 +229,34 @@ if [ ! -x "$QTDIR/bin/eneboo" ]; then
 fi
 
 # ---------------------------------------------------------------------------
-say "5/5  Done"
+say "5/6  Installing runtime resources (share/eneboo)"
+# ---------------------------------------------------------------------------
+# AQConfig::init() (above) points aqData at "<exe dir>/../share/eneboo" --
+# i.e. $QTDIR/share/eneboo, since the eneboo binary lives in $QTDIR/bin.
+# This is where FLManager::createSystemTable() reads each system table's
+# .mtd definition (flfiles, flserial, flsettings, ...) from at first
+# connect; without it present, those tables are silently never created
+# (no error -- FL_DEBUG is off in this release build) and every later
+# query against them fails with "relation ... does not exist" forever.
+# build.sh does this same copy at the end of a normal build; our script
+# needs to do it too since it doesn't go through build.sh.
+SHAREDIR="$QTDIR/share/eneboo"
+mkdir -p "$SHAREDIR/images" "$SHAREDIR/forms" "$SHAREDIR/tables" \
+         "$SHAREDIR/translations" "$SHAREDIR/scripts" "$SHAREDIR/queries" \
+         "$SHAREDIR/reports" "$SHAREDIR/tmp" "$SHAREDIR/doc" "$SHAREDIR/packages"
+
+cp -f "$ROOT/src/fllite/images/icon"*.png "$SHAREDIR/images" 2>/dev/null
+cp -f "$ROOT/src/forms/"*.ui "$SHAREDIR/forms" 2>/dev/null
+cp -f "$ROOT/src/tables/"*.mtd "$SHAREDIR/tables" 2>/dev/null
+cp -f "$ROOT/src/translations/"*.ts "$SHAREDIR/translations" 2>/dev/null
+cp -f "$ROOT/src/scripts/"*.qs "$SHAREDIR/scripts" 2>/dev/null
+cp -f "$ROOT/src/docs/"*.html "$SHAREDIR/doc" 2>/dev/null
+cp -f "$ROOT/src/"*.xml "$SHAREDIR" 2>/dev/null
+cp -f "$ROOT/src/"*.xpm "$SHAREDIR" 2>/dev/null
+echo "    Installed $(ls "$SHAREDIR/tables" | wc -l | tr -d ' ') table definitions, $(ls "$SHAREDIR/forms" | wc -l | tr -d ' ') forms, $(ls "$SHAREDIR/scripts" | wc -l | tr -d ' ') scripts"
+
+# ---------------------------------------------------------------------------
+say "6/6  Done"
 # ---------------------------------------------------------------------------
 echo "    Executable: $QTDIR/bin/eneboo"
 echo "    Libraries:  $QTDIR/lib/"
