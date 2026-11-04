@@ -278,8 +278,12 @@ void FLKutCalcField::setCalculatedValue()
       text = lastStringValue;
       break;
     case CallFunction:
-      // Calling back into the QSA scripting engine is not implemented;
-      // leave any previously-set text (usually empty) untouched.
+      // Calling back into the QSA scripting engine is not implemented.
+      // Leaving the design-time placeholder (e.g. '[lineasfacturascli.pvptotal]')
+      // makes it bleed through as garbled/truncated text once laid out (it's
+      // often right-aligned in a box too narrow for the raw placeholder), so
+      // show blank instead until real CallFunction support exists.
+      text = QString::null;
       break;
   }
 }

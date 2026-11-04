@@ -229,6 +229,11 @@ void FLKutRenderer::setDetailFieldValues(FLKutSection &detail, const QDomElement
   for (FLKutCalcField *cf; (cf = itc.current()); ++itc) {
     if (cf->calculationType == FLKutCalcField::NoOperation) {
       cf->text = record.hasAttribute(cf->fieldName) ? record.attribute(cf->fieldName) : QString::null;
+    } else if (cf->calculationType == FLKutCalcField::CallFunction) {
+      // Same as FLKutCalcField::setCalculatedValue(): QSA callbacks aren't
+      // implemented, so blank it instead of leaving the design-time
+      // placeholder (e.g. '[empresa.logo]') visible as literal text.
+      cf->text = QString::null;
     }
   }
 }
@@ -451,6 +456,16 @@ bool FLKutRenderer::renderToPdf(const QString &pdfFilePath, int initRow, int ini
   painter_->end();
 
   bool ok = true;
+  // Ghostscript's pdfwrite device defaults the OUTPUT page to its own
+  // built-in media (Letter) unless told otherwise. Our PostScript content
+  // is generated for the template's real page size (A4 etc, via
+  // printer_->setPageSize()/setOrientation() above); without pinning the
+  // output media to match, gs silently writes a Letter-sized PDF, which is
+  // shorter than A4 and clips the top of every page's content.
+  const double ptsPerPx78 = 72.0 / 78.0;
+  QString widthPts = QString::number(pageWidth_ * ptsPerPx78, 'f', 2);
+  QString heightPts = QString::number(pageHeight_ * ptsPerPx78, 'f', 2);
+
   QStringList args;
   args << QString::fromLatin1("-q")
        << QString::fromLatin1("-dBATCH")
@@ -458,6 +473,10 @@ bool FLKutRenderer::renderToPdf(const QString &pdfFilePath, int initRow, int ini
        << QString::fromLatin1("-dSAFER")
        << QString::fromLatin1("-sDEVICE=pdfwrite")
        << QString::fromLatin1("-dCompatibilityLevel=1.4")
+       << QString::fromLatin1("-dFIXEDMEDIA")
+       << QString::fromLatin1("-dAutoRotatePages=/None")
+       << (QString::fromLatin1("-dDEVICEWIDTHPOINTS=") + widthPts)
+       << (QString::fromLatin1("-dDEVICEHEIGHTPOINTS=") + heightPts)
        << (QString::fromLatin1("-sOutputFile=") + pdfFilePath)
        << tmpPs;
 
