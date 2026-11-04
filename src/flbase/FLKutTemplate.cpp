@@ -213,8 +213,12 @@ void FLKutField::setValueFromData(const QString &rawIn)
       break;
 
     case Codbar:
-      // Barcode rendering is not implemented; show the raw value as text.
-      text = raw;
+      // Real barcode rendering is not implemented. Printing the raw value
+      // as plain text makes it unreadable noise (these fields are usually
+      // sized/positioned for a graphical barcode, not text) and in real
+      // templates they often overlap neighbouring fields. Leave it blank
+      // rather than show garbled text.
+      text = QString::null;
       break;
   }
 }
