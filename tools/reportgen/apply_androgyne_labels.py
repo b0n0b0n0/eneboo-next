@@ -108,7 +108,16 @@ def main():
             el.set('KeepAspectRatio', '0')
             el.set('Source', img_fname)
 
-        out_bytes = ET.tostring(root, encoding='unicode').encode(enc)
+        # ElementTree strips the XML declaration and DOCTYPE on round-trip.
+        # The FL module importer appears to use that DOCTYPE line as part of
+        # how it recognizes/classifies a .kut file (the first time this
+        # script dropped it, the module manager silently stopped picking up
+        # changes to this file even though it reported no error) - put it
+        # back, matching every other untouched sibling .kut in this module.
+        enc_label = {'iso-8859-1': 'ISO-8859-1', 'utf-8': 'UTF-8'}[enc]
+        header = (f"<?xml version = '1.0' encoding = '{enc_label}'?>\n"
+                  f"<!DOCTYPE KugarTemplate SYSTEM \"kugartemplate.dtd\">\n")
+        out_bytes = (header + ET.tostring(root, encoding='unicode')).encode(enc)
         with open(os.path.join(REPO_DIR, fname), 'wb') as f:
             f.write(out_bytes)
         if os.path.exists(PROD_DIR):

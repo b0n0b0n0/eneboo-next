@@ -1,3 +1,5 @@
+<?xml version = '1.0' encoding = 'ISO-8859-1'?>
+<!DOCTYPE KugarTemplate SYSTEM "kugartemplate.dtd">
 <KugarTemplate BottomMargin="50" LeftMargin="30" PageOrientation="0" PageSize="0" RightMargin="30" TopMargin="50">
 	<Detail Height="0" Level="0" />
 	<PageHeader Height="0" PrintFrequency="1">
