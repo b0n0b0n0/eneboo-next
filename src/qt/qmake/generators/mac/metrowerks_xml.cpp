@@ -618,7 +618,11 @@ MetrowerksMakefileGenerator::findTemplate(const QString &file)
 bool
 MetrowerksMakefileGenerator::createFork(const QString &f)
 {
-#if !defined(QWS) && defined(Q_OS_MACX)
+/* FSpCreateResFile and the classic Carbon File Manager APIs below were
+   removed from the macOS SDK long ago; this dead CodeWarrior-era resource
+   fork helper is disabled rather than ported, since qmake's -t mwerks
+   (CodeWarrior project) generator is not used by this build. */
+#if !defined(QWS) && defined(Q_OS_MACX) && defined(QT_MWERKS_LEGACY_FILEMGR)
     FSRef fref;
     FSSpec fileSpec;
     if(QFile::exists(f)) {
@@ -661,7 +665,9 @@ MetrowerksMakefileGenerator::fixifyToMacPath(QString &p, QString &v, bool )
     static QString st_volume;
     if(st_volume.isEmpty()) {
 	st_volume = var("QMAKE_VOLUMENAME");
-#if !defined(QWS) && defined(Q_OS_MACX)
+	/* PBHGetVInfoSync is the same removed classic Carbon File Manager
+	   API disabled above; same reasoning applies. */
+#if !defined(QWS) && defined(Q_OS_MACX) && defined(QT_MWERKS_LEGACY_FILEMGR)
 	if(st_volume.isEmpty()) {
 	    uchar foo[512];
 	    HVolumeParam pb;

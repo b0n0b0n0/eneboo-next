@@ -1,0 +1,473 @@
+/***************************************************************************
+ FLKutTemplate.h
+ -------------------
+ Independent reimplementation of the Kugar ".kut" report template object
+ model and XML parser. Does not use or link against anything in
+ src/kugar/ - reports render straight to PDF (see FLKutRenderer) instead
+ of through Kugar's interactive MReportViewer widget.
+
+ Schema and semantics follow the same KugarTemplate XML format the
+ original Kugar-based reports already use, so existing ".kut" templates
+ keep working unmodified.
+ ***************************************************************************/
+
+#ifndef FLKUTTEMPLATE_H
+#define FLKUTTEMPLATE_H
+
+#include <qstring.h>
+#include <qcolor.h>
+#include <qfont.h>
+#include <qptrlist.h>
+#include <qvaluelist.h>
+#include <qdom.h>
+#include <qpainter.h>
+#include <qrect.h>
+
+/** Base geometry/appearance shared by every drawable .kut object. */
+class FLKutObject
+{
+public:
+  FLKutObject() :
+    x(0), y(0), w(0), h(0),
+    backgroundColor(Qt::white), transparent(false),
+    foregroundColor(Qt::black),
+    borderColor(Qt::black), borderWidth(0), borderStyle(1), borderRadius(0),
+    fontFamily(QString::fromLatin1("Helvetica")), fontSize(10.0),
+    fontWeight(QFont::Normal), fontItalic(false), objectId(0)
+  {}
+  virtual ~FLKutObject() {}
+
+  int x, y, w, h;
+  QColor backgroundColor;
+  bool transparent;
+  QColor foregroundColor;
+  QColor borderColor;
+  int borderWidth;
+  int borderStyle;  // Qt::PenStyle
+  int borderRadius;
+  QString fontFamily;
+  double fontSize;
+  int fontWeight;
+  bool fontItalic;
+  int objectId;
+
+  QFont makeFont() const {
+    QFont f(fontFamily, (int)fontSize, fontWeight, fontItalic);
+    return f;
+  }
+
+  /** Fills the background (unless transparent) and strokes the border, in a
+      painter already translated so (0,0) is this object's top-left. */
+  void drawBase(QPainter &p) const {
+    if (!transparent)
+      p.fillRect(0, 0, w, h, backgroundColor);
+    if (borderWidth > 0 && borderStyle != Qt::NoPen) {
+      QPen pen(borderColor, borderWidth, (Qt::PenStyle)borderStyle);
+      p.setPen(pen);
+      p.setBrush(Qt::NoBrush);
+      if (borderRadius > 0)
+        p.drawRoundRect(0, 0, w, h, borderRadius, borderRadius);
+      else
+        p.drawRect(0, 0, w, h);
+    }
+  }
+
+  static void setRGB(QColor &c, const QString &rgb) {
+    if (rgb.isEmpty())
+      return;
+    if (rgb.upper() == QString::fromLatin1("NOCOLOR"))
+      return;
+    int p1 = rgb.find(',');
+    int p2 = rgb.findRev(',');
+    if (p1 < 0 || p2 <= p1)
+      return;
+    int r = rgb.left(p1).toInt();
+    int g = rgb.mid(p1 + 1, p2 - p1 - 1).toInt();
+    int b = rgb.mid(p2 + 1).toInt();
+    c.setRgb(r, g, b);
+  }
+};
+
+class FLKutLine : public FLKutObject
+{
+public:
+  FLKutLine() : x2(0), y2(0), color(Qt::black), width(0), style(1) {}
+  int x2, y2;
+  QColor color;
+  int width;
+  int style;
+
+  void draw(QPainter &p) const {
+    QPen pen(color, width, (Qt::PenStyle)style);
+    p.setPen(pen);
+    p.drawLine(0, 0, x2 - x, y2 - y);
+  }
+};
+
+class FLKutLabel : public FLKutObject
+{
+public:
+  enum HAlignment { HLeft = 0, HCenter = 1, HRight = 2 };
+  enum VAlignment { VTop = 0, VMiddle = 1, VBottom = 2 };
+
+  FLKutLabel() :
+    hAlignment(HLeft), vAlignment(VTop), wordWrap(false),
+    changeHeight(false), drawAtBottom(false), adjustFontSize(false)
+  {}
+  virtual ~FLKutLabel() {}
+
+  QString text;
+  int hAlignment;
+  int vAlignment;
+  bool wordWrap;
+  bool changeHeight;
+  bool drawAtBottom;
+  bool adjustFontSize;
+
+  int textFlags() const {
+    int tf = 0;
+    switch (hAlignment) {
+      case HCenter: tf |= Qt::AlignHCenter; break;
+      case HRight:  tf |= Qt::AlignRight;   break;
+      default:      tf |= Qt::AlignLeft;    break;
+    }
+    switch (vAlignment) {
+      case VMiddle: tf |= Qt::AlignVCenter; break;
+      case VBottom: tf |= Qt::AlignBottom;  break;
+      default:      tf |= Qt::AlignTop;     break;
+    }
+    if (wordWrap)
+      tf |= Qt::WordBreak;
+    return tf;
+  }
+
+  /** Extra height needed for word-wrapped/changeHeight text beyond the
+      declared h, or 0 if none. */
+  virtual int calcHeight(QPainter &p) const {
+    if (!changeHeight)
+      return 0;
+    p.setFont(makeFont());
+    QRect br = p.boundingRect(0, 0, w, h, textFlags(), text);
+    return (br.height() > h) ? br.height() : 0;
+  }
+
+  /** Draws this label at the current painter translation; returns the
+      modified height if changeHeight grew it, else 0. */
+  virtual int draw(QPainter &p) const {
+    int modHeight = 0;
+    int drawH = h;
+    QFont f(makeFont());
+    if (adjustFontSize && !wordWrap && !changeHeight) {
+      p.setFont(f);
+      int tw = p.fontMetrics().width(text);
+      if (tw > w && tw > 0) {
+        double factor = (double)w / (double)tw;
+        f.setPointSizeFloat(f.pointSizeFloat() * factor);
+      }
+    }
+    if (changeHeight) {
+      p.setFont(f);
+      QRect br = p.boundingRect(0, 0, w, drawH, textFlags(), text);
+      if (br.height() > drawH) {
+        drawH = br.height();
+        modHeight = drawH;
+      }
+    }
+    drawBase(p);
+    p.setFont(f);
+    p.setPen(foregroundColor);
+    p.drawText(0, 0, w, drawH, textFlags(), text);
+    return modHeight;
+  }
+};
+
+class FLKutField : public FLKutLabel
+{
+public:
+  enum DataType {
+    String = 0, Integer = 1, Float = 2, Date = 3,
+    Currency = 4, Pixmap = 5, Codbar = 6, Bool = 7
+  };
+
+  FLKutField() :
+    fieldName_dataType(String), dateFormat(9), precision(2),
+    currency(8364), commaSeparator(false), blankZero(false),
+    negValueColor(Qt::red)
+  {}
+
+  QString fieldName;
+  int fieldName_dataType;  // DataType
+  int dateFormat;
+  int precision;
+  QChar currency;
+  bool commaSeparator;
+  bool blankZero;
+  QColor negValueColor;
+
+  /** Formats a raw (string) data value per this field's DataType and sets
+      text + foreground color (negative-value coloring) accordingly. */
+  void setValueFromData(const QString &raw);
+};
+
+class FLKutCalcField : public FLKutField
+{
+public:
+  enum CalculationType {
+    Count = 0, Sum = 1, Average = 2, Variance = 3,
+    StandardDeviation = 4, NoOperation = 5, CallFunction = 6
+  };
+
+  FLKutCalcField() : calculationType(NoOperation), drawAtHeader(false),
+    fromGrandTotal(false), sectionIndex(-1) {}
+
+  int calculationType;
+  bool drawAtHeader;
+  bool fromGrandTotal;
+  int sectionIndex;
+  QString functionName;
+
+  /** Running accumulator for this calc field's current group/report scope.
+      Reset with resetAccumulator() at the start of each level cycle (or
+      once for the report-wide grand total); fed one value per matching
+      data row via accumulate()/accumulateString(); consumed by
+      setCalculatedValue() when the owning band is drawn. */
+  QValueList<double> runningValues;
+  QString lastStringValue;
+
+  void resetAccumulator() {
+    runningValues.clear();
+    lastStringValue = QString::null;
+  }
+  void accumulate(double v) {
+    runningValues.append(v);
+  }
+  void accumulateString(const QString &s) {
+    lastStringValue = s;
+  }
+
+  /** Formats the current runningValues/lastStringValue per
+      calculationType and sets text/foreground accordingly. */
+  void setCalculatedValue();
+};
+
+class FLKutSpecial : public FLKutLabel
+{
+public:
+  enum SpecialType { SpecDate = 0, SpecPageNumber = 1 };
+
+  FLKutSpecial() : specialType(SpecDate), dateFormat(9) {}
+
+  int specialType;
+  int dateFormat;
+};
+
+/** One report band (ReportHeader, PageHeader, Detail, DetailHeader,
+    DetailFooter, PageFooter, ReportFooter). */
+class FLKutSection
+{
+public:
+  enum PrintFrequency { FirstPage = 0, EveryPage = 1, LastPage = 2 };
+
+  FLKutSection() :
+    height(1), width(584), level(-1), printFrequency(EveryPage),
+    newPage(false), placeAtBottom(false), cols(1)
+  {
+    lines.setAutoDelete(true);
+    labels.setAutoDelete(true);
+    specials.setAutoDelete(true);
+    fields.setAutoDelete(true);
+    calcFields.setAutoDelete(true);
+  }
+
+  int height;
+  int width;
+  int level;
+  int printFrequency;
+  QString drawIf;
+  bool newPage;
+  bool placeAtBottom;
+  int cols;
+
+  QPtrList<FLKutLine> lines;
+  QPtrList<FLKutLabel> labels;
+  QPtrList<FLKutSpecial> specials;
+  QPtrList<FLKutField> fields;
+  QPtrList<FLKutCalcField> calcFields;
+
+  bool exists() const {
+    return height > 0 || !lines.isEmpty() || !labels.isEmpty() ||
+           !specials.isEmpty() || !fields.isEmpty() || !calcFields.isEmpty();
+  }
+
+  /** Whether this band should be skipped for the given data record,
+      per its DrawIf attribute. */
+  bool mustBeDrawed(const QDomElement &record) const {
+    if (drawIf.isEmpty())
+      return true;
+    QString value = record.attribute(drawIf);
+    if (value.isEmpty() || value == QString::fromLatin1("false"))
+      return false;
+    bool ok = true;
+    float f = value.toFloat(&ok);
+    if (ok && f == 0)
+      return false;
+    return true;
+  }
+
+  /** Effective height considering any dynamic (word-wrap/changeHeight)
+      growth of its labels/fields/calc fields. */
+  int dynamicHeight(QPainter &p) const {
+    int newH = height;
+    QPtrListIterator<FLKutLabel> itl(labels);
+    for (FLKutLabel *l; (l = itl.current()); ++itl) {
+      int mh = l->calcHeight(p);
+      if (mh && l->y + mh > newH)
+        newH = l->y + mh;
+    }
+    QPtrListIterator<FLKutField> itf(fields);
+    for (FLKutField *f; (f = itf.current()); ++itf) {
+      int mh = f->calcHeight(p);
+      if (mh && f->y + mh > newH)
+        newH = f->y + mh;
+    }
+    QPtrListIterator<FLKutCalcField> itc(calcFields);
+    for (FLKutCalcField *c; (c = itc.current()); ++itc) {
+      if (c->drawAtHeader)
+        continue;
+      int mh = c->calcHeight(p);
+      if (mh && c->y + mh > newH)
+        newH = c->y + mh;
+    }
+    return newH;
+  }
+
+  /** Draws every object in this band at the given page offset. Returns
+      the (possibly grown) effective height used. */
+  int draw(QPainter &p, int xoffset, int yoffset) const {
+    int newH = height;
+    QPtrListIterator<FLKutLine> itLine(lines);
+    for (FLKutLine *ln; (ln = itLine.current()); ++itLine) {
+      p.save();
+      p.translate(xoffset + ln->x, yoffset + ln->y);
+      ln->draw(p);
+      p.restore();
+    }
+    QPtrListIterator<FLKutLabel> itLabel(labels);
+    for (FLKutLabel *lb; (lb = itLabel.current()); ++itLabel) {
+      int yPos = lb->drawAtBottom ? newH - lb->h : lb->y;
+      p.save();
+      p.translate(xoffset + lb->x, yoffset + yPos);
+      int mh = lb->draw(p);
+      p.restore();
+      if (mh && lb->y + mh > newH)
+        newH = lb->y + mh;
+    }
+    QPtrListIterator<FLKutCalcField> itCalc(calcFields);
+    for (FLKutCalcField *cf; (cf = itCalc.current()); ++itCalc) {
+      if (cf->drawAtHeader)
+        continue;
+      int yPos = cf->drawAtBottom ? newH - cf->h : cf->y;
+      p.save();
+      p.translate(xoffset + cf->x, yoffset + yPos);
+      int mh = cf->draw(p);
+      p.restore();
+      if (mh && cf->y + mh > newH)
+        newH = cf->y + mh;
+    }
+    QPtrListIterator<FLKutSpecial> itSpec(specials);
+    for (FLKutSpecial *sp; (sp = itSpec.current()); ++itSpec) {
+      int yPos = sp->drawAtBottom ? newH - sp->h : sp->y;
+      p.save();
+      p.translate(xoffset + sp->x, yoffset + yPos);
+      sp->draw(p);
+      p.restore();
+    }
+    QPtrListIterator<FLKutField> itField(fields);
+    for (FLKutField *fd; (fd = itField.current()); ++itField) {
+      int yPos = fd->drawAtBottom ? newH - fd->h : fd->y;
+      p.save();
+      p.translate(xoffset + fd->x, yoffset + yPos);
+      int mh = fd->draw(p);
+      p.restore();
+      if (mh && fd->y + mh > newH)
+        newH = fd->y + mh;
+    }
+    return newH;
+  }
+
+  /** Draws only the header-flagged calculated fields (used to repeat
+      running subtotals at the top of a page - see FLKutRenderer). */
+  void drawHeaderCalcFields(QPainter &p, int xoffset, int yoffset) const {
+    QPtrListIterator<FLKutCalcField> itCalc(calcFields);
+    for (FLKutCalcField *cf; (cf = itCalc.current()); ++itCalc) {
+      if (!cf->drawAtHeader)
+        continue;
+      p.save();
+      p.translate(xoffset + cf->x, yoffset + cf->y);
+      cf->draw(p);
+      p.restore();
+    }
+  }
+};
+
+/** A fully parsed .kut template: page setup plus every band. */
+class FLKutTemplate
+{
+public:
+  FLKutTemplate() :
+    pageSize(0), orientation(0),
+    topMargin(0), bottomMargin(0), leftMargin(0), rightMargin(0),
+    customWidthMM(0), customHeightMM(0)
+  {
+    detailHeaders.setAutoDelete(true);
+    details.setAutoDelete(true);
+    detailFooters.setAutoDelete(true);
+  }
+
+  int pageSize;        // QPrinter::PageSize
+  int orientation;      // QPrinter::Orientation
+  int topMargin, bottomMargin, leftMargin, rightMargin;
+  int customWidthMM, customHeightMM;
+
+  FLKutSection reportHeader;
+  FLKutSection pageHeader;
+  FLKutSection pageFooter;
+  FLKutSection reportFooter;
+
+  QPtrList<FLKutSection> detailHeaders;
+  QPtrList<FLKutSection> details;
+  QPtrList<FLKutSection> detailFooters;
+
+  FLKutSection *findByLevel(QPtrList<FLKutSection> &list, int level) const {
+    QPtrListIterator<FLKutSection> it(list);
+    for (FLKutSection *s; (s = it.current()); ++it) {
+      if (s->level == level)
+        return s;
+    }
+    return 0;
+  }
+  FLKutSection *findDetail(int level) const {
+    return findByLevel(const_cast<QPtrList<FLKutSection>&>(details), level);
+  }
+  FLKutSection *findDetailHeader(int level) const {
+    return findByLevel(const_cast<QPtrList<FLKutSection>&>(detailHeaders), level);
+  }
+  FLKutSection *findDetailFooter(int level) const {
+    return findByLevel(const_cast<QPtrList<FLKutSection>&>(detailFooters), level);
+  }
+
+  /** Page width/height in .kut units (78 units-per-inch reference). */
+  void pagePixelSize(int &w, int &h) const;
+
+  /** Parses a <KugarTemplate> document. Returns false on malformed input. */
+  bool parse(const QDomDocument &doc);
+
+private:
+  void parseSectionAttributes(const QDomElement &el, FLKutSection &sec);
+  void parseDetailAttributes(const QDomElement &el, FLKutSection &sec);
+  void parseChildren(const QDomElement &el, FLKutSection &sec);
+  void parseLabelAttributes(const QDomElement &el, FLKutLabel &obj);
+  void parseFieldAttributes(const QDomElement &el, FLKutField &obj);
+};
+
+#endif

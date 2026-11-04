@@ -227,6 +227,12 @@ QString Names::systemDomainName()
 #elif defined ( _QTMAC_ )
 	if(getdomainname(buf, 255)==0)
 		domain=buf;
+#elif defined ( Q_OS_MACX )
+	/* macOS's BSD-derived struct utsname has no domainname/__domainname
+	   field (that's a glibc extension), so use the same portable
+	   getdomainname() syscall as the FreeBSD/_QTMAC_ cases above. */
+	if(getdomainname(buf, 255)==0)
+		domain=buf;
 #else
 	if(uname(&ubuf)==-1)
 	{

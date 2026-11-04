@@ -61,7 +61,10 @@
 #endif
 
 #if !defined( QWS ) && defined( Q_OS_MAC )
-#   include <Carbon/Carbon.h>
+   /* LocaleRefGetPartString (used below in systemLocaleName) is a Carbon
+      API long removed from the macOS SDK; CFLocale, still present, is
+      the modern replacement, so only CoreFoundation is needed here. */
+#   include <CoreFoundation/CoreFoundation.h>
 #endif
 
 #if defined (Q_OS_SOLARIS)
@@ -1841,8 +1844,11 @@ const char* QLocalePrivate::systemLocaleName()
         return lang;
 
     char mac_ret[255];
-    if(!LocaleRefGetPartString(NULL, kLocaleLanguageMask | kLocaleRegionMask, 255, mac_ret))
+    CFLocaleRef cflocale = CFLocaleCopyCurrent();
+    CFStringRef cflocaleid = (CFStringRef)CFLocaleGetIdentifier(cflocale);
+    if (cflocaleid && CFStringGetCString(cflocaleid, mac_ret, sizeof(mac_ret), kCFStringEncodingUTF8))
         lang = mac_ret;
+    CFRelease(cflocale);
 #endif
 
 #if defined(Q_WS_WIN)

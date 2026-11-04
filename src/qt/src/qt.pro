@@ -7,7 +7,12 @@ DESTDIR		= $$QMAKE_LIBDIR_QT
 DLLDESTDIR	= ../bin
 
 CONFIG		+= qt warn_off depend_includepath
-!mac:CONFIG 	+= plugin
+# Qt/X11-on-Darwin: not "mac" (see qmake/option.cpp's TARG_MODE), but
+# "plugin" CONFIG here maps to -bundle/.so (QMAKE_LFLAGS_PLUGIN) instead
+# of -dynamiclib/.dylib (QMAKE_LFLAGS_SHLIB), producing a Mach-O bundle
+# nothing else can link against. The real Qt/X11-on-Linux "plugin" build
+# this line was written for doesn't have that split (ELF .so either way).
+!mac:!darwin_x11:CONFIG 	+= plugin
 CONFIG          += qmake_cache
 PRJ_MODULE      = Qt
 

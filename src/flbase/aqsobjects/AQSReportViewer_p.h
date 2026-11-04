@@ -46,7 +46,6 @@ public slots:
   void setPrinterName(const QString &);
   bool reportPrinted();
   void setStyleName(const QString &);
-  MReportViewer *rptViewer() const;
   FLReportEngine *rptEngine() const;
   void rptViewerEmbedInParent(QWidget *);
   void rptViewerReparent(QWidget *);
@@ -156,10 +155,6 @@ inline bool AQSReportViewer::reportPrinted()
 inline void AQSReportViewer::setStyleName(const QString &arg0)
 {
   AQ_CALL_VOID(setStyleName(arg0));
-}
-inline MReportViewer *AQSReportViewer::rptViewer() const
-{
-  AQ_CALL_RET(rptViewer());
 }
 inline FLReportEngine *AQSReportViewer::rptEngine() const
 {

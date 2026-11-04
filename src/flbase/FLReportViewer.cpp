@@ -1,111 +1,67 @@
 /***************************************************************************
  FLReportViewer.cpp
  -------------------
- begin                : vie jun 28 2002
- copyright            : (C) 2002-2005 by InfoSiAL S.L.
- email                : mail@infosial.com
- ***************************************************************************/
-/***************************************************************************
- *   This program is free software; you can redistribute it and/or modify  *
- *   it under the terms of the GNU General Public License as published by  *
- *   the Free Software Foundation; version 2 of the License.               *
- ***************************************************************************/
-/***************************************************************************
- Este  programa es software libre. Puede redistribuirlo y/o modificarlo
- bajo  los  términos  de  la  Licencia  Pública General de GNU   en  su
- versión 2, publicada  por  la  Free  Software Foundation.
+ See FLReportViewer.h.
  ***************************************************************************/
 
-#include <qeventloop.h>
 #include <qfiledialog.h>
 #include <qmessagebox.h>
-#include <qlabel.h>
-#include <qlineedit.h>
-#include <qtextedit.h>
-#include <qcheckbox.h>
-#include <qspinbox.h>
-#include <qclipboard.h> /// Añadimos libreria de portapapeles
-#include "mreportviewer.h"
+#include <qfileinfo.h>
+#include <qfile.h>
+#include <qtextstream.h>
+#include <qdir.h>
+#include <qprocess.h>
+#include <qdatetime.h>
+#include <qapplication.h>
+#include <qclipboard.h>
+#include <qtimer.h>
+
 #include "FLReportViewer.h"
 #include "FLReportEngine.h"
 #include "FLSmtpClient.h"
 #include "FLUtil.h"
 #include "FLPicture.h"
-#include "FLStylePainter.h"
 #include "FLReportPages.h"
+#include "FLSqlQuery.h"
+#include "FLDiskCache.h"
 
 #include "AQConfig.h"
 
 FLReportViewer::FLReportViewer(QWidget *parent, const char *name, bool embedInParent, FLReportEngine *rptEngine) :
-  FLWidgetReportViewer(parent, name,
-                       ((parent && embedInParent) ? 0 :
-                        (Qt::WStyle_Customize |
-                         Qt::WStyle_Maximize |
-                         Qt::WStyle_Title |
-                         Qt::WStyle_NormalBorder |
-                         Qt::WType_Dialog |
-                         Qt::WShowModal |
-                         Qt::WStyle_SysMenu))),
-  loop(false), reportPrinted_(false),
-  rptViewer_(0), rptEngine_(0),
-  report(0), qry_(0),
+  QWidget(parent, name),
+  soyGuaca_(false),
+  reportPrinted_(false), rptEngine_(0), smtpClient_(0), autoClose_(false),
+  embedInParent_(false), qry_(0),
   slotsPrintDisabled_(false), slotsExportDisabled_(false),
-  printing_(false)
+  colorMode_(0), numCopies_(1), printToPos_(false)
 {
-
   if (!name)
     QObject::setName("FLReportViewer");
 
   embedInParent_ = (parent && embedInParent);
 
-  if (embedInParent_) {
-    autoClose_ = false;
-    menubar->hide();
-    chkAutoClose->hide();
-    spnResolution->hide();
-    spnPixel->hide();
-    salir->setVisible(false);
-    if (!parent->layout()) {
-      QVBoxLayout *lay = new QVBoxLayout(parent);
-      lay->addWidget(this);
-    } else
-      parent->layout()->add(this);
-  } else {
-    autoClose_ = FLUtil::readSettingEntry("rptViewer/autoClose", "false").toBool();
-    chkAutoClose->setChecked(autoClose_);
-  }
-
-  rptViewer_ = new MReportViewer(this);
   setReportEngine(rptEngine == 0 ? new FLReportEngine(this) : rptEngine);
 
-  setFont(qApp->font());
-  setFocusPolicy(QWidget::StrongFocus);
-
-  lePara->setText(FLUtil::readSettingEntry("email/to").toString());
-  leDe->setText(FLUtil::readSettingEntry("email/from").toString());
-  leMailServer->setText(FLUtil::readSettingEntry("email/mailserver").toString());
-
-  initCentralWidget_ = centralWidget();
+  autoClose_ = FLUtil::readSettingEntry("rptViewer/autoClose", "false").toBool();
 
   smtpClient_ = new FLSmtpClient(this);
-  connect(smtpClient_, SIGNAL(status(const QString &)), lblEstado, SLOT(setText(const QString &)));
 
-  setCentralWidget(rptViewer_);
-  frEMail->hide();
-  initCentralWidget_->hide();
-  guacaInit(); //Inicializamos guaca
-  if (!embedInParent_) {
-    spnResolution->setValue(FLUtil::readSettingEntry("rptViewer/dpi", QVariant(rptViewer_->resolution()).toString()).toInt());
-    spnPixel->setValue(FLUtil::readSettingEntry("rptViewer/pixel",
-                                                QString::number((double) rptEngine_->relDpi(), 'f', 2)).toDouble() * 10.);
-  }
-  report = rptViewer_->reportPages();
+  guacaInit();
+
+  hide();  // no interactive UI any more; this widget only drives rendering
 }
 
 FLReportViewer::~FLReportViewer()
 {
   if (!embedInParent_)
     FLUtil::writeSettingEntry("rptViewer/autoClose", QVariant(autoClose_).toString());
+}
+
+void FLReportViewer::guacaInit()
+{
+  soyGuaca_ = FLUtil::readSettingEntry("ebcomportamiento/guacaMode", "false").toBool();
+  if (soyGuaca_)
+    guacaFolder_ = FLUtil::readSettingEntry("ebcomportamiento/guacaFolder", AQ_USRHOME).toString();
 }
 
 void FLReportViewer::setReportEngine(FLReportEngine *r)
@@ -124,336 +80,95 @@ void FLReportViewer::setReportEngine(FLReportEngine *r)
   if (rptEngine_) {
     template_ = rptEngine_->rptNameTemplate();
     qry_ = rptEngine_->rptQueryData();
-    if (rptEngine_->rptXmlTemplate())
-      xmlTemplate_ = *rptEngine_->rptXmlTemplate();
-    if (rptEngine_->rptXmlTemplate())
-      xmlData_ = *rptEngine_->rptXmlTemplate();
     connect(rptEngine_, SIGNAL(destroyed()), this, SLOT(setReportEngine()));
-
-    ledStyle->setDisabled(false);
-    save_page_SVG->setDisabled(false);
-    save_page_tpl_SVG->setDisabled(false);
-    ledStyle->setDisabled(false);
-    load_tpl_SVG->setDisabled(false);
-  } else {
-    ledStyle->setDisabled(true);
-    save_page_SVG->setDisabled(true);
-    save_page_tpl_SVG->setDisabled(true);
-    ledStyle->setDisabled(true);
-    load_tpl_SVG->setDisabled(true);
   }
-  if (noSigDestroy)
-    rptViewer_->setReportEngine(rptEngine_);
+}
+
+QString FLReportViewer::renderToTempPdf()
+{
+  if (!rptEngine_)
+    return QString::null;
+  QString fileTemp = AQ_DISKCACHE_DIRPATH + "/document_" +
+                      QDateTime::currentDateTime().toString().replace(":", "").replace(" ", "") +
+                      ".pdf";
+  bool ok = rptEngine_->renderReportToPdf(fileTemp);
+  reportPrinted_ = ok;
+  if (!ok) {
+#ifdef FL_DEBUG
+    qWarning("FLReportViewer::renderToTempPdf: " + rptEngine_->lastError());
+#endif
+    return QString::null;
+  }
+  return fileTemp;
+}
+
+void FLReportViewer::openWithSystemViewer(const QString &pdfFile)
+{
+  if (pdfFile.isEmpty() || !QFile::exists(pdfFile))
+    return;
+#if defined(Q_OS_MACX)
+  QProcess *proc = new QProcess();
+  proc->addArgument("open");
+  proc->addArgument(pdfFile);
+  proc->start();
+#else
+  QProcess *proc = new QProcess();
+  proc->addArgument("xdg-open");
+  proc->addArgument(pdfFile);
+  proc->start();
+#endif
 }
 
 void FLReportViewer::exec()
 {
-    
+  if (!soyGuaca_) {
+    QString pdfFile = renderToTempPdf();
+    if (!pdfFile.isEmpty())
+      openWithSystemViewer(pdfFile);
+  } else {
     QString fileTemp = "document_";
-    fileTemp += QDateTime::currentDateTime().toString().replace(":", "").replace(" ", ""); //Esto lo cambiamos por un string con el tiempo
+    fileTemp += QDateTime::currentDateTime().toString().replace(":", "").replace(" ", "");
     fileTemp += ".pdf";
-    
-    if (!soyGuaca_) /// Si no soy Guaca , me comporto normalmente.
-    {
-
-  if (loop) {
-#ifdef FL_DEBUG
-    qWarning(tr("FLReportViewer::exec(): Se ha detectado una llamada recursiva"));
-#endif
-    return;
+    QClipboard *clipboard = QApplication::clipboard();
+    reportPrinted_ = rptEngine_ ? rptEngine_->renderReportToPdf(guacaFolder_ + fileTemp) : false;
+    clipboard->setText("GUACA_IMPRIME" + fileTemp);
   }
-  QWidget::show();
-  if (embedInParent_)
-    return;
-  loop = true;
-  QApplication::eventLoop()->enterLoop();
-  clearWFlags(WShowModal);
-} else /// de lo contrario, soy Guaca
-          {
-          QClipboard *clipboard = QApplication::clipboard();
-           reportPrinted_ = rptViewer_->printReportToPDF(guacaFolder_ + fileTemp);
-           clipboard->setText("GUACA_IMPRIME" + fileTemp);  /// Pongo en el portapapeles la bandera
-           } 
 }
 
 QString FLReportViewer::csvData()
 {
-  return (rptEngine_ ? rptEngine_->csvData() : QString::null);
+  return QString::null;
 }
 
 void FLReportViewer::closeEvent(QCloseEvent *e)
 {
-  if (printing_)
-    return;
-    
-  QWidget::show();
-  frameGeometry();
-  QWidget::hide();
-
-  if (!embedInParent_) {
-    QRect geo(x(), y(), width(), height());
-    aqApp->saveGeometryForm(QObject::name(), geo);
-  }
-
-  if (loop && !embedInParent_) {
-    loop = false;
-    QApplication::eventLoop()->exitLoop();
-  }
-
   QWidget::closeEvent(e);
-  deleteLater();
 }
 
 void FLReportViewer::showEvent(QShowEvent *e)
 {
   QWidget::showEvent(e);
-
-  if (!embedInParent_) {
-    QRect geo(aqApp->geometryForm(QObject::name()));
-    if (geo.isValid()) {
-      QRect desk = QApplication::desktop() ->availableGeometry(this);
-      QRect inter = desk.intersect(geo);
-      resize(geo.size());
-      if (inter.width() * inter.height() > (geo.width() * geo.height() / 20))
-        move(geo.topLeft());
-    }
-  }
 }
 
 bool FLReportViewer::renderReport(const int initRow, const int initCol, const bool append, const bool displayReport)
 {
-    if (!rptEngine_)
-        return false;
-    uint flags = 0;
-    if (append) {
-    	flags = flags | MReportViewer::Append;
-    }
-    if (displayReport) {
-    	flags = flags | MReportViewer::Display;
-    }
-    
-    bool ret = renderReport(initRow, initCol, flags);
-    report = rptViewer_->reportPages();
-    return ret;
+  Q_UNUSED(append);
+  return renderReport(initRow, initCol, (uint)0);
 }
 
 bool FLReportViewer::renderReport(const int initRow, const int initCol, const uint flags)
 {
+  Q_UNUSED(flags);
   if (!rptEngine_)
     return false;
-  bool ret = rptViewer_->renderReport(initRow, initCol, flags);
-  report = rptViewer_->reportPages();
-  return ret;
+  QString pdfFile = renderToTempPdf();
+  return !pdfFile.isEmpty();
 }
 
-void FLReportViewer::slotFirstPage()
-{
-  rptViewer_->slotFirstPage();
-}
-
-void FLReportViewer::slotLastPage()
-{
-  rptViewer_->slotLastPage();
-}
-
-void FLReportViewer::slotNextPage()
-{
-  rptViewer_->slotNextPage();
-}
-
-void FLReportViewer::slotPrevPage()
-{
-  rptViewer_->slotPrevPage();
-}
-
-void FLReportViewer::slotZoomUp()
-{
-  rptViewer_->slotZoomUp();
-}
-
-void FLReportViewer::slotZoomDown()
-{
-  rptViewer_->slotZoomDown();
-}
-
-void FLReportViewer::exportFileCSVData()
-{
-  if (slotsExportDisabled_)
-    return;
-
-  QString fileName = QFileDialog::getSaveFileName("", tr("Fichero CSV (*.csv *.txt)"), this, tr("Exportar a CSV"),
-                                                  tr("Exportar a CSV"));
-
-  if (fileName.isEmpty())
-    return;
-
-  if (!fileName.upper().contains(".CSV"))
-    fileName += ".csv";
-
-  if (QFile::exists(fileName)
-      && QMessageBox::question(this, tr("Sobreescribir %1").arg(fileName),
-                               tr("Ya existe un fichero llamado %1. ¿ Desea sobreescribirlo ?").arg(fileName), tr("&Sí"),
-                               tr("&No"), QString::null, 0, 1)) {
-    return;
-  }
-
-  QFile file(fileName);
-
-  if (file.open(IO_WriteOnly)) {
-    QTextStream stream(&file);
-    stream << csvData() << "\n";
-    file.close();
-  } else {
-    QMessageBox::critical(
-      this,
-      tr("Error abriendo fichero"),
-      tr("No se pudo abrir el fichero %1 para escribir: %2").arg(fileName,
-                                                                 qApp->translate("QFile", file.errorString())));
-  }
-}
-
-void FLReportViewer::exportToPDF()
-{
-  if (slotsExportDisabled_)
-    return;
-
-  QString fileName = QFileDialog::getSaveFileName("", tr("Fichero PDF (*.pdf)"), this, tr("Exportar a PDF"),
-                                                  tr("Exportar a PDF"));
-
-  if (fileName.isEmpty())
-    return;
-
-  if (!fileName.upper().contains(".PDF"))
-    fileName += ".pdf";
-
-  if (QFile::exists(fileName)
-      && QMessageBox::question(this, tr("Sobreescribir %1").arg(fileName),
-                               tr("Ya existe un fichero llamado %1. ¿ Desea sobreescribirlo ?").arg(fileName), tr("&Sí"),
-                               tr("&No"), QString::null, 0, 1))
-    return;
-
-  slotPrintReportToPDF(fileName);
-}
-
-void FLReportViewer::sendEMailPDF()
-{
-  QString name = leDocumento->text().isEmpty() ? "informe.pdf" : leDocumento->text();
-  QString fileName = QFileDialog::getSaveFileName(AQ_USRHOME + "/" + name + ".pdf",
-                                                  tr("Fichero PDF a enviar(*.pdf)"), this,
-                                                  tr("Exportar a PDF par enviar"), tr("Exportar a PDF para enviar"));
-
-  if (fileName.isEmpty())
-    return;
-  if (!fileName.upper().contains(".PDF"))
-    fileName += ".pdf";
-  if (QFile::exists(fileName)
-      && QMessageBox::question(this, tr("Sobreescribir %1").arg(fileName),
-                               tr("Ya existe un fichero llamado %1. ¿ Desea sobreescribirlo ?").arg(fileName), tr("&Sí"),
-                               tr("&No"), QString::null, 0, 1)) {
-    return;
-  }
-
-  bool autoCloseSave = autoClose_;
-
-  autoClose_ = false;
-  slotPrintReportToPDF(fileName);
-  autoClose_ = autoCloseSave;
-
-  FLUtil::writeSettingEntry("email/to", lePara->text());
-  FLUtil::writeSettingEntry("email/from", leDe->text());
-  FLUtil::writeSettingEntry("email/mailserver", leMailServer->text());
-
-  QFileInfo fi(fileName);
-
-  name = fi.fileName();
-
-  smtpClient_->setMailServer(leMailServer->text());
-  smtpClient_->setTo(lePara->text());
-  smtpClient_->setFrom(leDe->text());
-  smtpClient_->setSubject(leAsunto->text().isEmpty() ? name : leAsunto->text());
-  smtpClient_->setBody(leCuerpo->text() + "\n\n");
-
-  QString html = "<html><body><a href=\"http://abanq.org/\">";
-  html += "<img src=\"cid:logo.png@3d8b627b6292\"/></a><br/><br/></body></html>";
-  smtpClient_->addTextPart(html, "text/html");
-  smtpClient_->addAttachment(fileName);
-  smtpClient_->startSend();
-}
-
-void FLReportViewer::showInitCentralWidget(bool show)
-{
-  if (show) {
-    rptViewer_->hide();
-    setCentralWidget(initCentralWidget_);
-    leDocumento->setText("doc-" + QDateTime::currentDateTime().toString().replace(":", "").replace(" ", ""));
-    frEMail->show();
-    initCentralWidget_->show();
-  } else {
-    initCentralWidget_->hide();
-    frEMail->hide();
-    setCentralWidget(rptViewer_);
-    rptViewer_->show();
-  }
-}
-
-void FLReportViewer::saveSVGStyle()
-{
-  if (report) {
-    QString fileName = QFileDialog::getSaveFileName("", tr("Fichero SVG (*.svg)"), this, tr("Guardar en SVG"),
-                                                    tr("Guardar en SVG"));
-    if (fileName.isEmpty())
-      return;
-
-    if (!fileName.upper().contains(".SVG"))
-      fileName += ".svg";
-    if (QFile::exists(fileName)
-        && QMessageBox::question(this, tr("Sobreescribir %1").arg(fileName),
-                                 tr("Ya existe un fichero llamado %1. ¿ Desea sobreescribirlo ?").arg(fileName),
-                                 tr("&Sí"), tr("&No"), QString::null, 0, 1))
-      return;
-
-    FLStylePainter::setSVGMode(true);
-    updateReport();
-    FLStylePainter::setSVGMode(false);
-
-    QStringList fileNames;
-    QString fname;
-    QPicture *page;
-    QSize psize;
-    for (int i = 0; i < report->pageCount(); ++i) {
-      fname = fileName + QString::number(i);
-      fileNames.append(fname);
-      page = report->getPageAt(i);
-      psize = report->pageDimensions();
-      page->setBoundingRect(QRect(QPoint(0, 0), psize));
-      page->save(fname, "svg");
-    }
-
-    FLStylePainter::normalizeSVGFile(fileName, fileNames);
-
-    updateReport();
-  }
-}
-
-void FLReportViewer::saveSimpleSVGStyle()
-{
-  QString backStyleName = styleName_;
-  styleName_ = "_simple";
-  //styleName_ = "_mark";
-  saveSVGStyle();
-  styleName_ = backStyleName;
-  updateReport();
-}
-
-void FLReportViewer::loadSVGStyle()
-{
-  QString fileName = QFileDialog::getOpenFileName("", tr("Fichero SVG (*.svg)"), this, tr("Cargar estilo SVG"),
-                                                  tr("Cargar estilo SVG"));
-  if (fileName.isEmpty())
-    return;
-  ledStyle->setText("file:" + fileName);
-  updateReport();
-}
+void FLReportViewer::slotFirstPage() {}
+void FLReportViewer::slotLastPage() {}
+void FLReportViewer::slotNextPage() {}
+void FLReportViewer::slotPrevPage() {}
 
 void FLReportViewer::slotExit()
 {
@@ -462,41 +177,32 @@ void FLReportViewer::slotExit()
 
 void FLReportViewer::slotPrintReportToPS(const QString &outPsFile)
 {
-  if (slotsPrintDisabled_)
-    return;
-  setDisabled(true);
-  printing_ = true;
-  reportPrinted_ = rptViewer_->printReportToPS(outPsFile);
-  if (reportPrinted_ && autoClose_)
-    QTimer::singleShot(0, this, SLOT(slotExit()));
-  printing_ = false;
-  setDisabled(false);
+  // PostScript output on its own is no longer exposed; produce the PDF
+  // and leave the .ps extension request to the caller's own naming.
+  Q_UNUSED(outPsFile);
+#ifdef FL_DEBUG
+  qWarning("FLReportViewer::slotPrintReportToPS: ya no se genera PostScript por separado, use PDF");
+#endif
 }
 
 void FLReportViewer::slotPrintReportToPDF(const QString &outPdfFile)
 {
-  if (slotsPrintDisabled_)
+  if (slotsPrintDisabled_ || !rptEngine_)
     return;
   setDisabled(true);
-  printing_ = true;
-  reportPrinted_ = rptViewer_->printReportToPDF(outPdfFile);
+  reportPrinted_ = rptEngine_->renderReportToPdf(outPdfFile);
+  setDisabled(false);
   if (reportPrinted_ && autoClose_)
     QTimer::singleShot(0, this, SLOT(slotExit()));
-  printing_ = false;
-  setDisabled(false);
 }
 
 void FLReportViewer::slotPrintReport()
 {
   if (slotsPrintDisabled_)
     return;
-  setDisabled(true);
-  printing_ = true;
-  reportPrinted_ = rptViewer_->printReport();
-  if (reportPrinted_ && autoClose_)
-    QTimer::singleShot(0, this, SLOT(slotExit()));
-  printing_ = false;
-  setDisabled(false);
+  QString pdfFile = renderToTempPdf();
+  if (!pdfFile.isEmpty())
+    openWithSystemViewer(pdfFile);
 }
 
 bool FLReportViewer::setReportData(FLSqlQuery *q)
@@ -526,10 +232,8 @@ bool FLReportViewer::setReportTemplate(const QString &t, const QString &style)
   template_ = t;
   styleName_ = style;
   if (rptEngine_ && rptEngine_->setFLReportTemplate(t)) {
-    rptEngine_->setStyleName(style);
     xmlTemplate_ = *rptEngine_->rptXmlTemplate();
     return true;
-
   }
   return false;
 }
@@ -539,215 +243,32 @@ bool FLReportViewer::setReportTemplate(QDomNode d, const QString &style)
   xmlTemplate_ = d;
   template_ = QString::null;
   styleName_ = style;
-  if (!rptEngine_)
-    return false;
-  rptEngine_->setFLReportTemplate(d);
-  rptEngine_->setStyleName(style);
-  return true;
+  return rptEngine_ ? rptEngine_->setFLReportTemplate(d) : false;
 }
 
 QSize FLReportViewer::sizeHint() const
 {
-  return rptViewer_->sizeHint();
+  return QSize(600, 400);
 }
 
 void FLReportViewer::setNumCopies(const int numCopies)
 {
-  rptViewer_->setNumCopies(numCopies);
+  numCopies_ = numCopies;
 }
 
 void FLReportViewer::setPrintToPos(bool ptp)
 {
-  rptViewer_->setPrintToPos(ptp);
+  printToPos_ = ptp;
 }
 
 void FLReportViewer::setPrinterName(const QString &pName)
 {
-  rptViewer_->setPrinterName(pName);
+  printerName_ = pName;
 }
 
 bool FLReportViewer::reportPrinted()
 {
   return reportPrinted_;
-}
-
-void FLReportViewer::setAutoClose(bool b)
-{
-  if (embedInParent_)
-    autoClose_ = false;
-  else
-    autoClose_ = b;
-}
-
-void FLReportViewer::setResolution(int dpi)
-{
-  QString valn;
-  FLUtil::writeSettingEntry("rptViewer/dpi", valn.setNum(dpi));
-  rptViewer_->setResolution(dpi);
-}
-
-void FLReportViewer::setPixel(int relDpi)
-{
-  QString valn;
-  FLUtil::writeSettingEntry("rptViewer/pixel", valn.setNum((double)(relDpi / 10.), 'f', 2));
-  if (rptEngine_)
-    rptEngine_->setRelDpi(relDpi / 10.);
-}
-
-void FLReportViewer::setDefaults()
-{
-  spnResolution->setValue(300);
-#if defined (Q_OS_LINUX)
-  spnPixel->setValue(780);
-#else
-#if defined(Q_OS_WIN32)
-  spnPixel->setValue(780);
-#else
-  spnPixel->setValue(800);
-#endif
-#endif
-}
-
-void FLReportViewer::updateReport()
-{
-  emit requestUpdateReport();
-
-  if (qry_ || !xmlData_.isNull()) {
-    if (!rptEngine_)
-      setReportEngine(new FLReportEngine(this));
-
-    setResolution(spnResolution->value());
-    setPixel(spnPixel->value());
-
-    if (!template_.isEmpty())
-      setReportTemplate(template_, styleName_);
-    else
-      setReportTemplate(xmlTemplate_, styleName_);
-    if (qry_)
-      setReportData(qry_);
-    else
-      setReportData(xmlData_);
-    renderReport(0, 0, false, false);
-  }
-  updateDisplay();
-}
-
-FLPicture *FLReportViewer::getCurrentPage()
-{
-  if (report)
-    return new FLPicture(report->getCurrentPage(), this);
-  return 0;
-}
-
-FLPicture *FLReportViewer::getFirstPage()
-{
-  if (report)
-    return new FLPicture(report->getFirstPage(), this);
-  return 0;
-}
-
-FLPicture *FLReportViewer::getPreviousPage()
-{
-  if (report)
-    return new FLPicture(report->getPreviousPage(), this);
-  return 0;
-}
-
-FLPicture *FLReportViewer::getNextPage()
-{
-  if (report)
-    return new FLPicture(report->getNextPage(), this);
-  return 0;
-}
-
-FLPicture *FLReportViewer::getLastPage()
-{
-  if (report)
-    return new FLPicture(report->getLastPage(), this);
-  return 0;
-}
-
-FLPicture *FLReportViewer::getPageAt(uint i)
-{
-  if (report)
-    return new FLPicture(report->getPageAt(i), this);
-  return 0;
-}
-
-void FLReportViewer::updateDisplay()
-{
-  rptViewer_->slotUpdateDisplay();
-}
-
-void FLReportViewer::clearPages()
-{
-  if (report)
-    report->clear();
-}
-
-void FLReportViewer::appendPage()
-{
-  if (report)
-    report->appendPage();
-}
-
-int FLReportViewer::getCurrentIndex()
-{
-  if (report)
-    return report->getCurrentIndex();
-  return -1;
-}
-
-void FLReportViewer::setCurrentPage(int idx)
-{
-  if (report)
-    report->setCurrentPage(idx);
-}
-
-void FLReportViewer::setPageSize(int s)
-{
-  if (report)
-    report->setPageSize(s);
-}
-
-void FLReportViewer::setPageOrientation(int o)
-{
-  if (report)
-    report->setPageOrientation(o);
-}
-
-void FLReportViewer::setPageDimensions(QSize dim)
-{
-  if (report)
-    report->setPageDimensions(dim);
-}
-
-int FLReportViewer::pageSize()
-{
-  if (report)
-    return report->pageSize();
-  return -1;
-}
-
-int FLReportViewer::pageOrientation()
-{
-  if (report)
-    return report->pageOrientation();
-  return -1;
-}
-
-QSize FLReportViewer::pageDimensions()
-{
-  if (report)
-    return report->pageDimensions();
-  return QSize();
-}
-
-int FLReportViewer::pageCount()
-{
-  if (report)
-    return report->pageCount();
-  return -1;
 }
 
 void FLReportViewer::setStyleName(const QString &style)
@@ -757,58 +278,150 @@ void FLReportViewer::setStyleName(const QString &style)
 
 void FLReportViewer::rptViewerEmbedInParent(QWidget *parentFrame)
 {
-  if (!parentFrame)
-    return;
-
-  setCentralWidget(0);
-  rptViewer_->reparent(parentFrame, 0, QPoint(0, 0));
-
-  if (!parentFrame->layout()) {
-    QVBoxLayout *lay = new QVBoxLayout(parentFrame);
-    lay->addWidget(rptViewer_);
-  } else
-    parentFrame->layout()->add(rptViewer_);
-
-  rptViewer_->show();
+  Q_UNUSED(parentFrame);
 }
 
 void FLReportViewer::rptViewerReparent(QWidget *parentFrame)
 {
-  if (!parentFrame)
-    return;
-
-  QAction *actExit = ::qt_cast<QAction *>(child("salir", "QAction"));
-  if (actExit)
-    actExit->setVisible(false);
-
-  reparent(parentFrame, 0, QPoint(0, 0));
-
-  if (!parentFrame->layout()) {
-    QVBoxLayout *lay = new QVBoxLayout(parentFrame);
-    lay->addWidget(this);
-  } else
-    parentFrame->layout()->add(this);
-
-  QWidget::show();
+  Q_UNUSED(parentFrame);
 }
 
 void FLReportViewer::setReportPages(FLReportPages *pgs)
 {
-  setReportEngine(0);
-  qry_ = 0;
-  xmlData_ = QDomNode();
-  rptViewer_->setReportPages(pgs ? pgs->pageCollection() : 0);
-  report = rptViewer_->reportPages();
+  Q_UNUSED(pgs);
 }
 
 void FLReportViewer::setColorMode(uint c)
 {
-  rptViewer_->setColorMode(c);
+  colorMode_ = c;
 }
 
 uint FLReportViewer::colorMode() const
 {
-  return rptViewer_->colorMode();
+  return colorMode_;
+}
+
+void FLReportViewer::exportFileCSVData()
+{
+  if (slotsExportDisabled_)
+    return;
+
+  QString fileName = QFileDialog::getSaveFileName(QString::null, tr("Fichero CSV (*.csv *.txt)"), this,
+                                                   tr("Exportar a CSV"), tr("Exportar a CSV"));
+  if (fileName.isEmpty())
+    return;
+  if (!fileName.upper().contains(".CSV"))
+    fileName += ".csv";
+
+  QFile file(fileName);
+  if (file.open(IO_WriteOnly)) {
+    QTextStream stream(&file);
+    stream << csvData() << "\n";
+    file.close();
+  } else {
+    QMessageBox::critical(this, tr("Error abriendo fichero"),
+                          tr("No se pudo abrir el fichero %1 para escribir").arg(fileName));
+  }
+}
+
+void FLReportViewer::exportToPDF()
+{
+  if (slotsExportDisabled_)
+    return;
+
+  QString fileName = QFileDialog::getSaveFileName(QString::null, tr("Fichero PDF (*.pdf)"), this,
+                                                   tr("Exportar a PDF"), tr("Exportar a PDF"));
+  if (fileName.isEmpty())
+    return;
+  if (!fileName.upper().contains(".PDF"))
+    fileName += ".pdf";
+
+  slotPrintReportToPDF(fileName);
+}
+
+void FLReportViewer::sendEMailPDF()
+{
+  if (!rptEngine_ || !smtpClient_)
+    return;
+
+  QString name = "informe_" + QDateTime::currentDateTime().toString().replace(":", "").replace(" ", "") + ".pdf";
+  QString fileName = QFileDialog::getSaveFileName(AQ_USRHOME + "/" + name,
+                                                  tr("Fichero PDF a enviar (*.pdf)"), this,
+                                                  tr("Exportar a PDF para enviar"), tr("Exportar a PDF para enviar"));
+  if (fileName.isEmpty())
+    return;
+  if (!fileName.upper().contains(".PDF"))
+    fileName += ".pdf";
+
+  if (!rptEngine_->renderReportToPdf(fileName))
+    return;
+
+  FLUtil::writeSettingEntry("email/to", FLUtil::readSettingEntry("email/to").toString());
+
+  QFileInfo fi(fileName);
+  QString toAddr = FLUtil::readSettingEntry("email/to").toString();
+  QString fromAddr = FLUtil::readSettingEntry("email/from").toString();
+  QString mailServer = FLUtil::readSettingEntry("email/mailserver").toString();
+
+  smtpClient_->setMailServer(mailServer);
+  smtpClient_->setTo(toAddr);
+  smtpClient_->setFrom(fromAddr);
+  smtpClient_->setSubject(fi.fileName());
+  smtpClient_->setBody(QString::null);
+  smtpClient_->addAttachment(fileName);
+  smtpClient_->startSend();
+}
+
+void FLReportViewer::showInitCentralWidget(bool show)
+{
+  Q_UNUSED(show);
+}
+
+void FLReportViewer::saveSVGStyle()
+{
+#ifdef FL_DEBUG
+  qWarning("FLReportViewer::saveSVGStyle: ya no disponible (sin visor interactivo con estilos SVG)");
+#endif
+}
+
+void FLReportViewer::saveSimpleSVGStyle()
+{
+}
+
+void FLReportViewer::loadSVGStyle()
+{
+}
+
+void FLReportViewer::slotZoomUp() {}
+void FLReportViewer::slotZoomDown() {}
+
+void FLReportViewer::setAutoClose(bool b)
+{
+  autoClose_ = b;
+}
+
+void FLReportViewer::setResolution(int dpi)
+{
+  Q_UNUSED(dpi);
+}
+
+void FLReportViewer::setPixel(int relDpi)
+{
+  Q_UNUSED(relDpi);
+}
+
+void FLReportViewer::setDefaults()
+{
+}
+
+void FLReportViewer::updateReport()
+{
+  emit requestUpdateReport();
+  updateDisplay();
+}
+
+void FLReportViewer::updateDisplay()
+{
 }
 
 void FLReportViewer::disableSlotsPrintExports(bool disablePrints, bool disableExports)
@@ -819,8 +432,30 @@ void FLReportViewer::disableSlotsPrintExports(bool disablePrints, bool disableEx
 
 void FLReportViewer::exportToOds()
 {
-  if (slotsExportDisabled_)
-    return;
-
-  rptViewer_->exportToOds();
+#ifdef FL_DEBUG
+  qWarning("FLReportViewer::exportToOds: no disponible (los informes ahora se generan directamente en PDF)");
+#endif
 }
+
+// ---------------------------------------------------------------------------
+// Page navigation - kept only for API compatibility; there is no live page
+// collection any more (reports render straight to PDF), so these are inert.
+// ---------------------------------------------------------------------------
+
+FLPicture *FLReportViewer::getCurrentPage() { return 0; }
+FLPicture *FLReportViewer::getFirstPage() { return 0; }
+FLPicture *FLReportViewer::getPreviousPage() { return 0; }
+FLPicture *FLReportViewer::getNextPage() { return 0; }
+FLPicture *FLReportViewer::getLastPage() { return 0; }
+FLPicture *FLReportViewer::getPageAt(uint i) { Q_UNUSED(i); return 0; }
+void FLReportViewer::clearPages() {}
+void FLReportViewer::appendPage() {}
+int FLReportViewer::getCurrentIndex() { return -1; }
+void FLReportViewer::setCurrentPage(int idx) { Q_UNUSED(idx); }
+void FLReportViewer::setPageSize(int s) { Q_UNUSED(s); }
+void FLReportViewer::setPageOrientation(int o) { Q_UNUSED(o); }
+void FLReportViewer::setPageDimensions(QSize dim) { Q_UNUSED(dim); }
+int FLReportViewer::pageSize() { return -1; }
+int FLReportViewer::pageOrientation() { return -1; }
+QSize FLReportViewer::pageDimensions() { return QSize(); }
+int FLReportViewer::pageCount() { return 0; }

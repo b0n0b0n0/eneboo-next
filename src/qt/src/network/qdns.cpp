@@ -75,8 +75,17 @@
 #include "qsocketdevice.h"
 #include "qcleanuphandler.h"
 #include <limits.h>
-#ifdef Q_OS_MAC
+#if defined(Q_OS_MAC) && !defined(__DARWIN_X11__)
 #include "../3rdparty/dlcompat/dlfcn.h"
+#elif defined(Q_OS_MAC)
+   /* Qt/X11-on-Darwin: modern macOS has real dlsym/dlopen, so use the
+      system header and the identity DL_PREFIX, same as plain Unix,
+      instead of the dlcompat shim (which unconditionally renames to
+      qt_mac_* and whose qt_mac_dlsym etc. aren't built for this spec). */
+#include <dlfcn.h>
+#ifndef DL_PREFIX
+#  define DL_PREFIX(x) x
+#endif
 #endif
 
 #if defined(Q_OS_CYGWIN)

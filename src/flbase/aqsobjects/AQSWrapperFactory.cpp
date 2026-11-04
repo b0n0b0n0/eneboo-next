@@ -282,7 +282,7 @@ int AQS::xsltproc(const QStringList &args) const
     return 0;
 
   int argc = args.size() + 1;
-  char *argv[argc];
+  char **argv = new char*[argc];
 
   argv[0] = "xsltproc";
   for (int i = 1; i < argc; ++i) {

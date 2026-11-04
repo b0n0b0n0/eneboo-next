@@ -2441,6 +2441,14 @@ case $UNAME_SYSTEM:$PLATFORM in
 			EXTRA_LFLAGS="$EXTRA_LFLAGS \$(CARBON_LFLAGS)"
 			EXTRA_CFLAGS="$EXTRA_CFLAGS \$(CARBON_CFLAGS) -DQT_MACOSX_VERSION=$QT_MAC_VERSION"
 			EXTRA_SOURCES="qurl.o qsettings_mac.o"
+			elif [ "$PLATFORM" = "darwin-g++" ]; then
+			# Qt/X11-on-Darwin: not PLATFORM_MAC (no Carbon), but still a
+			# real Darwin host - qurl.o/qsettings_mac.o are plain Unix
+			# C++ plus CoreFoundation (no Carbon), needed because Q_OS_MACX
+			# is true for this spec (see qglobal.h's __DARWIN_X11__ branch).
+			echo "CARBON_LFLAGS +=-framework CoreFoundation" >>$mkfile
+			EXTRA_LFLAGS="$EXTRA_LFLAGS \$(CARBON_LFLAGS)"
+			EXTRA_SOURCES="qurl.o qsettings_mac.o"
 			elif [ "$PLATFORM" = "tru64-cxx" ]; then
 			echo "OSF_LFLAGS = -lm"  >>$mkfile
 			EXTRA_LFLAGS="$EXTRA_LFLAGS \$(OSF_LFLAGS)"

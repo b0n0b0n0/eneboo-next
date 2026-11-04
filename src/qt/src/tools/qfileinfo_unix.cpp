@@ -42,7 +42,7 @@
 #include "qdir.h"
 
 #include <limits.h>
-#if !defined(QWS) && defined(Q_OS_MAC)
+#if !defined(QWS) && defined(Q_OS_MAC) && !defined(__DARWIN_X11__)
 # include <qt_mac.h>
 #endif
 
@@ -98,7 +98,7 @@ bool QFileInfo::isSymLink() const
 	doStat();
     if(symLink)
         return TRUE;
-#if !defined(QWS) && defined(Q_OS_MAC)
+#if !defined(QWS) && defined(Q_OS_MAC) && !defined(__DARWIN_X11__)
     {
         FSRef fref;
         if(FSPathMakeRef((const UInt8 *)QFile::encodeName(fn).data(), &fref, NULL) == noErr) {
@@ -134,7 +134,7 @@ QString QFileInfo::readLink() const
 	return QFile::decodeName(s);
     }
 #endif
-#if !defined(QWS) && defined(Q_OS_MAC)
+#if !defined(QWS) && defined(Q_OS_MAC) && !defined(__DARWIN_X11__)
     {
         FSRef fref;
         if(FSPathMakeRef((const UInt8 *)QFile::encodeName(fn).data(), &fref, NULL) == noErr) {

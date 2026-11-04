@@ -24,7 +24,7 @@
 class FLPicture;
 class FLReportEngine;
 class FLJasperEngine;
-class MPageCollection;
+class FLPageCollection;
 
 class FLReportPages : public QObject
 {
@@ -46,8 +46,8 @@ public:
     DLE, Folio, Ledger, Tabloid, Custom, NPageSize = Custom, CustomOld = 31
   };
 
-  void setPageCollection(MPageCollection *pages);
-  MPageCollection *pageCollection() const {
+  void setPageCollection(FLPageCollection *pages);
+  FLPageCollection *pageCollection() const {
     return pages_;
   }
 
@@ -76,7 +76,7 @@ private:
 
   FLReportPages() : QObject(), pages_(0) {}
 
-  MPageCollection *pages_;
+  FLPageCollection *pages_;
 
   friend class FLReportEngine;
   friend class FLJasperEngine;

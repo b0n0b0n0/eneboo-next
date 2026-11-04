@@ -708,7 +708,7 @@
 #define HAVE_STRLCPY 1
 
 /* Define to 1 if you have the `strnlen' function. */
-/* #undef HAVE_STRNLEN */
+#define HAVE_STRNLEN 1 /* modern macOS (10.5+) has strnlen(), unlike the 10.4 Tiger this config.h was generated for */
 
 /* Define to 1 if you have the `strpbrk' function. */
 #define HAVE_STRPBRK 1

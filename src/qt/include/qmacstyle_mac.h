@@ -1,1 +1,1 @@
-../src/styles/qmacstyle_mac.h
+/Users/b0n0/Projects/eneboo/src/qt/src/styles/qmacstyle_mac.h

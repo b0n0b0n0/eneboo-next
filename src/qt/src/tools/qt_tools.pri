@@ -104,6 +104,7 @@ tools {
 		  $$TOOLS_CPP/qwaitcondition_unix.cpp
 
         mac:!x11:!embedded:SOURCES += $$TOOLS_CPP/qsettings_mac.cpp
+        darwin_x11:SOURCES += $$TOOLS_CPP/qsettings_mac.cpp
 	mac {
 		SOURCES+=3rdparty/dlcompat/dlfcn.c
 		INCLUDEPATH+=3rdparty/dlcompat

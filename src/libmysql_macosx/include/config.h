@@ -895,7 +895,7 @@
 #define HAVE_UINT 1
 
 /* system headers define ulong */
-#define HAVE_ULONG 1
+/* #undef HAVE_ULONG */ /* wrong: this config.h was generated on Linux, not macOS */
 
 /* Define to 1 if you have the <unistd.h> header file. */
 #define HAVE_UNISTD_H 1
@@ -1082,7 +1082,7 @@
 #define SYSTEM_TYPE "pc-linux-gnu"
 
 /* Whether we build for Linux */
-#define TARGET_OS_LINUX 1
+/* #undef TARGET_OS_LINUX */ /* wrong: this config.h was generated on Linux, not macOS */
 
 /* Define if you want to have threaded code. This may be undef on client code
    */

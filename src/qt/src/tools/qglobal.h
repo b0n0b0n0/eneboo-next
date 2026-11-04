@@ -80,7 +80,14 @@
 */
 
 #if defined(__DARWIN_X11__)
+   /* Qt/X11-on-Darwin build: still genuinely macOS (Q_OS_MACX/Q_OS_MAC),
+      just without the Carbon/Cocoa GUI backend. The rest of this 2003-era
+      tree only ever checks Q_OS_MAC(X), never the separate Q_OS_DARWIN
+      this branch used to define on its own, which left Q_OS_MAC false and
+      broke every "we're on a Mac" code path that isn't GUI-backend-specific
+      (precomposed filenames, CoreFoundation helpers, etc). */
 #  define Q_OS_DARWIN
+#  define Q_OS_MACX
 #elif defined(__APPLE__) && (defined(__GNUC__) || defined(__xlC__))
 #  define Q_OS_MACX
 #elif defined(__MACOSX__)
@@ -189,9 +196,10 @@
 #  if !defined(MAC_OS_X_VERSION_10_6)
 #       define MAC_OS_X_VERSION_10_6 MAC_OS_X_VERSION_10_5 + 1
 #  endif
-#  if (MAC_OS_X_VERSION_MAX_ALLOWED > MAC_OS_X_VERSION_10_6)
-#    error "This version of Mac OS X is unsupported"
-#  endif
+   /* Original code capped this at MAC_OS_X_VERSION_10_6 and #error'd
+      otherwise. This build targets X11/XQuartz, not the Carbon/Cocoa
+      backend, so nothing here actually depends on the SDK ceiling;
+      the check just blocked compiling against any modern SDK. */
 #endif
 
 
@@ -585,7 +593,7 @@
 #  if defined(QWS)
 #    define Q_WS_QWS
 #    define QT_NO_QWS_IM
-#  elif defined(Q_OS_MACX)
+#  elif defined(Q_OS_MACX) && !defined(__DARWIN_X11__)
 #    define Q_WS_MACX
 #  elif defined(Q_CYGWIN_WIN)
 #    define Q_WS_WIN

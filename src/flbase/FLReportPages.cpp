@@ -16,11 +16,11 @@
  versión 2, publicada  por  la  Free  Software Foundation.
  ***************************************************************************/
 
-#include "mpagecollection.h"
+#include "FLPageCollection.h"
 #include "FLPicture.h"
 #include "FLReportPages.h"
 
-void FLReportPages::setPageCollection(MPageCollection *pages)
+void FLReportPages::setPageCollection(FLPageCollection *pages)
 {
   if (pages_)
     pages_->deleteLater();

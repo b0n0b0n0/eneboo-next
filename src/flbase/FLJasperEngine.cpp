@@ -18,7 +18,7 @@
 
 #include <qlibrary.h>
 
-#include "mpagecollection.h"
+#include "FLPageCollection.h"
 #include "FLReportPages.h"
 #include "FLObjectFactory.h"
 #include "FLJasperEngine.h"
@@ -175,7 +175,7 @@ FLReportPages *FLJasperEngine::printReportToPages()
 
   int pageCount = printMgr->pageCount();
   QString imgFile(d->jrprintFile_ + QString::fromLatin1(".png"));
-  MPageCollection *mpages = new MPageCollection();
+  FLPageCollection *mpages = new FLPageCollection();
   QImage img;
   QPainter pte;
 
@@ -218,7 +218,7 @@ void FLJasperEngine::updateReportPages()
 
   int pageCount = printMgr->pageCount();
   QString imgFile(d->jrprintFile_ + QString::fromLatin1(".png"));
-  MPageCollection *mpages = d->reportPages_->pageCollection();
+  FLPageCollection *mpages = d->reportPages_->pageCollection();
   int mPagesCount = mpages->pageCount();
   QImage img;
   QPainter pte;

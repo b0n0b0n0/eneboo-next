@@ -811,7 +811,7 @@ void QSettings::insertSearchPath( System s, const QString &path)
 #else
     if ( s != Unix ) {
 #endif
-#if !defined(QWS) && defined(Q_OS_MAC)
+#if !defined(QWS) && defined(Q_OS_MAC) && !defined(__DARWIN_X11__)
 	if(s != Mac) //mac is respected on the mac as well
 #endif
 	    return;
@@ -857,7 +857,7 @@ void QSettings::removeSearchPath( System s, const QString &path)
 #else
     if ( s != Unix ) {
 #endif
-#if !defined(QWS) && defined(Q_OS_MAC)
+#if !defined(QWS) && defined(Q_OS_MAC) && !defined(__DARWIN_X11__)
 	if(s != Mac) //mac is respected on the mac as well
 #endif
 	    return;
@@ -2015,7 +2015,7 @@ void QSettings::setPath( const QString &domain, const QString &product, Scope sc
 #if defined(Q_WS_WIN)
     actualSearchPath = "/" + domain.mid( 0, lastDot ) + "/" + product;
     insertSearchPath( Windows, actualSearchPath );
-#elif !defined(QWS) && defined(Q_OS_MAC)
+#elif !defined(QWS) && defined(Q_OS_MAC) && !defined(__DARWIN_X11__)
     if(lastDot != -1) {
 	QString topLevelDomain = domain.right( domain.length() - lastDot - 1 ) + ".";
 	if ( !topLevelDomain.isEmpty() )

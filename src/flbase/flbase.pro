@@ -6,7 +6,7 @@ CONFIG += warn_off \
     create_prl \
     link_prl \
     qt 
-!mac:CONFIG += plugin
+!mac:!darwin_x11:CONFIG += plugin
 unix:CONFIG += x11
 win32 { 
     CONFIG += dll shared
@@ -20,23 +20,23 @@ shared {
 DESTDIR = $$PREFIX/lib
 TARGET = flbase
 INCLUDEPATH += $$ROOT/src/qt/src/kernel
+INCLUDEPATH += $$ROOT/src/qt/tools/designer/uilib
 INCLUDEPATH += $$ROOT \
     $$ROOT/src/flbase \
     $$ROOT/src/lrelease \
     $$ROOT/src/barcode \
-    $$ROOT/src/kugar \
     $$ROOT/src/advance \
     $$ROOT/src/posprinter \
     $$ROOT/src/flmail \
     $$ROOT/src/serialport \
     $$ROOT/src
 
-win32 { 
+win32 {
     INCLUDEPATH += $$ROOT/src/qsa/src/qsa
     INCLUDEPATH += $$ROOT/src/qsa/src/ide
 }
 
-mac { 
+mac|darwin_x11 {
     INCLUDEPATH += $$ROOT/src/qsa/src/qsa
     INCLUDEPATH += $$ROOT/src/qsa/src/ide
 }
@@ -51,18 +51,21 @@ enable_digidoc:INCLUDEPATH += $$ROOT/src/libdigidoc \
     $$ROOT/src/libdigidoc/openssl/crypto
 DEPENDPATH += $$ROOT/src/lrelease \
     $$ROOT/src/barcode \
-    $$ROOT/src/kugar \
     $$ROOT/src/advance \
     $$ROOT/src/flmail
 LIBS += -L$$PREFIX/lib \
     -lqui \
     -lbarcode \
-    -lkugar \
     -ladvance \
     -lflmail \
     -llrelease \
     -lxsltproc
 mac:LIBS *= -ldl -lxml2 -lxslt -lexslt
+darwin_x11 {
+    LIBS *= -ldl -lxml2 -lxslt -lexslt
+    INCLUDEPATH += /opt/homebrew/opt/openssl/include
+    LIBS += -L/opt/homebrew/opt/openssl/lib -lcrypto
+}
 enable_qwt:LIBS += -lqwt
 enable_digidoc:LIBS += -llibdigidoc \
     -lcrypto
@@ -72,6 +75,7 @@ enable_digidoc:enable_win64:DEFINES += NOCRYPT OPENSSL_NO_ASM
 load(qsa)
 VERSION = 2.5
 include(../serialport/serialport.pri)
+include(../posprinter/posprinter.pri)
 SOURCES += AQApplication.cpp \
     $$ROOT/AQConfig.cpp \
     FLAbout.cpp \
@@ -88,6 +92,8 @@ SOURCES += AQApplication.cpp \
     FLRelationMetaData.cpp \
     FLReportEngine.cpp \
     FLReportViewer.cpp \
+    FLKutTemplate.cpp \
+    FLKutRenderer.cpp \
     FLConnectDBDialog.cpp \
     FLSqlCursor.cpp \
     FLSqlQuery.cpp \
@@ -142,6 +148,8 @@ HEADERS += AQGlobal.h \
     FLRelationMetaData.h \
     FLReportEngine.h \
     FLReportViewer.h \
+    FLKutTemplate.h \
+    FLKutRenderer.h \
     FLConnectDBDialog.h \
     FLSqlCursor.h \
     FLSqlQuery.h \
@@ -177,12 +185,12 @@ HEADERS += AQGlobal.h \
     FLJasperEngine.h \
     FLJasperEngine_p.h \
     FLReportPages.h \
+    FLPageCollection.h \
     FLModulesStaticLoader_p.h \
     FLSettings.h
 HEADERS += FLDigiDoc.h
 FORMS += FLWidgetAbout.ui \
     FLWidgetConnectDB.ui \
-    FLWidgetReportViewer.ui \
     FLWidgetFieldDB.ui \
     FLWidgetTableDB.ui \
     FLWidgetScriptEditor.ui \

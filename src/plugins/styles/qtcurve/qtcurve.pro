@@ -9,6 +9,8 @@ else {
 TEMPLATE = lib
 CONFIG += warn_off plugin
 INCLUDEPATH += .
+darwin_x11:INCLUDEPATH += /opt/X11/include
+darwin_x11:LIBS += -L/opt/X11/lib -lX11
 HEADERS += qtcurve.h \
            shortcuthandler.h \
            qtc_kstyle.h \

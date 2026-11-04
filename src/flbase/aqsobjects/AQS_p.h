@@ -3364,38 +3364,38 @@ static inline QByteArray aes_256_encrypt(QByteArray *ba,
                                          const QByteArray &iv // Espera 256 bits (32 bytes)
                                         )
 {
-  EVP_CIPHER_CTX ctx;
-  EVP_CIPHER_CTX_init(&ctx);
+  EVP_CIPHER_CTX *ctx = EVP_CIPHER_CTX_new();
 
-  if (!EVP_EncryptInit_ex(&ctx, EVP_aes_256_cbc(), NULL,
+  if (!EVP_EncryptInit_ex(ctx, EVP_aes_256_cbc(), NULL,
                           (uchar *)key.data(), (uchar *)iv.data())) {
     ERR_print_errors_fp(stderr);
     AQS_IF_DEBUG(printf("AQS_p.h aes_256_encrypt: ERROR in EVP_EncryptInit_ex \n"));
+    EVP_CIPHER_CTX_free(ctx);
     return QByteArray();
   }
 
   int len = ba->size();
-  int c_len = len + ctx.cipher->block_size - 1;
+  int c_len = len + EVP_CIPHER_CTX_block_size(ctx) - 1;
   int f_len = 0;
   QByteArray res(c_len);
   uchar *ciphertext = (uchar *)res.data();
   uchar *plaintext = (uchar *)ba->data();
 
-  if (!EVP_EncryptUpdate(&ctx, ciphertext, &c_len, plaintext, len)) {
+  if (!EVP_EncryptUpdate(ctx, ciphertext, &c_len, plaintext, len)) {
     ERR_print_errors_fp(stderr);
     AQS_IF_DEBUG(printf("AQS_p.h aes_256_encrypt: ERROR in EVP_EncryptUpdate \n"));
-    EVP_CIPHER_CTX_cleanup(&ctx);
+    EVP_CIPHER_CTX_free(ctx);
     return QByteArray();
   }
 
-  if (!EVP_EncryptFinal_ex(&ctx, ciphertext + c_len, &f_len)) {
+  if (!EVP_EncryptFinal_ex(ctx, ciphertext + c_len, &f_len)) {
     ERR_print_errors_fp(stderr);
     AQS_IF_DEBUG(printf("AQS_p.h aes_256_encrypt: ERROR in EVP_EncryptFinal_ex \n"));
-    EVP_CIPHER_CTX_cleanup(&ctx);
+    EVP_CIPHER_CTX_free(ctx);
     return QByteArray();
   }
 
-  EVP_CIPHER_CTX_cleanup(&ctx);
+  EVP_CIPHER_CTX_free(ctx);
   res.truncate(c_len + f_len);
   return res;
 }
@@ -3405,13 +3405,13 @@ static inline QByteArray aes_256_decrypt(QByteArray *ba,
                                          const QByteArray &iv // Espera 256 bits (32 bytes)
                                         )
 {
-  EVP_CIPHER_CTX ctx;
-  EVP_CIPHER_CTX_init(&ctx);
+  EVP_CIPHER_CTX *ctx = EVP_CIPHER_CTX_new();
 
-  if (!EVP_DecryptInit_ex(&ctx, EVP_aes_256_cbc(), NULL,
+  if (!EVP_DecryptInit_ex(ctx, EVP_aes_256_cbc(), NULL,
                           (uchar *)key.data(), (uchar *)iv.data())) {
     ERR_print_errors_fp(stderr);
     AQS_IF_DEBUG(printf("AQS_p.h aes_256_encrypt: ERROR in EVP_DecryptInit_ex \n"));
+    EVP_CIPHER_CTX_free(ctx);
     return QByteArray();
   }
 
@@ -3422,21 +3422,21 @@ static inline QByteArray aes_256_decrypt(QByteArray *ba,
   uchar *plaintext = (uchar *)res.data();
   uchar *ciphertext = (uchar *)ba->data();
 
-  if (!EVP_DecryptUpdate(&ctx,  plaintext, &p_len, ciphertext, len)) {
+  if (!EVP_DecryptUpdate(ctx,  plaintext, &p_len, ciphertext, len)) {
     ERR_print_errors_fp(stderr);
     AQS_IF_DEBUG(printf("AQS_p.h aes_256_encrypt: ERROR in EVP_DecryptUpdate \n"));
-    EVP_CIPHER_CTX_cleanup(&ctx);
+    EVP_CIPHER_CTX_free(ctx);
     return QByteArray();
   }
 
-  if (!EVP_DecryptFinal_ex(&ctx, plaintext + p_len, &f_len)) {
+  if (!EVP_DecryptFinal_ex(ctx, plaintext + p_len, &f_len)) {
     ERR_print_errors_fp(stderr);
     AQS_IF_DEBUG(printf("AQS_p.h aes_256_encrypt: ERROR in EVP_DecryptFinal_ex \n"));
-    EVP_CIPHER_CTX_cleanup(&ctx);
+    EVP_CIPHER_CTX_free(ctx);
     return QByteArray();
   }
 
-  EVP_CIPHER_CTX_cleanup(&ctx);
+  EVP_CIPHER_CTX_free(ctx);
   res.truncate(p_len + f_len);
   return res;
 }

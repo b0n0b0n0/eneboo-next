@@ -7,7 +7,7 @@ else {
 }
 TEMPLATE = lib
 CONFIG += warn_off exceptions
-!mac:CONFIG += plugin
+!mac:!darwin_x11:CONFIG += plugin
 CONFIG -= x11 qt
 DEFINES +=  NDEBUG _REENTRANT=1 __GNUC__ unix
 SLH = \ $${LITERAL_HASH}

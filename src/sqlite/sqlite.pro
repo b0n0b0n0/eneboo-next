@@ -10,7 +10,7 @@ else {
 TEMPLATE = lib
 
 CONFIG += warn_off create_prl link_prl
-!mac:CONFIG += plugin
+!mac:!darwin_x11:CONFIG += plugin
 
 win32 {
 	CONFIG += dll exceptions shared

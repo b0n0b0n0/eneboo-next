@@ -161,8 +161,21 @@ bool qSysInfo( int *wordSize, bool *bigEndian )
     return TRUE;
 }
 
+/* qt_mac_create_fsspec and qMacVersion/qt_macver (further below) are only
+   ever called from the Carbon GUI backend's *_mac.cpp/qmacstyle_mac.cpp
+   files, which this X11/XQuartz build does not compile, and both need
+   APIs (FSSpec/FSRef/Gestalt) long removed from the macOS SDK. They stay
+   disabled behind QT_MWERKS_LEGACY_FILEMGR (never defined) rather than
+   being ported.
+   qstring2cfstring/cfstring2qstring/p_str/p2qstring/qt_mac_precomposeFileName
+   below are real callees of this X11 build (from qfile.cpp/qfiledialog.cpp)
+   and only need CoreFoundation, which is still present on modern macOS, so
+   they're compiled normally rather than disabled with the rest. */
 #if !defined(QWS) && defined(Q_OS_MAC)
 
+#include <CoreFoundation/CoreFoundation.h>
+
+#if defined(QT_MWERKS_LEGACY_FILEMGR)
 #include "qt_mac.h"
 
 // This function has descended from Apple Source Code (FSpLocationFromFullPath),
@@ -176,6 +189,7 @@ OSErr qt_mac_create_fsspec(const QString &file, FSSpec *spec)
 	ret = FSGetCatalogInfo(&fref, kFSCatInfoNone, NULL, NULL, spec, NULL);
     return ret;
 }
+#endif // QT_MWERKS_LEGACY_FILEMGR
 
 CFStringRef qstring2cfstring(const QString &str)
 {
@@ -213,6 +227,7 @@ QString p2qstring(const unsigned char *c) {
     return str;
 }
 
+#if defined(QT_MWERKS_LEGACY_FILEMGR)
 int qMacVersion()
 {
     static int macver = Qt::MV_Unknown;
@@ -228,6 +243,7 @@ int qMacVersion()
     return macver;
 }
 Qt::MacintoshVersion qt_macver = (Qt::MacintoshVersion)qMacVersion();
+#endif // QT_MWERKS_LEGACY_FILEMGR
 
 // HFS+ filesystems use decomposing unicode for certain layers in unicode
 // In general these don't look great as a user visible string.

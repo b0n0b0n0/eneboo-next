@@ -8,8 +8,9 @@ else {
 TEMPLATE = lib
 
 CONFIG += warn_off create_prl
-!mac:CONFIG += plugin
+!mac:!darwin_x11:CONFIG += plugin
 CONFIG -= qt x11
+CONFIG -= x11sm
 
 unix {
 	DEFINES += DEFAULT_CHARSET_HOME=\"/usr/share/mysql/charsets\" DATADIR=\"$$PREFIX/share/abanq\" SHAREDIR=\"$$PREFIX/share/abanq\"

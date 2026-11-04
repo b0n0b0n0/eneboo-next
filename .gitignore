@@ -2,15 +2,28 @@
 *~
 *.cache
 .moc
+.obj
 Makefile
 *.a
 *.so
+*.dylib
+*.dylib.*
 *.prl
+moc_*.cpp
+moc_*.h
+*.moc
 AQConfig.cpp
 AQConfig.h
 settings.pro
 /*.patch
 bin
+# src/qt/bin holds build output (qmake, moc, uic, the eneboo binary, etc.)
+# and is rightfully ignored by the bare "bin" rule above, but syncqt is a
+# hand-maintained source script that happens to live there (upstream ships
+# it the same way) -- keep it tracked without un-ignoring the rest of bin/.
+!/src/qt/bin/
+/src/qt/bin/*
+!/src/qt/bin/syncqt
 /abanq-build
 /*-build-*
 /src/qt/include
@@ -45,6 +58,7 @@ src/qsa/configure2/configure2
 src/qsa/tools/designer/editor/preferences.cpp
 src/qsa/tools/designer/editor/preferences.h
 src/qt/config.status
+src/qt/config.tests/mac/mac_version.cpp
 src/qt/config.tests/unix/endian/endiantest
 src/qt/config.tests/unix/ipv6/ipv6test
 src/qt/config.tests/unix/largefile/largefiletest

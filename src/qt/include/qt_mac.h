@@ -1,1 +1,1 @@
-../src/kernel/qt_mac.h
+/Users/b0n0/Projects/eneboo/src/qt/src/kernel/qt_mac.h

@@ -9,7 +9,7 @@ TEMPLATE = lib
 
 CONFIG += warn_off createprl linkprl qt
 CONFIG += enable_mailclients
-!mac:CONFIG += plugin
+!mac:!darwin_x11:CONFIG += plugin
 unix:CONFIG += x11
 
 win32 {
@@ -108,5 +108,6 @@ SOURCES += defines.cpp \
 }
            
 mac:SOURCES += $$ROOT/AQConfig.cpp
+darwin_x11:SOURCES += $$ROOT/AQConfig.cpp
 win32:SOURCES += $$ROOT/AQConfig.cpp
 

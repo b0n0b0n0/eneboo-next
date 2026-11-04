@@ -8,7 +8,7 @@ else {
 TEMPLATE = lib
 
 CONFIG += warn_off createprl linkprl qt
-!mac:CONFIG += plugin
+!mac:!darwin_x11:CONFIG += plugin
 unix:CONFIG += x11
 
 win32 {

@@ -9,7 +9,7 @@ else {
 
 TEMPLATE = lib
 CONFIG += warn_off
-!mac:CONFIG += plugin
+!mac:!darwin_x11:CONFIG += plugin
 CONFIG -= x11 qt
 
 win32 {

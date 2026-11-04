@@ -68,6 +68,7 @@
 
 #include "qwt_painter.h"
 
+
 #define Q_PI 3.14159265358979323846f
 
 const double deg2rad = 0.017453292519943295769;

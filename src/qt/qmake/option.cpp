@@ -74,7 +74,7 @@ QString Option::user_template_prefix;
 Option::TARG_MODE Option::target_mode = Option::TARG_WIN_MODE;
 #elif defined(Q_OS_MAC9)
 Option::TARG_MODE Option::target_mode = Option::TARG_MAC9_MODE;
-#elif defined(Q_OS_MACX)
+#elif defined(Q_OS_MACX) && !defined(__DARWIN_X11__)
 Option::TARG_MODE Option::target_mode = Option::TARG_MACX_MODE;
 #elif defined(Q_OS_QNX6)
 Option::TARG_MODE Option::target_mode = Option::TARG_QNX6_MODE;

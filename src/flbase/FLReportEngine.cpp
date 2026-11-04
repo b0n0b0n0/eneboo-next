@@ -1,18 +1,7 @@
 /***************************************************************************
-                      FLReportEngine.cpp  -  description
-                         -------------------
-begin                : jue jun 27 2002
-copyright            : (C) 2002-2004 by InfoSiAL S.L.
-email                : mail@infosial.com
-***************************************************************************/
-
-/***************************************************************************
- *                                                                         *
- *   This program is free software; you can redistribute it and/or modify  *
- *   it under the terms of the GNU General Public License as published by  *
- *   the Free Software Foundation; either version 2 of the License, or     *
- *   (at your option) any later version.                                   *
- *                                                                         *
+ FLReportEngine.cpp
+ -------------------
+ See FLReportEngine.h.
  ***************************************************************************/
 
 #include "FLSqlCursor.h"
@@ -27,6 +16,10 @@ email                : mail@infosial.com
 #include "FLReportPages.h"
 #include "FLObjectFactory.h"
 #include "FLReportEngine.h"
+#include "FLKutTemplate.h"
+#include "FLKutRenderer.h"
+
+#include <qfile.h>
 
 class FLReportEnginePrivate
 {
@@ -36,38 +29,13 @@ public:
     qry_(0), qFieldMtdList_(0), qGroupDict_(0), q_(q)
   {}
 
-  /**
-  Añade los datos del registro activo de la consulta dada al origen de datos del informe.
-
-  Todos los campos del registro son agregados a la estructura XML con los datos de origen
-  del informe, en un elemento tipo "Row", indicando a que nivel pertenece el registro según
-  el parámetro l. La consulta debe pasarse en un estado válido, es decir, con un registro activo.
-
-  @param l Nivel al  que pertenece el registro
-  */
   inline void addRowToReportData(int l);
-
-  /**
-  Agrupa los registros de la consulta recursivamente según el nivel de agrupamiento, y los
-  va sacando al objeo raiz XML, en el orden adecuado.
-  */
   inline void groupBy(int levelMax, QStringList &vA);
-
   inline void setQuery(FLSqlQuery *qry);
 
-  /**
-  Registros de la consulta en formato de nodos XML para Kugar
-  */
   QDomDocumentFragment rows_;
-
-  /**
-  Nombre de la plantilla del informe (fichero .kut)
-  */
   QString template_;
 
-  /**
-  Guarda la consulta origen
-  */
   FLSqlQuery *qry_;
   QStringList qFieldList_;
   QStringList qDoubleFieldList_;
@@ -107,9 +75,6 @@ inline void FLReportEnginePrivate::addRowToReportData(int l)
       }
       row.setAttribute(*it, imgFile);
     } else {
-      // ###
-      //if (!rawVal.isValid() || rawVal.isNull())
-      //  continue;
       row.setAttribute(*it, rawVal.toString());
     }
   }
@@ -177,14 +142,18 @@ inline void FLReportEnginePrivate::setQuery(FLSqlQuery *qry)
 }
 
 FLReportEngine::FLReportEngine(QObject *parent) :
-  MReportEngine(parent)
+  QObject(parent)
 {
   d = new FLReportEnginePrivate(this);
+  rd = 0;
+  rt = 0;
 }
 
 FLReportEngine::~FLReportEngine()
 {
   delete d;
+  delete rd;
+  delete rt;
 }
 
 bool FLReportEngine::setReportData(FLSqlQuery *q)
@@ -208,7 +177,7 @@ bool FLReportEngine::setReportData(FLSqlQuery *q)
   }
   if (!q->next()) {
 #ifdef FL_DEBUG
-    qWarning("FLReportEngine : " +  tr(" Consulta del informe vacía"));
+    qWarning("FLReportEngine : " +  tr(" Consulta del informe vacia"));
 #endif
     return false;
   }
@@ -233,7 +202,6 @@ bool FLReportEngine::setReportData(FLSqlQuery *q)
   *rd = tmpDoc;
   d->rows_.clear();
 
-  MReportEngine::initData();
   return true;
 }
 
@@ -241,7 +209,7 @@ bool FLReportEngine::setReportData(FLSqlCursor *t)
 {
   t = 0;
 #ifdef FL_DEBUG
-  qWarning("No implementadio todavía");
+  qWarning("No implementado todavia");
 #endif
   return false;
 }
@@ -249,27 +217,53 @@ bool FLReportEngine::setReportData(FLSqlCursor *t)
 bool FLReportEngine::setFLReportData(QDomNode n)
 {
   d->setQuery(0);
-  return MReportEngine::setReportData(n);
+  if (!rd)
+    rd = new QDomDocument("KUGAR_DATA");
+  *rd = n.toDocument();
+  if (rd->isNull() && n.isElement()) {
+    QDomDocument tmp("KUGAR_DATA");
+    tmp.appendChild(tmp.importNode(n, true));
+    *rd = tmp;
+  }
+  return !rd->isNull();
 }
 
 bool FLReportEngine::setFLReportTemplate(QDomNode n)
 {
   d->template_ = QString::null;
-  return MReportEngine::setReportTemplate(n);
+  if (!rt)
+    rt = new QDomDocument("KUGAR_TEMPLATE");
+  QDomDocument tmp("KUGAR_TEMPLATE");
+  if (n.isDocument()) {
+    *rt = n.toDocument();
+    return true;
+  }
+  tmp.appendChild(tmp.importNode(n, true));
+  *rt = tmp;
+  return true;
 }
 
 bool FLReportEngine::setFLReportTemplate(const QString &t)
 {
   d->template_ = t;
-  if (!d->qry_) {
-    return MReportEngine::setReportTemplate(
-             FLSqlConnections::database()->managerModules()->contentCached(t + ".kut")
-           );
-  } else {
-    return MReportEngine::setReportTemplate(
-             d->qry_->db()->managerModules()->contentCached(t + ".kut")
-           );
+  QString content;
+  if (!d->qry_)
+    content = FLSqlConnections::database()->managerModules()->contentCached(t + ".kut");
+  else
+    content = d->qry_->db()->managerModules()->contentCached(t + ".kut");
+
+  if (!rt)
+    rt = new QDomDocument("KUGAR_TEMPLATE");
+  QDomDocument tmp("KUGAR_TEMPLATE");
+  QString errMsg;
+  int errLine, errCol;
+  if (!tmp.setContent(content, false, &errMsg, &errLine, &errCol)) {
+    lastError_ = QString("Error de an\xC3\xA1lisis XML en la plantilla '%1' (l%2,c%3): %4")
+                 .arg(t).arg(errLine).arg(errCol).arg(errMsg);
+    return false;
   }
+  *rt = tmp;
+  return true;
 }
 
 FLSqlQuery *FLReportEngine::rptQueryData() const
@@ -282,8 +276,26 @@ QString FLReportEngine::rptNameTemplate() const
   return d->template_;
 }
 
+bool FLReportEngine::renderReportToPdf(const QString &outPdfFile, int initRow, int initCol)
+{
+  if (!rt || rt->isNull() || !rd || rd->isNull()) {
+    lastError_ = QObject::tr("Falta la plantilla o los datos del informe.");
+    return false;
+  }
 
-// Intefaz scripts
+  FLKutTemplate tpl;
+  if (!tpl.parse(*rt)) {
+    lastError_ = QObject::tr("La plantilla del informe no es un KugarTemplate valido.");
+    return false;
+  }
+
+  FLKutRenderer renderer(&tpl, rd);
+  bool ok = renderer.renderToPdf(outPdfFile, initRow, initCol);
+  if (!ok)
+    lastError_ = renderer.errorString();
+  return ok;
+}
+
 bool FLReportEngine::setReportData(FLSqlQueryInterface *q)
 {
   return setReportData(q->obj());
@@ -316,62 +328,17 @@ FLDomNodeInterface *FLReportEngine::reportTemplate() const
 
 void FLReportEngine::exportToOds(FLReportPages *pages)
 {
-  if (!pages || !pages->pageCollection())
-    return;
-  MReportEngine::exportToOds(pages->pageCollection());
+  Q_UNUSED(pages);
+  qWarning("FLReportEngine::exportToOds: no disponible (los informes ahora se generan directamente en PDF)");
 }
 
 FLReportPages *FLReportEngine::renderReport(int initRow, int initCol,
                                             bool fillRecords, FLReportPages *pages)
 {
-  MPageCollection *pgc = MReportEngine::renderReport(
-                           initRow, initCol,
-                           (pages ? pages->pageCollection() : 0),
-                           (fillRecords ? MReportEngine::FillRecords : 0)
-                         );
+  Q_UNUSED(fillRecords);
+  QString tmpFile = AQ_DISKCACHE_DIRPATH + QString("/report_%1.pdf").arg((ulong)this, 0, 16);
+  renderReportToPdf(tmpFile, initRow, initCol);
 
-  FLReportPages *pgs = new FLReportPages();
-  pgs->setPageCollection(pgc);
-  if (!fillRecords || !d->qry_ || !d->qFieldMtdList_ || d->qDoubleFieldList_.isEmpty())
-    return pgs;
-
-  QDomNodeList nl(rd->elementsByTagName("Row"));
-  QDomNamedNodeMap nm;
-  QDomNode itm, ita;
-  QString sVal;
-  double dVal;
-  bool ok;
-
-  for (uint i = 0; i < nl.count(); ++i) {
-    itm = nl.item(i);
-    if (itm.isNull())
-      continue;
-    nm = itm.attributes();
-
-    for (QStringList::const_iterator it = d->qDoubleFieldList_.begin();
-         it != d->qDoubleFieldList_.end(); ++it) {
-      ita = nm.namedItem(*it);
-      if (ita.isNull())
-        continue;
-      sVal = ita.nodeValue();
-      if (sVal.isEmpty() || sVal.upper() == "NAN")
-        continue;
-      dVal = sVal.toDouble(&ok);
-      if (!ok)
-        dVal = 0;
-      ita.setNodeValue(
-        FLUtil::formatoMiles(
-          QString::number(
-            dVal, 'f',
-            d->qFieldMtdList_->find((*it).section('.', 1, 1).lower())->partDecimal()
-          )
-        )
-      );
-    }
-  }
-
+  FLReportPages *pgs = pages ? pages : new FLReportPages();
   return pgs;
 }
-
-
-// Intefaz scripts

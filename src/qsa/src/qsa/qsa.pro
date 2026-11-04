@@ -7,7 +7,7 @@ else {
 }
 TEMPLATE	= lib
 CONFIG		+= warn_on link_prl
-!mac:CONFIG += plugin
+!mac:!darwin_x11:CONFIG += plugin
 shared:CONFIG += qt dll
 TARGET 		= qsa
 VERSION  	= 1.1.5
@@ -57,9 +57,10 @@ isEmpty(QT_INSTALL_PREFIX):QT_INSTALL_PREFIX=$(QTDIR)
 
 INCLUDEPATH	+= ../engine \
 		   ../../tools/designer/editor \
+		   $$QT_SOURCE_TREE/tools/designer/uilib \
 		   ../kernel \
-		   ../ide \		    
-			. 
+		   ../ide \
+			.
 
 DEFINES += HAVE_CONFIG_H
 DEFINES += QT_INTERNAL_XML

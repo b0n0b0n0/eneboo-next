@@ -41,11 +41,16 @@
 # define HAVE_FUNC_ISINF 1
 #endif
 
-#if defined(Q_OS_MAC)
+#if defined(Q_OS_MAC) && !defined(__DARWIN_X11__)
 #define isnan __isnan
 # undef HAVE_FUNC_ISINF
 # define HAVE_FUNC_FINITE 1  // isinf not available on Mac OS X
 #endif
+/* Modern macOS has standard isnan()/isinf() (this workaround was for
+   Mac OS X versions too old to have them); redefining isnan as a macro
+   here poisons libc++'s own <cmath>/<math.h>, whose internal
+   `using std::__math::isnan;` then expands to the hidden-visibility
+   `__isnan` and fails to resolve. */
 
 #if defined(Q_OS_IRIX) || defined(Q_OS_SOLARIS)
 # undef HAVE_FUNC_ISINF

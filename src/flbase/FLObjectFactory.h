@@ -7479,13 +7479,6 @@ public slots:
   }
 
   /**
-  Visor básico de Kugar
-  */
-  MReportViewer *rptViewer() {
-    return obj_->rptViewer();
-  }
-
-  /**
   Establece el motor de informes a usar por visor
   */
   void setReportEngine(FLReportEngine *r) {

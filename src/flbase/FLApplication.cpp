@@ -16,6 +16,7 @@ email                : mail@infosial.com
    versión 2, publicada  por  la  Free  Software Foundation.
  ***************************************************************************/
 
+#include <qmainwindow.h>
 #include <qsworkbench.h>
 
 #include "FLApplication.h"

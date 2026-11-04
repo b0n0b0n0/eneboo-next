@@ -85,12 +85,24 @@ struct QRegionPrivate {
 };
 
 
+// NOTE: the original Trolltech code declared these as fully variadic
+// "void (*)(...)" function pointers (a K&R-era trick to pass heterogeneous
+// callbacks through one type) and called the real, fixed-signature mi*
+// functions through them. On Apple's arm64 ABI, a variadic call site passes
+// arguments differently from a fixed-parameter call, so the callee read
+// garbage registers -- this crashed every QRegion operation on arm64. Using
+// correctly-typed function pointers instead removes the undefined behavior.
+typedef int (*OverlapFuncp)(QRegionPrivate *pReg, QRect *r1, QRect *r1End,
+	QRect *r2, QRect *r2End, int y1, int y2);
+typedef int (*NonOverlapFuncp)(QRegionPrivate *pReg, QRect *r, QRect *rEnd,
+	int y1, int y2);
+
 static void UnionRegion(QRegionPrivate *reg1, QRegionPrivate *reg2, QRegionPrivate *newReg);
 static void IntersectRegion(QRegionPrivate *reg1, QRegionPrivate *reg2, register QRegionPrivate *newReg);
 static void miRegionOp(register QRegionPrivate *newReg, QRegionPrivate *reg1, QRegionPrivate *reg2,
-	void (*overlapFunc)(...),
-	void (*nonOverlap1Func)(...),
-	void (*nonOverlap2Func)(...));
+	OverlapFuncp overlapFunc,
+	NonOverlapFuncp nonOverlap1Func,
+	NonOverlapFuncp nonOverlap2Func);
 #define RectangleOut 0
 #define RectangleIn  1
 #define RectanglePart 2
@@ -293,9 +305,6 @@ SOFTWARE.
  */
 /* $XFree86: xc/lib/X11/Region.c,v 1.1.1.2.2.2 1998/10/04 15:22:50 hohndel Exp $ */
 
-typedef void (*voidProcp)(...);
-
-
 static
 void UnionRectWithRegion(register const QRect *rect, QRegionPrivate *source, QRegionPrivate *dest)
 {
@@ -479,7 +488,7 @@ IntersectRegion(QRegionPrivate *reg1, QRegionPrivate *reg2, register QRegionPriv
         newReg->numRects = 0;
     else
 	miRegionOp (newReg, reg1, reg2,
-    		(voidProcp) miIntersectO, (voidProcp) NULL, (voidProcp) NULL);
+    		(OverlapFuncp) miIntersectO, (NonOverlapFuncp) NULL, (NonOverlapFuncp) NULL);
 
     /*
      * Can't alter newReg's extents before we call miRegionOp because
@@ -668,9 +677,9 @@ miCoalesce (register QRegionPrivate *pReg, int prevStart, int curStart)
 /* static void*/
 static void
 miRegionOp(register QRegionPrivate *newReg, QRegionPrivate *reg1, QRegionPrivate *reg2,
-	void (*overlapFunc)(...),
-	void (*nonOverlap1Func)(...),
-	void (*nonOverlap2Func)(...))
+	OverlapFuncp overlapFunc,
+	NonOverlapFuncp nonOverlap1Func,
+	NonOverlapFuncp nonOverlap2Func)
     //register Region 	newReg;	    	    	/* Place to store result */
     //Region	  	reg1;	    	    	/* First region in operation */
     //Region	  	reg2;	    	    	/* 2d region in operation */
@@ -791,7 +800,7 @@ miRegionOp(register QRegionPrivate *newReg, QRegionPrivate *reg1, QRegionPrivate
 	    top = QMAX(r1->top(),ybot+1);
 	    bot = QMIN(r1->bottom(),r2->top()-1);
 
-	    if ((nonOverlap1Func != (voidProcp)NULL) && bot >= top)
+	    if ((nonOverlap1Func != (NonOverlapFuncp)NULL) && bot >= top)
 	    {
 		(* nonOverlap1Func) (newReg, r1, r1BandEnd, top, bot);
 	    }
@@ -803,7 +812,7 @@ miRegionOp(register QRegionPrivate *newReg, QRegionPrivate *reg1, QRegionPrivate
 	    top = QMAX(r2->top(),ybot+1);
 	    bot = QMIN(r2->bottom(),r1->top()-1);
 
-	    if ((nonOverlap2Func != (voidProcp)NULL) && bot >= top)
+	    if ((nonOverlap2Func != (NonOverlapFuncp)NULL) && bot >= top)
 	    {
 		(* nonOverlap2Func) (newReg, r2, r2BandEnd, top, bot);
 	    }
@@ -863,7 +872,7 @@ miRegionOp(register QRegionPrivate *newReg, QRegionPrivate *reg1, QRegionPrivate
     curBand = newReg->numRects;
     if (r1 != r1End)
     {
-	if (nonOverlap1Func != (voidProcp)NULL)
+	if (nonOverlap1Func != (NonOverlapFuncp)NULL)
 	{
 	    do
 	    {
@@ -878,7 +887,7 @@ miRegionOp(register QRegionPrivate *newReg, QRegionPrivate *reg1, QRegionPrivate
 	    } while (r1 != r1End);
 	}
     }
-    else if ((r2 != r2End) && (nonOverlap2Func != (voidProcp)NULL))
+    else if ((r2 != r2End) && (nonOverlap2Func != (NonOverlapFuncp)NULL))
     {
 	do
 	{
@@ -1085,8 +1094,8 @@ static void UnionRegion(QRegionPrivate *reg1, QRegionPrivate *reg2, QRegionPriva
         return;
     }
 
-    miRegionOp (newReg, reg1, reg2, (voidProcp) miUnionO,
-    		(voidProcp) miUnionNonO, (voidProcp) miUnionNonO);
+    miRegionOp (newReg, reg1, reg2, (OverlapFuncp) miUnionO,
+    		(NonOverlapFuncp) miUnionNonO, (NonOverlapFuncp) miUnionNonO);
 
     qt_setCoords( &newReg->extents,
 		  QMIN(reg1->extents.left(), reg2->extents.left()),
@@ -1292,8 +1301,8 @@ static void SubtractRegion(QRegionPrivate *regM, QRegionPrivate *regS, register 
 	return;
     }
 
-    miRegionOp (regD, regM, regS, (voidProcp) miSubtractO,
-    		(voidProcp) miSubtractNonO1, (voidProcp) NULL);
+    miRegionOp (regD, regM, regS, (OverlapFuncp) miSubtractO,
+    		(NonOverlapFuncp) miSubtractNonO1, (NonOverlapFuncp) NULL);
 
     /*
      * Can't alter newReg's extents before we call miRegionOp because

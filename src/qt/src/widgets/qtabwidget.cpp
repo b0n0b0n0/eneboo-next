@@ -239,7 +239,7 @@ QTabWidget::QTabWidget( QWidget *parent, const char *name, WFlags f )
     setFocusProxy( d->tabs );
 
     installEventFilter( this );
-#ifdef Q_OS_MACX
+#if defined(Q_OS_MACX) && !defined(QT_NO_STYLE_MAC)
     if (::qt_cast<QMacStyle*>(&style()))
         setMargin(10); // According to HIGuidelines at least.
 #endif

@@ -139,7 +139,7 @@ char *LibraryLoader::fileName2libName(const char *fileName)
   int n = strlen(fileName) - 4;
   char *ln = new char[n + 1];
 #elif defined( TKCSSL_MAC )
-  char *pos = strstr(fileName, ".dylib");
+  const char *pos = strstr(fileName, ".dylib");
   int n = pos - fileName - 6;
   char *ln = new char[n + 1];
   fileName += 6;

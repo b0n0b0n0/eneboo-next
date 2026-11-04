@@ -1,0 +1,83 @@
+#!/usr/bin/perl
+#
+# Minimal replacement for Qt3's upstream bin/syncqt.
+#
+# This repository's .gitignore has a bare "bin" entry, which matches
+# src/qt/bin/ at any depth and silently excluded the real syncqt from
+# every branch/tag in this repo's history. configure calls this script
+# (via `perl $relpath/bin/syncqt -inc <includedir>`) to populate
+# include/ with the public headers that live under src/<module>/, so
+# -I$(QTDIR)/include finds flat names like <qstringlist.h>.
+#
+# This version only does the one thing Eneboo's build actually needs:
+# symlink every src/**/*.h into include/ (or include/private/ for
+# *_p.h / anything already under a private/ directory), without
+# touching files that are real (non-symlink) tracked headers already
+# committed under include/ (the handful of mac/* headers force-added
+# despite the .gitignore bug).
+
+use strict;
+use warnings;
+use File::Basename;
+use File::Spec;
+use File::Path qw(make_path);
+use Cwd qw(abs_path);
+
+my $incdir;
+for (my $i = 0; $i <= $#ARGV; $i++) {
+    if ($ARGV[$i] eq '-inc') {
+        $incdir = $ARGV[$i + 1];
+    }
+}
+die "Usage: syncqt -inc <includedir>\n" unless $incdir;
+
+my $root   = abs_path(File::Spec->catdir(dirname(abs_path($0)), ".."));
+my $srcdir = File::Spec->catdir($root, "src");
+
+make_path($incdir);
+make_path(File::Spec->catdir($incdir, "private"));
+
+my %seen;
+my $count = 0;
+
+sync_dir($srcdir);
+
+print "syncqt: linked $count headers into $incdir\n";
+
+sub sync_dir {
+    my ($dir) = @_;
+    opendir(my $dh, $dir) or return;
+    for my $entry (sort readdir $dh) {
+        next if $entry eq '.' or $entry eq '..';
+        # 3rdparty bundles vendored libs (freetype, zlib, ...) with their
+        # own per-platform header variants and internal relative includes;
+        # they are not part of Qt's flat public-header namespace and
+        # syncing them causes bogus cross-platform name collisions.
+        next if $entry eq '3rdparty';
+        my $path = File::Spec->catfile($dir, $entry);
+        if (-d $path) {
+            sync_dir($path);
+        }
+        elsif ($entry =~ /\.h$/) {
+            my $private = ($entry =~ /_p\.h$/) || ($path =~ m{/private/});
+            my $target = $private
+                ? File::Spec->catfile($incdir, "private", $entry)
+                : File::Spec->catfile($incdir, $entry);
+
+            if (-e $target && !-l $target) {
+                # Real tracked header (committed despite the .gitignore bug) - keep it.
+                next;
+            }
+            if (-l $target && $seen{$entry} && readlink($target) ne $path) {
+                warn "syncqt: header name collision for $entry: "
+                   . readlink($target) . " vs $path\n";
+            }
+            unlink($target) if -l $target;
+            symlink($path, $target)
+                or warn "syncqt: cannot symlink $path -> $target: $!\n";
+            $seen{$entry} = 1;
+            $count++;
+        }
+    }
+    closedir $dh;
+}

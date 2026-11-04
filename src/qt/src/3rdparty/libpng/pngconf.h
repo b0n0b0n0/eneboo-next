@@ -230,8 +230,14 @@
  * on non-Mac platforms.
  */
 #ifndef MACOS
-#  if (defined(__MWERKS__) && defined(macintosh)) || defined(applec) || \
-      defined(THINK_C) || defined(__SC__) || defined(TARGET_OS_MAC)
+   /* TARGET_OS_MAC (from <TargetConditionals.h>) is true on any Darwin
+      host, including this X11/XQuartz build - but <fp.h> below is a
+      classic pre-OS X Mac Toolbox header that was never part of OS X,
+      let alone modern macOS, so __DARWIN_X11__ opts back out to the
+      plain <math.h> path, which is what this build actually needs. */
+#  if ((defined(__MWERKS__) && defined(macintosh)) || defined(applec) || \
+      defined(THINK_C) || defined(__SC__) || defined(TARGET_OS_MAC)) && \
+      !defined(__DARWIN_X11__)
 #    define MACOS
 #  endif
 #endif

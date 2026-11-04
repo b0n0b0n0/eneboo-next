@@ -8,8 +8,9 @@ else {
 
 TEMPLATE = lib
 CONFIG += warn_off create_prl
-!mac:CONFIG += plugin
+!mac:!darwin_x11:CONFIG += plugin
 CONFIG -= qt x11
+CONFIG -= x11sm
 
 unix {
 	DEFINES += DEFAULT_CHARSET_HOME=\"/usr/share/mysql/charsets\" DATADIR=\"$$PREFIX/share/abanq\" SHAREDIR=\"$$PREFIX/share/abanq\"
@@ -22,7 +23,7 @@ win32 {
 	DEFINES -= UNICODE
 }
 
-macx {
+macx|darwin_x11 {
 	DEFINES += UNDEF_THREADS_HACK HAVE_DARWIN_THREADS _P1003_1B_VISIBLE SIGNAL_WITH_VIO_CLOSE SIGNALS_DONT_BREAK_READ IGNORE_SIGHUP_SIGQUIT
 	LIBS += -L$$PREFIX/lib -lz
 	QMAKE_CFLAGS += -fno-common
