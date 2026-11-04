@@ -57,6 +57,23 @@ static QString formatKutDate(const QDate &d, int fmt)
 }
 
 // ---------------------------------------------------------------------------
+// FLKutSpecial
+// ---------------------------------------------------------------------------
+
+void FLKutSpecial::setSpecialValue(const QDate &reportDate, int pageNumber)
+{
+  switch (specialType) {
+    case SpecPageNumber:
+      text = QString::number(pageNumber);
+      break;
+    case SpecDate:
+    default:
+      text = reportDate.isValid() ? formatKutDate(reportDate, dateFormat) : QString::null;
+      break;
+  }
+}
+
+// ---------------------------------------------------------------------------
 // FLKutField
 // ---------------------------------------------------------------------------
 

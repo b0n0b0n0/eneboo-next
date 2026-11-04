@@ -22,6 +22,7 @@
 #include <qdom.h>
 #include <qpainter.h>
 #include <qrect.h>
+#include <qdatetime.h>
 
 /** Base geometry/appearance shared by every drawable .kut object. */
 class FLKutObject
@@ -259,6 +260,12 @@ public:
 
   int specialType;
   int dateFormat;
+
+  /** Sets text from the report's current date/page number, per
+      specialType - mirrors Kugar's MReportSection::draw() setting each
+      MSpecialObject's text just before drawing it. Defined in
+      FLKutTemplate.cpp (needs the date-formatting table). */
+  void setSpecialValue(const QDate &reportDate, int pageNumber);
 };
 
 /** One report band (ReportHeader, PageHeader, Detail, DetailHeader,
@@ -342,8 +349,11 @@ public:
   }
 
   /** Draws every object in this band at the given page offset. Returns
-      the (possibly grown) effective height used. */
-  int draw(QPainter &p, int xoffset, int yoffset) const {
+      the (possibly grown) effective height used. reportDate/pageNumber
+      feed any Special (date/page-number) objects in this band, matching
+      Kugar's MReportSection::draw(). */
+  int draw(QPainter &p, int xoffset, int yoffset,
+           const QDate &reportDate = QDate(), int pageNumber = 0) const {
     int newH = height;
     QPtrListIterator<FLKutLine> itLine(lines);
     for (FLKutLine *ln; (ln = itLine.current()); ++itLine) {
@@ -376,6 +386,7 @@ public:
     }
     QPtrListIterator<FLKutSpecial> itSpec(specials);
     for (FLKutSpecial *sp; (sp = itSpec.current()); ++itSpec) {
+      sp->setSpecialValue(reportDate, pageNumber);
       int yPos = sp->drawAtBottom ? newH - sp->h : sp->y;
       p.save();
       p.translate(xoffset + sp->x, yoffset + yPos);

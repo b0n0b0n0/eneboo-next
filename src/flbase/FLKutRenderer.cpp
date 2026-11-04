@@ -59,7 +59,7 @@ QDomElement FLKutRenderer::rowAt(uint i) const
 
 void FLKutRenderer::drawSectionAt(FLKutSection &sec, int xoffset, int yoffset)
 {
-  sec.draw(*painter_, xoffset, yoffset);
+  sec.draw(*painter_, xoffset, yoffset, reportDate_, pageNumber_);
 }
 
 void FLKutRenderer::drawFixedSection(FLKutSection &sec, bool isFirstPage, bool isLastPage)
@@ -72,6 +72,18 @@ void FLKutRenderer::drawFixedSection(FLKutSection &sec, bool isFirstPage, bool i
   }
   if (!fire || !sec.exists())
     return;
+
+  // ReportHeader/PageHeader/PageFooter/ReportFooter are drawn outside the
+  // per-record loop that feeds plain Fields (setDetailFieldValues() only
+  // runs for Detail bands - matching Kugar's own engine, where these bands
+  // likewise never bind a Field to a record). Their CalcFields, however,
+  // accumulate real data via feedAccumulators()/resetLevelAccumulators()
+  // (ReportFooter's do, across the whole report) and must be turned into
+  // display text before drawing, or only the box/border ever shows.
+  QPtrListIterator<FLKutCalcField> itc(sec.calcFields);
+  for (FLKutCalcField *cf; (cf = itc.current()); ++itc)
+    cf->setCalculatedValue();
+
   int h = sec.dynamicHeight(*painter_);
   drawSectionAt(sec, currX_, currY_);
   currY_ += h;
@@ -270,7 +282,7 @@ void FLKutRenderer::drawDetail(int level, uint &currRecord, int initRow, int ini
 
       if (detail->mustBeDrawed(record)) {
         setDetailFieldValues(*detail, record);
-        int h = detail->draw(*painter_, currX_, currY_);
+        int h = detail->draw(*painter_, currX_, currY_, reportDate_, pageNumber_);
         if (!h)
           h = detail->height;
         currX_ += detail->width;

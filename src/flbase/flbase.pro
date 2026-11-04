@@ -2,6 +2,13 @@ PRJ_MODULE      = FLBase
 exists(../../settings.pro):include(../../settings.pro)
 else:error("settings.pro missing, unable to build")
 TEMPLATE = lib
+# Keeps generated moc_*.cpp out of aqsobjects/, which aqsobjects.pri globs
+# into SOURCES with "aqsobjects/*.cpp" - without this, moc output from a
+# previous build sits right next to the sources it was generated from and
+# gets picked up a second time by that glob, double-adding it to the next
+# regenerated Makefile's OBJECTS list and producing duplicate-symbol link
+# errors.
+MOC_DIR = .moc
 CONFIG += warn_off \
     create_prl \
     link_prl \
