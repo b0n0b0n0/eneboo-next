@@ -24,6 +24,9 @@
 #include <qrect.h>
 #include <qdatetime.h>
 #include <qpixmap.h>
+#include <qimage.h>
+
+#include "FLKutFreeType.h"
 
 /** Base geometry/appearance shared by every drawable .kut object. */
 class FLKutObject
@@ -176,6 +179,46 @@ public:
       }
     }
     drawBase(p);
+
+    // Custom display fonts (e.g. Androgyne): Qt3's own font system here
+    // can't load an arbitrary installed OTF/TTF by family name (plain X11
+    // core fonts, no Xft/fontconfig), so FontFamily='Androgyne' alone
+    // would silently fall back to a default font. Rasterize it ourselves
+    // via FreeType instead; single line only; multi-line (changeHeight or
+    // genuinely wrapped) text falls through to the normal Qt text path so
+    // long body text always gets real word-wrap.
+    if (!wordWrap && !text.stripWhiteSpace().isEmpty()) {
+      QString fontFile = FLKutFreeType::fontFileForFamily(fontFamily);
+      if (!fontFile.isEmpty()) {
+        const int oversample = 3;
+        int pixelHeight = (int)(fontSize * (78.0 / 72.0) * oversample + 0.5);
+        if (pixelHeight > 0) {
+          QImage img;
+          QColor bg = transparent ? Qt::white : backgroundColor;
+          if (FLKutFreeType::renderText(fontFile, text.stripWhiteSpace(),
+                                         pixelHeight, foregroundColor, bg, img)) {
+            double dw = (double)img.width() / oversample;
+            double dh = (double)img.height() / oversample;
+            double dx, dy;
+            switch (hAlignment) {
+              case HCenter: dx = (w - dw) / 2.0; break;
+              case HRight:  dx = w - dw;         break;
+              default:      dx = 0.0;            break;
+            }
+            switch (vAlignment) {
+              case VMiddle: dy = (drawH - dh) / 2.0; break;
+              case VBottom: dy = drawH - dh;         break;
+              default:      dy = 0.0;                break;
+            }
+            QPixmap pm;
+            pm.convertFromImage(img);
+            p.drawPixmap(QRect((int)dx, (int)dy, (int)(dw + 0.5), (int)(dh + 0.5)), pm);
+            return modHeight;
+          }
+        }
+      }
+    }
+
     p.setFont(f);
     p.setPen(foregroundColor);
     p.drawText(0, 0, w, drawH, textFlags(), text);

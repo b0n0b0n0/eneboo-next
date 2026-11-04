@@ -243,10 +243,12 @@ say "5/6  Installing runtime resources (share/eneboo)"
 SHAREDIR="$QTDIR/share/eneboo"
 mkdir -p "$SHAREDIR/images" "$SHAREDIR/forms" "$SHAREDIR/tables" \
          "$SHAREDIR/translations" "$SHAREDIR/scripts" "$SHAREDIR/queries" \
-         "$SHAREDIR/reports" "$SHAREDIR/tmp" "$SHAREDIR/doc" "$SHAREDIR/packages"
+         "$SHAREDIR/reports" "$SHAREDIR/tmp" "$SHAREDIR/doc" "$SHAREDIR/packages" \
+         "$SHAREDIR/fonts"
 
 cp -f "$ROOT/src/fllite/images/icon"*.png "$SHAREDIR/images" 2>/dev/null
 cp -f "$ROOT/src/images/reports/"*.png "$SHAREDIR/images" 2>/dev/null
+cp -f "$ROOT/src/fonts/"*.otf "$SHAREDIR/fonts" 2>/dev/null
 cp -f "$ROOT/src/forms/"*.ui "$SHAREDIR/forms" 2>/dev/null
 cp -f "$ROOT/src/tables/"*.mtd "$SHAREDIR/tables" 2>/dev/null
 cp -f "$ROOT/src/translations/"*.ts "$SHAREDIR/translations" 2>/dev/null
