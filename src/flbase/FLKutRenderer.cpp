@@ -253,8 +253,20 @@ void FLKutRenderer::drawDetail(int level, uint &currRecord, int initRow, int ini
   if (dHeader) {
     if (!canDrawDetailHeader(level, dHeader, detail))
       newPage();
-    drawSectionAt(*dHeader, currX_, currY_);
-    currY_ += dHeader->dynamicHeight(*painter_);
+    // Kugar's own engine (MReportEngine::drawDetailHeader) binds this
+    // band's Fields/CalcFields to the first record of the group it is
+    // about to introduce - this is where header-style per-document data
+    // (e.g. an albaran's client/number/date) actually lives, as opposed
+    // to ReportHeader/PageHeader which are never bound to any record.
+    // currRecord is that first record's index; rowAt() on an out-of-range
+    // index safely yields a null element, so mustBeDrawed()/field lookups
+    // on it just resolve to "true"/empty, matching the original engine.
+    QDomElement firstRecord = rowAt(currRecord);
+    if (dHeader->mustBeDrawed(firstRecord)) {
+      setDetailFieldValues(*dHeader, firstRecord);
+      drawSectionAt(*dHeader, currX_, currY_);
+      currY_ += dHeader->dynamicHeight(*painter_);
+    }
   }
 
   if (!detail) {
