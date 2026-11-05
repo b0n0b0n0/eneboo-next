@@ -70,15 +70,19 @@ LIBS += -L$$PREFIX/lib \
 mac:LIBS *= -ldl -lxml2 -lxslt -lexslt
 darwin_x11 {
     LIBS *= -ldl -lxml2 -lxslt -lexslt
-    INCLUDEPATH += /opt/homebrew/opt/openssl/include
-    LIBS += -L/opt/homebrew/opt/openssl/lib -lcrypto
+    # Overridable via settings.pro (e.g. the x86_64 build points these at
+    # its own cross-built prefix instead of Apple Silicon Homebrew's).
+    isEmpty(OPENSSL_PREFIX):OPENSSL_PREFIX = /opt/homebrew/opt/openssl
+    isEmpty(FREETYPE_PREFIX):FREETYPE_PREFIX = /opt/homebrew/opt/freetype
+    INCLUDEPATH += $$OPENSSL_PREFIX/include
+    LIBS += -L$$OPENSSL_PREFIX/lib -lcrypto
     # FreeType: used by FLKutFreeType to render custom display fonts (e.g.
     # Androgyne) in PDF reports. Qt3 here has no Xft/fontconfig support (see
     # FLKutFreeType.cpp), so FontFamily='...' alone can't reach an arbitrary
     # installed OTF/TTF - this is a small, report-engine-local workaround,
     # not a change to Qt's own font system.
-    INCLUDEPATH += /opt/homebrew/opt/freetype/include/freetype2
-    LIBS += -L/opt/homebrew/opt/freetype/lib -lfreetype
+    INCLUDEPATH += $$FREETYPE_PREFIX/include/freetype2
+    LIBS += -L$$FREETYPE_PREFIX/lib -lfreetype
 }
 enable_qwt:LIBS += -lqwt
 enable_digidoc:LIBS += -llibdigidoc \
