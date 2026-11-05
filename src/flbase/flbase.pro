@@ -112,6 +112,13 @@ enable_digidoc:LIBS += -llibdigidoc \
 enable_digidoc:mac:LIBS += -lssl -lxml2
 enable_digidoc:enable_win64:DEFINES += NOCRYPT OPENSSL_NO_ASM
 
+# qrcodegen.c (3rdparty/qrcodegen) is written in C99 (block-scoped "for (int
+# i = ...)" loop variables, several per function) - the project's default C
+# dialect for plain .c sources is gnu89, under which those become illegal
+# redefinitions. This is the only plain .c file in flbase.pro's SOURCES, so
+# raising the whole target's C standard is safe.
+QMAKE_CFLAGS += -std=gnu99
+
 load(qsa)
 VERSION = 2.5
 include(../serialport/serialport.pri)
@@ -154,6 +161,8 @@ SOURCES += AQApplication.cpp \
     FLSha1.cpp \
     FLVerifactu.cpp \
     FLVerifactuSigner.cpp \
+    FLQrCode.cpp \
+    3rdparty/qrcodegen/qrcodegen.c \
     FLDiskCache.cpp \
     FLSqlSavePoint.cpp \
     FLAccessControl.cpp \
@@ -213,6 +222,8 @@ HEADERS += AQGlobal.h \
     FLSha1.h \
     FLVerifactu.h \
     FLVerifactuSigner.h \
+    FLQrCode.h \
+    3rdparty/qrcodegen/qrcodegen.h \
     FLDiskCache.h \
     FLSqlSavePoint.h \
     FLAccessControl.h \

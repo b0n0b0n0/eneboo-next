@@ -376,7 +376,15 @@ class FLKutField : public FLKutLabel
 public:
   enum DataType {
     String = 0, Integer = 1, Float = 2, Date = 3,
-    Currency = 4, Pixmap = 5, Codbar = 6, Bool = 7
+    Currency = 4, Pixmap = 5, Codbar = 6, Bool = 7,
+    // Not part of Kugar's original DataType set (same kind of deliberate
+    // small extension as Picture, see FLKutPicture above): a real QR code
+    // (FLQrCode), distinct from the pre-existing, still-unimplemented
+    // Codbar (a linear/other barcode symbology, not a QR) so that adding
+    // this doesn't change the behaviour of any existing Codbar field in a
+    // template (e.g. i_facturascli.kut already has one, bound to
+    // facturascli.codigo, that was never meant to be a QR).
+    QRCode = 8
   };
 
   FLKutField() :
@@ -397,6 +405,15 @@ public:
   /** Formats a raw (string) data value per this field's DataType and sets
       text + foreground color (negative-value coloring) accordingly. */
   void setValueFromData(const QString &raw);
+
+  /** QRCode fields draw their text (set by setValueFromData() to the raw
+      value, e.g. a QR URL) as a QR code via FLQrCode - vectorial
+      p.fillRect()-style modules, never rasterized through a QPixmap/QImage
+      (see the -dColorImageFilter comment in FLKutRenderer.cpp for why).
+      Every other DataType (Codbar included - still unimplemented, left as
+      before) keeps FLKutLabel's own text drawing unchanged. Defined in
+      FLKutTemplate.cpp (needs FLQrCode). */
+  int draw(QPainter &p) const;
 };
 
 class FLKutCalcField : public FLKutField

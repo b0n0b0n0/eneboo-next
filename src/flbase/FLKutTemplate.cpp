@@ -6,6 +6,7 @@
 
 #include "FLKutTemplate.h"
 #include "AQConfig.h"
+#include "FLQrCode.h"
 
 #include <qregexp.h>
 #include <qapplication.h>
@@ -220,7 +221,51 @@ void FLKutField::setValueFromData(const QString &rawIn)
       // rather than show garbled text.
       text = QString::null;
       break;
+
+    case QRCode:
+      // Rendered as a real QR code by FLKutField::draw() (FLQrCode), not as
+      // text - keep the raw value (the QR's URL content, e.g.
+      // FLVerifactu::urlQRNoVerifactu()) verbatim in text_ so draw() has
+      // something to encode.
+      text = raw;
+      break;
   }
+}
+
+int FLKutField::draw(QPainter &p) const
+{
+  if (fieldName_dataType != QRCode)
+    return FLKutLabel::draw(p);
+
+  drawBase(p);
+  if (text.isEmpty() || w <= 0 || h <= 0)
+    return 0;
+
+  FLQrCode qr;
+  if (!qr.generar(text))
+    return 0;
+
+  int side = qr.lado();
+  if (side <= 0)
+    return 0;
+
+  // El QR ocupa el mayor cuadrado centrado que quepa en w x h, pintado
+  // modulo a modulo con p.fillRect() (ningun QPixmap/QImage de por medio).
+  int moduleSize = (w < h ? w : h) / side;
+  if (moduleSize <= 0)
+    moduleSize = 1;
+  int qrPixels = moduleSize * side;
+  int offsetX = (w - qrPixels) / 2;
+  int offsetY = (h - qrPixels) / 2;
+
+  for (int y = 0; y < side; ++y) {
+    for (int x = 0; x < side; ++x) {
+      if (qr.modulo(x, y))
+        p.fillRect(offsetX + x * moduleSize, offsetY + y * moduleSize, moduleSize, moduleSize, Qt::black);
+    }
+  }
+
+  return 0;
 }
 
 // ---------------------------------------------------------------------------
