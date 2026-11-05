@@ -110,7 +110,14 @@ public:
   /** Fills the background (unless transparent) and strokes the border, in a
       painter already translated so (0,0) is this object's top-left. */
   void drawBase(QPainter &p) const {
-    if (!transparent)
+    // A field with Width='0' in the .kut (several report templates use
+    // this for a CallFunction field whose value is never actually
+    // rendered, just reserving a data slot) should paint nothing: the
+    // QPainter::fillRect(0,0,0,h,...) call below is a degenerate,
+    // zero-area rectangle, but Ghostscript's PostScript rasterizer draws
+    // it as a thin visible hairline instead of nothing, so guard it
+    // explicitly rather than relying on that fill being a no-op.
+    if (!transparent && w > 0 && h > 0)
       p.fillRect(0, 0, w, h, backgroundColor);
     if (borderWidth > 0 && borderStyle != Qt::NoPen) {
       QPen pen(borderColor, borderWidth, (Qt::PenStyle)borderStyle);
