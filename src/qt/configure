@@ -51,11 +51,25 @@ PLATFORM_QWS=no
 PLATFORM_QNX=no
 PLATFORM_WIN=no
 
-if [ -f $relpath/src/kernel/qapplication_mac.cpp ] && [ -d /System/Library/Frameworks/Carbon.framework ]; then
+if [ -f $relpath/src/kernel/qapplication_mac.cpp ] && [ -f /System/Library/Frameworks/Carbon.framework/Headers/Carbon.h ]; then
     # Qt/Mac
     # ~ the Carbon SDK exists
     # ~ src/kernel/qapplication_mac.cpp is present
     # ~ this is the internal edition and Qt/Mac sources exist
+    #
+    # Checks for the actual Carbon.h header, not just the framework
+    # bundle directory: modern macOS keeps Carbon.framework's directory
+    # around as an empty stub (Versions/, Resources/, no Headers/ at
+    # all) long after removing the headers themselves, so the bundle
+    # existing proves nothing. Getting this wrong doesn't just affect
+    # qapplication_mac.cpp (dead code for this X11-on-Darwin build
+    # either way, see the darwin-g++ case in the EXTRA_CFLAGS switch
+    # below) - CFG_ACCESSIBILITY further down defaults to "yes" only
+    # when PLATFORM_MAC is, which wires in QT_ACCESSIBILITY_SUPPORT
+    # and every QAccessible::updateAccessibility() call in qwidget.cpp
+    # et al., with no qaccessible_x11.cpp in this tree to define it -
+    # an undefined-symbol link failure, not a compile error, so it
+    # doesn't show up until the final link of libqt-mt itself.
     PLATFORM_MAC=maybe
 elif [ -f $relpath/src/kernel/qapplication_qws.cpp ]; then
     # Qt/Embedded
