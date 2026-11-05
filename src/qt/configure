@@ -2439,7 +2439,18 @@ case $UNAME_SYSTEM:$PLATFORM in
 			if [ "$PLATFORM_MAC" = "yes" ]; then
 			echo "CARBON_LFLAGS +=-framework CoreServices" >>$mkfile
 			EXTRA_LFLAGS="$EXTRA_LFLAGS \$(CARBON_LFLAGS)"
-			EXTRA_CFLAGS="$EXTRA_CFLAGS \$(CARBON_CFLAGS) -DQT_MACOSX_VERSION=$QT_MAC_VERSION"
+			# QT_MAC_VERSION comes from config.tests/mac/mac_version.test,
+			# which detects the OS version via Gestalt() from Carbon.h - on
+			# any macOS new enough to have dropped Carbon (its framework
+			# bundle can still exist as an empty stub, so the earlier
+			# existence check above doesn't catch this), that test program
+			# fails to build and QT_MAC_VERSION comes back empty. Qt's own
+			# code only ever compares this macro numerically (see qt_mac.h,
+			# qwindowdefs.h, qgl.h), so default it to 0 instead of emitting
+			# a bare "-DQT_MACOSX_VERSION=" - that left the macro *defined*
+			# as nothing, which made every one of those numeric comparisons
+			# a preprocessor syntax error instead of just evaluating false.
+			EXTRA_CFLAGS="$EXTRA_CFLAGS \$(CARBON_CFLAGS) -DQT_MACOSX_VERSION=${QT_MAC_VERSION:-0}"
 			EXTRA_SOURCES="qurl.o qsettings_mac.o"
 			elif [ "$PLATFORM" = "darwin-g++" ]; then
 			# Qt/X11-on-Darwin: not PLATFORM_MAC (no Carbon), but still a
