@@ -224,6 +224,7 @@
 #include "AQSVar_p.h"
 #include "AQSVBoxLayout_p.h"
 #include "AQSVButtonGroup_p.h"
+#include "AQSVerifactu_p.h"
 #include "AQSVGroupBox_p.h"
 #include "AQSWheelEvent_p.h"
 #include "AQSWidget_p.h"
@@ -434,6 +435,7 @@
          AQ_REG_WRAP_AQOBJECT(Var); \
          AQ_REG_WRAP(VBoxLayout); \
          AQ_REG_WRAP(VButtonGroup); \
+         AQ_REG_WRAP_AQOBJECT(Verifactu); \
          AQ_REG_WRAP(VGroupBox); \
          AQ_REG_WRAP(WheelEvent); \
          AQ_REG_WRAP(Widget); \
@@ -644,6 +646,7 @@
          AQ_CRE_WRAP_VOIDPTR_AQOBJECT(Var); \
          AQ_CRE_WRAP_OBJECT(VBoxLayout); \
          AQ_CRE_WRAP_OBJECT(VButtonGroup); \
+         AQ_CRE_WRAP_VOIDPTR_AQOBJECT(Verifactu); \
          AQ_CRE_WRAP_OBJECT(VGroupBox); \
          AQ_CRE_WRAP_VOIDPTR(WheelEvent); \
          AQ_CRE_WRAP_OBJECT(Widget); \
@@ -849,6 +852,7 @@
          AQ_REG_CLASS_AQOBJECT(Var); \
          AQ_REG_CLASS(VBoxLayout); \
          AQ_REG_CLASS(VButtonGroup); \
+         AQ_REG_CLASS_AQOBJECT(Verifactu); \
          AQ_REG_CLASS(VGroupBox); \
          AQ_REG_CLASS(WheelEvent); \
          AQ_REG_CLASS(Widget); \
@@ -1054,6 +1058,7 @@
          AQ_CRE_VOIDPTR_AQOBJECT(Var); \
          AQ_CRE_OBJECT(VBoxLayout); \
          AQ_CRE_WIDGET(VButtonGroup); \
+         AQ_CRE_VOIDPTR_AQOBJECT(Verifactu); \
          AQ_CRE_WIDGET(VGroupBox); \
          AQ_CRE_VOIDPTR(WheelEvent); \
          AQ_CRE_WIDGET(Widget); \

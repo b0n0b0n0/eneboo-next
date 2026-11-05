@@ -670,6 +670,60 @@ public:
     FLDigiDoc(configfile) {}
 };
 
+#include "FLVerifactu.h"
+#include "FLVerifactuSigner.h"
+
+class AQVerifactu
+{
+public:
+  AQVerifactu() {}
+
+  QString huellaRegistroAlta(const QString &idEmisorFactura, const QString &numSerieFactura,
+                              const QString &fechaExpedicionFactura, const QString &tipoFactura,
+                              const QString &cuotaTotal, const QString &importeTotal,
+                              const QString &huellaAnterior, const QString &fechaHoraHusoGenRegistro) {
+    return FLVerifactu::huellaRegistroAlta(idEmisorFactura, numSerieFactura, fechaExpedicionFactura,
+                                            tipoFactura, cuotaTotal, importeTotal, huellaAnterior,
+                                            fechaHoraHusoGenRegistro);
+  }
+
+  QString huellaRegistroAnulacion(const QString &idEmisorFacturaAnulada, const QString &numSerieFacturaAnulada,
+                                   const QString &fechaExpedicionFacturaAnulada, const QString &huellaAnterior,
+                                   const QString &fechaHoraHusoGenRegistro) {
+    return FLVerifactu::huellaRegistroAnulacion(idEmisorFacturaAnulada, numSerieFacturaAnulada,
+                                                 fechaExpedicionFacturaAnulada, huellaAnterior,
+                                                 fechaHoraHusoGenRegistro);
+  }
+
+  bool cargarCertificado(const QString &pfxPath, const QString &pfxPassword) {
+    error_ = QString::null;
+    return FLVerifactuSigner::cargarCertificado(pfxPath, pfxPassword, error_);
+  }
+
+  QString firmarRegistro(const QString &xmlRegistro, const QString &fechaHoraFirma) {
+    error_ = QString::null;
+    return FLVerifactuSigner::firmarRegistro(xmlRegistro, fechaHoraFirma, error_);
+  }
+
+  QString ultimoError() const { return error_; }
+
+  QString formatoFechaDDMMAAAA(int anyo, int mes, int dia) {
+    return FLVerifactu::formatoFechaDDMMAAAA(anyo, mes, dia);
+  }
+
+  QString fechaHoraHusoActual() {
+    return FLVerifactu::fechaHoraHusoActual();
+  }
+
+  QString urlQRNoVerifactu(const QString &nif, const QString &numSerie,
+                            const QString &fechaDDMMAAAA, const QString &importe) {
+    return FLVerifactu::urlQRNoVerifactu(nif, numSerie, fechaDDMMAAAA, importe);
+  }
+
+private:
+  QString error_;
+};
+
 #include "FLFormDB.h"
 #include "FLFormRecordDB.h"
 #include "FLFormSearchDB.h"

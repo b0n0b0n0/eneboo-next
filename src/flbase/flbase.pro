@@ -69,11 +69,23 @@ LIBS += -L$$PREFIX/lib \
     -lxsltproc
 mac:LIBS *= -ldl -lxml2 -lxslt -lexslt
 darwin_x11 {
-    LIBS *= -ldl -lxml2 -lxslt -lexslt
     # Overridable via settings.pro (e.g. the x86_64 build points these at
     # its own cross-built prefix instead of Apple Silicon Homebrew's).
     isEmpty(OPENSSL_PREFIX):OPENSSL_PREFIX = /opt/homebrew/opt/openssl
     isEmpty(FREETYPE_PREFIX):FREETYPE_PREFIX = /opt/homebrew/opt/freetype
+    # libxml2/libxslt: pinned to the same Homebrew build that xmlsec1-openssl
+    # below is linked against (-L here takes priority over the bare -lxml2
+    # -lxslt -lexslt that follows). Without this, -lxml2/-lxslt silently
+    # resolved to macOS's own ancient /usr/lib/libxml2.2.dylib, which loads
+    # into the same process as xmlsec1's modern Homebrew libxml2 and
+    # corrupts memory the instant a libxml2 xmlDocPtr built by one build is
+    # touched by the other (e.g. xmlAddIDInternal segfaulting on a doc's ID
+    # hash table) - the two are not ABI-compatible despite the same name.
+    isEmpty(LIBXML2_PREFIX):LIBXML2_PREFIX = /opt/homebrew/opt/libxml2
+    isEmpty(LIBXSLT_PREFIX):LIBXSLT_PREFIX = /opt/homebrew/opt/libxslt
+    INCLUDEPATH += $$LIBXML2_PREFIX/include/libxml2
+    LIBS += -L$$LIBXML2_PREFIX/lib -L$$LIBXSLT_PREFIX/lib
+    LIBS *= -ldl -lxml2 -lxslt -lexslt
     INCLUDEPATH += $$OPENSSL_PREFIX/include
     LIBS += -L$$OPENSSL_PREFIX/lib -lcrypto
     # FreeType: used by FLKutFreeType to render custom display fonts (e.g.
@@ -83,6 +95,16 @@ darwin_x11 {
     # not a change to Qt's own font system.
     INCLUDEPATH += $$FREETYPE_PREFIX/include/freetype2
     LIBS += -L$$FREETYPE_PREFIX/lib -lfreetype
+    # xmlsec1 (openssl backend): used by FLVerifactuSigner for the XAdES-EPES
+    # enveloped signature VeriFactu requires on registros de facturacion. Pulled
+    # in via pkg-config (brew install libxmlsec1) rather than hardcoded paths,
+    # since it drags in its own set of defines plus libxslt/libxml2/crypto.
+    # NOTE: this only resolves for the native Homebrew arch; the x86_64
+    # cross-build will need xmlsec1 (and libxslt) built from source for
+    # x86_64 first, same as OPENSSL_PREFIX/FREETYPE_PREFIX above, with an
+    # analogous XMLSEC1_PREFIX override added here when that's done.
+    QMAKE_CXXFLAGS += $$system(pkg-config --cflags xmlsec1-openssl)
+    LIBS += $$system(pkg-config --libs xmlsec1-openssl)
 }
 enable_qwt:LIBS += -lqwt
 enable_digidoc:LIBS += -llibdigidoc \
@@ -130,6 +152,8 @@ SOURCES += AQApplication.cpp \
     FLScriptEditor.cpp \
     FLVar.cpp \
     FLSha1.cpp \
+    FLVerifactu.cpp \
+    FLVerifactuSigner.cpp \
     FLDiskCache.cpp \
     FLSqlSavePoint.cpp \
     FLAccessControl.cpp \
@@ -187,6 +211,8 @@ HEADERS += AQGlobal.h \
     FLScriptEditor.h \
     FLVar.h \
     FLSha1.h \
+    FLVerifactu.h \
+    FLVerifactuSigner.h \
     FLDiskCache.h \
     FLSqlSavePoint.h \
     FLAccessControl.h \
