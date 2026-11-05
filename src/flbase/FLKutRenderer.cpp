@@ -10,6 +10,9 @@
 #include <qprinter.h>
 #include <qpaintdevicemetrics.h>
 #include <qpainter.h>
+#include <qfont.h>
+#include <qfontmetrics.h>
+#include <qcolor.h>
 #include <qfile.h>
 #include <qdir.h>
 #include <qprocess.h>
@@ -20,7 +23,7 @@ FLKutRenderer::FLKutRenderer(FLKutTemplate *tpl, QDomDocument *data) :
   pageWidth_(0), pageHeight_(0), currHeight_(0),
   currX_(0), currY_(0), pageNumber_(0),
   reportDate_(QDate::currentDate()), anyPageStarted_(false),
-  totalRows_(0)
+  watermark_(false), totalRows_(0)
 {
   QDomElement root = data_->documentElement();
   rows_ = root.elementsByTagName("Row");
@@ -105,6 +108,30 @@ void FLKutRenderer::startPage(bool isFirstPage, int levelAddOn, const QDomElemen
     for (int l = 0; l <= levelAddOn; ++l)
       drawAddOnHeaderNow(l, bindRecord);
   }
+
+  if (watermark_)
+    drawWatermark();
+}
+
+void FLKutRenderer::drawWatermark()
+{
+  QPainter &p = *painter_;
+  p.save();
+  QFont f(QString::fromLatin1("Helvetica"));
+  f.setBold(true);
+  // Point size scaled off the page width so "COPIA" reads clearly at any
+  // page size/orientation without needing to be tuned per template.
+  f.setPointSize((int)(pageWidth_ * 0.17));
+  p.setFont(f);
+  p.setPen(QColor(180, 180, 180));
+  QFontMetrics fm(f);
+  QString text = QString::fromLatin1("COPIA");
+  int tw = fm.width(text);
+  int th = fm.ascent();
+  p.translate(pageWidth_ / 2, pageHeight_ / 2);
+  p.rotate(-35);
+  p.drawText(-tw / 2, th / 2, text);
+  p.restore();
 }
 
 void FLKutRenderer::endPage()
@@ -451,7 +478,8 @@ void FLKutRenderer::drawDetail(int level, uint &currRecord, int initRow, int ini
     newPage();
 }
 
-bool FLKutRenderer::renderToPdf(const QString &pdfFilePath, int initRow, int initCol)
+bool FLKutRenderer::renderToPdf(const QString &pdfFilePath, int initRow, int initCol,
+                                 bool withCopy)
 {
   error_ = QString::null;
 
@@ -493,16 +521,31 @@ bool FLKutRenderer::renderToPdf(const QString &pdfFilePath, int initRow, int ini
   anyPageStarted_ = false;
   pageNumber_ = 0;
 
-  QPtrListIterator<FLKutCalcField> itg(tpl_->reportFooter.calcFields);
-  for (FLKutCalcField *cf; (cf = itg.current()); ++itg)
-    cf->resetAccumulator();
+  // One pass for the original, and - unless the caller asked for just the
+  // one copy - a second, identical pass appended straight after it in the
+  // same PostScript stream (so it ends up as more pages of the same PDF,
+  // not a second file), with watermark_ on so every one of its pages gets
+  // a "COPIA" stamp. Each pass resets its own accumulators and redraws
+  // from the same data, rather than somehow duplicating painted pages, so
+  // per-page/running fields (page numbers, "Suma y sigue", calculated
+  // totals) come out identical and correct on both copies.
+  int passes = withCopy ? 2 : 1;
+  for (int pass = 0; pass < passes; ++pass) {
+    watermark_ = withCopy && pass == 1;
+    pageNumber_ = 0;
 
-  startPage(true);
+    QPtrListIterator<FLKutCalcField> itg(tpl_->reportFooter.calcFields);
+    for (FLKutCalcField *cf; (cf = itg.current()); ++itg)
+      cf->resetAccumulator();
 
-  uint currRecord = 0;
-  drawDetail(0, currRecord, initRow, initCol);
+    startPage(true);
 
-  endPage();
+    uint currRecord = 0;
+    drawDetail(0, currRecord, initRow, initCol);
+
+    endPage();
+  }
+  watermark_ = false;
   painter_->end();
 
   bool ok = true;

@@ -28,8 +28,13 @@ public:
 
   /** Renders the whole report straight to a PDF file. Returns true on
       success. On failure, errorString() explains why (e.g. Ghostscript
-      missing). */
-  bool renderToPdf(const QString &pdfFilePath, int initRow = 0, int initCol = 0);
+      missing). When withCopy is true (the default), the PDF gets a
+      second run of the same pages appended after the original, with a
+      diagonal "COPIA" watermark on every one of those - the usual
+      original-plus-copy a business keeps/hands over for one printed
+      invoice or albaran. */
+  bool renderToPdf(const QString &pdfFilePath, int initRow = 0, int initCol = 0,
+                    bool withCopy = true);
 
   QString errorString() const {
     return error_;
@@ -51,6 +56,7 @@ private:
   int pageNumber_;
   QDate reportDate_;
   bool anyPageStarted_;
+  bool watermark_;
 
   QDomNodeList rows_;
   uint totalRows_;
@@ -66,6 +72,10 @@ private:
                  const QDomElement &bindRecord = QDomElement());
   void endPage();
   void newPage(int levelAddOn = -1, const QDomElement &bindRecord = QDomElement());
+
+  /** Draws a large, light diagonal "COPIA" across the current page, when
+      watermark_ is set - called once per page from startPage(). */
+  void drawWatermark();
 
   void drawSectionAt(FLKutSection &sec, int xoffset, int yoffset);
 
