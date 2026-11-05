@@ -13,6 +13,8 @@
 #include <qfont.h>
 #include <qfontmetrics.h>
 #include <qcolor.h>
+#include <qbitmap.h>
+#include <qimage.h>
 #include <qfile.h>
 #include <qdir.h>
 #include <qprocess.h>
@@ -108,29 +110,59 @@ void FLKutRenderer::startPage(bool isFirstPage, int levelAddOn, const QDomElemen
     for (int l = 0; l <= levelAddOn; ++l)
       drawAddOnHeaderNow(l, bindRecord);
   }
-
-  if (watermark_)
-    drawWatermark();
 }
 
 void FLKutRenderer::drawWatermark()
 {
   QPainter &p = *painter_;
-  p.save();
+
   QFont f(QString::fromLatin1("Helvetica"));
   f.setBold(true);
   // Point size scaled off the page width so "COPIA" reads clearly at any
   // page size/orientation without needing to be tuned per template.
   f.setPointSize((int)(pageWidth_ * 0.17));
-  p.setFont(f);
-  p.setPen(QColor(180, 180, 180));
   QFontMetrics fm(f);
   QString text = QString::fromLatin1("COPIA");
   int tw = fm.width(text);
-  int th = fm.ascent();
+  int asc = fm.ascent();
+  int desc = fm.descent();
+  int th = asc + desc;
+  if (tw <= 0 || th <= 0)
+    return;
+
+  // Render the glyph shape into a 1-bit mask rather than painting the
+  // text directly: Qt3's PostScript pixmap path can't reliably composite
+  // a real alpha channel against whatever is already on the page (see
+  // FLKutFreeType.h), so there is no way to alpha-blend solid text over
+  // existing content. Instead this thins the glyph mask to a 50%
+  // checkerboard before drawing it, so half of each letter's pixels are
+  // simply never painted and the page content underneath shows through
+  // there - a dither standing in for real transparency.
+  QBitmap glyphMask(tw, th, true);
+  {
+    QPainter mp(&glyphMask);
+    mp.setFont(f);
+    mp.setPen(Qt::color1);
+    mp.drawText(0, asc, text);
+  }
+  QImage glyphImg = glyphMask.convertToImage();
+  for (int y = 0; y < th; ++y) {
+    for (int x = 0; x < tw; ++x) {
+      if (glyphImg.pixelIndex(x, y) == 1 && ((x + y) & 1) != 0)
+        glyphImg.setPixel(x, y, 0);
+    }
+  }
+  QBitmap ditheredMask;
+  ditheredMask.convertFromImage(glyphImg);
+
+  QPixmap stamp(tw, th);
+  stamp.fill(QColor(130, 130, 130));
+  stamp.setMask(ditheredMask);
+
+  p.save();
   p.translate(pageWidth_ / 2, pageHeight_ / 2);
   p.rotate(-35);
-  p.drawText(-tw / 2, th / 2, text);
+  p.drawPixmap(-tw / 2, -th / 2, stamp);
   p.restore();
 }
 
@@ -140,12 +172,20 @@ void FLKutRenderer::endPage()
   // invoke this once, at the very end of rendering.
   drawFixedSection(tpl_->reportFooter, false, true);
   drawFixedSection(tpl_->pageFooter, false, true);
+  // Drawn last so it sits over this (final) page's own content, including
+  // any lines/rules, instead of being painted under them.
+  if (watermark_)
+    drawWatermark();
 }
 
 void FLKutRenderer::newPage(int levelAddOn, const QDomElement &bindRecord)
 {
-  // Close out the current page's footer, then start a fresh one.
+  // Close out the current page's footer, then stamp the watermark over
+  // everything drawn on this page so far (last, so it isn't covered by
+  // the footer's own lines), then start a fresh one.
   drawFixedSection(tpl_->pageFooter, false, false);
+  if (watermark_)
+    drawWatermark();
   startPage(false, levelAddOn, bindRecord);
 }
 
