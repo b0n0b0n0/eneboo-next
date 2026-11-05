@@ -17,43 +17,46 @@ QString fontFileForFamily(const QString &family)
   return QString::null;
 }
 
-// Renders text twice at the given pixel size: once (FT_LOAD_DEFAULT, no
-// rendering) just to measure the overall ink extent, then again
-// (FT_LOAD_RENDER) to actually blit each glyph's 8-bit coverage bitmap
-// into the output image. Keeping this to two straightforward passes over
-// the string avoids tracking a dynamic per-glyph bitmap list.
-bool renderText(const QString &fontFile, const QString &text,
-                 int pixelHeight, const QColor &color, const QColor &bgColor,
-                 QImage &out)
+static bool ftLibrary(FT_Library &library)
 {
-  if (fontFile.isEmpty() || text.isEmpty() || pixelHeight <= 0)
-    return false;
-
-  static FT_Library library = 0;
-  static bool libraryOk = false;
-  static bool libraryTried = false;
-  if (!libraryTried) {
-    libraryTried = true;
-    libraryOk = (FT_Init_FreeType(&library) == 0);
+  static FT_Library lib = 0;
+  static bool ok = false;
+  static bool tried = false;
+  if (!tried) {
+    tried = true;
+    ok = (FT_Init_FreeType(&lib) == 0);
   }
-  if (!libraryOk)
-    return false;
+  library = lib;
+  return ok;
+}
 
+/** Opens `fontFile` and sets it to `pixelHeight`; caller must FT_Done_Face
+    the result. Returns 0 on any failure. */
+static FT_Face openFace(const QString &fontFile, int pixelHeight)
+{
+  FT_Library library;
+  if (!ftLibrary(library))
+    return 0;
   QCString path = QFile::encodeName(fontFile);
   FT_Face face;
   if (FT_New_Face(library, path.data(), 0, &face) != 0)
-    return false;
+    return 0;
   if (FT_Set_Pixel_Sizes(face, 0, (FT_UInt)pixelHeight) != 0) {
     FT_Done_Face(face);
-    return false;
+    return 0;
   }
+  return face;
+}
 
+/** Shared measuring pass (no rendering): minX/maxX track the tightest
+    horizontal ink bbox, outAdvance is the pen position after the last
+    glyph (cumulative advance + kerning), ascent/descent come from the
+    face metrics. */
+static bool measureLine(FT_Face face, const QString &text,
+                         int &outMinX, int &outMaxX, int &outAdvance)
+{
   bool useKerning = FT_HAS_KERNING(face);
   FT_UInt prevIndex = 0;
-
-  // Pass 1: measure. minX/maxX track the tightest horizontal ink bbox;
-  // ascent/descent come from the face metrics (stable across the whole
-  // string, so no need to track per-glyph vertical extent).
   int penX = 0, minX = 0, maxX = 0;
   bool any = false;
   for (uint i = 0; i < text.length(); ++i) {
@@ -74,10 +77,67 @@ bool renderText(const QString &fontFile, const QString &text,
     }
     prevIndex = gi;
   }
-  if (!any || maxX <= minX) {
+  outMinX = minX;
+  outMaxX = maxX;
+  outAdvance = penX;
+  return any && maxX > minX;
+}
+
+bool measureText(const QString &fontFile, const QString &text,
+                  int pixelHeight, int &outWidth, int &outAscent,
+                  int &outDescent)
+{
+  if (fontFile.isEmpty() || text.isEmpty() || pixelHeight <= 0)
+    return false;
+  FT_Face face = openFace(fontFile, pixelHeight);
+  if (!face)
+    return false;
+  int minX, maxX, advance;
+  bool ok = measureLine(face, text, minX, maxX, advance);
+  if (ok) {
+    // Cumulative advance rather than the tighter ink bbox: this is used
+    // for word-wrap line-fitting decisions, which need to agree with how
+    // much horizontal space the line actually occupies pen-wise (ink
+    // bbox alone under-counts right-side bearing/spacing a cursive font
+    // like Androgyne bakes into its advances, letting a wrapped line
+    // measure as "fits" while actually reaching further right - into a
+    // report column some templates deliberately place just past the
+    // field's nominal width, relying on normal word-wrap never getting
+    // that close to the edge).
+    outWidth = advance > (maxX - minX) ? advance : (maxX - minX);
+    outAscent = (int)(face->size->metrics.ascender >> 6);
+    outDescent = -(int)(face->size->metrics.descender >> 6);
+  }
+  FT_Done_Face(face);
+  return ok;
+}
+
+// Renders text twice at the given pixel size: once (FT_LOAD_DEFAULT, no
+// rendering) just to measure the overall ink extent, then again
+// (FT_LOAD_RENDER) to actually blit each glyph's 8-bit coverage bitmap
+// into the output image. Keeping this to two straightforward passes over
+// the string avoids tracking a dynamic per-glyph bitmap list.
+bool renderText(const QString &fontFile, const QString &text,
+                 int pixelHeight, const QColor &color, const QColor &bgColor,
+                 QImage &out)
+{
+  if (fontFile.isEmpty() || text.isEmpty() || pixelHeight <= 0)
+    return false;
+
+  FT_Face face = openFace(fontFile, pixelHeight);
+  if (!face)
+    return false;
+
+  bool useKerning = FT_HAS_KERNING(face);
+  FT_UInt prevIndex = 0;
+
+  int minX, maxX, advanceUnused;
+  if (!measureLine(face, text, minX, maxX, advanceUnused)) {
     FT_Done_Face(face);
     return false;
   }
+  int penX = 0;
+  bool any = false;
 
   int ascent = (int)(face->size->metrics.ascender >> 6);
   int descent = -(int)(face->size->metrics.descender >> 6);

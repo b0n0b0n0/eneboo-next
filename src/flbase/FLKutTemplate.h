@@ -25,8 +25,54 @@
 #include <qdatetime.h>
 #include <qpixmap.h>
 #include <qimage.h>
+#include <qstringlist.h>
 
 #include "FLKutFreeType.h"
+
+/** Oversampling factor used for every Androgyne (FreeType) text render,
+    sharp enough to survive the 78->72 dpi device scale without looking
+    soft once embedded in the PDF. */
+static const int ANDROGYNE_OVERSAMPLE = 3;
+
+/** Word-wraps `text` for Androgyne rendering: greedily packs
+    whitespace-separated words into lines no wider than `maxWidthPx`
+    (same device-pixel scale as FLKutObject::w/h). Mirrors Qt::WordBreak's
+    word-level wrapping (no mid-word breaks), which is all the report
+    templates' wrapped fields (article descriptions, the legal
+    disclaimer) need.
+
+    Breaks at 92% of maxWidthPx rather than the full width: some
+    templates place the next column's field a little inside this field's
+    own nominal width (relying on normal word-wrap never actually
+    reaching that far), so a line measured as "just barely fits" can
+    still get its tail painted over by that neighboring field's opaque
+    background, drawn afterwards. This margin keeps ordinary wrapped
+    text comfortably clear of that edge. */
+static QStringList androgyneWrapLines(const QString &fontFile, const QString &text,
+                                       int pixelHeight, int maxWidthPx)
+{
+  QStringList lines;
+  QStringList words = QStringList::split(QString::fromLatin1(" "), text);
+  QString line;
+  int fitThreshold = (int)(maxWidthPx * ANDROGYNE_OVERSAMPLE * 0.92);
+  for (QStringList::ConstIterator it = words.begin(); it != words.end(); ++it) {
+    QString candidate = line.isEmpty() ? *it : line + QString::fromLatin1(" ") + *it;
+    int width = 0, ascent = 0, descent = 0;
+    bool fits = FLKutFreeType::measureText(fontFile, candidate, pixelHeight, width, ascent, descent)
+                && width <= fitThreshold;
+    if (!fits && !line.isEmpty()) {
+      lines.append(line);
+      line = *it;
+    } else {
+      line = candidate;
+    }
+  }
+  if (!line.isEmpty())
+    lines.append(line);
+  if (lines.isEmpty() && !text.isEmpty())
+    lines.append(text);
+  return lines;
+}
 
 /** Base geometry/appearance shared by every drawable .kut object. */
 class FLKutObject
@@ -151,6 +197,22 @@ public:
   virtual int calcHeight(QPainter &p) const {
     if (!changeHeight)
       return 0;
+    if (wordWrap && !text.stripWhiteSpace().isEmpty()) {
+      QString fontFile = FLKutFreeType::fontFileForFamily(fontFamily);
+      if (!fontFile.isEmpty()) {
+        int pixelHeight = (int)(fontSize * (78.0 / 72.0) * ANDROGYNE_OVERSAMPLE + 0.5);
+        if (pixelHeight > 0) {
+          QStringList lines = androgyneWrapLines(fontFile, text.stripWhiteSpace(), pixelHeight, w);
+          int width = 0, ascent = 0, descent = 0;
+          if (!lines.isEmpty() &&
+              FLKutFreeType::measureText(fontFile, lines.first(), pixelHeight, width, ascent, descent)) {
+            int lineHeight = (ascent + descent) / ANDROGYNE_OVERSAMPLE;
+            int needed = lineHeight * (int)lines.count();
+            return (needed > h) ? needed : 0;
+          }
+        }
+      }
+    }
     p.setFont(makeFont());
     QRect br = p.boundingRect(0, 0, w, h, textFlags(), text);
     return (br.height() > h) ? br.height() : 0;
@@ -170,53 +232,108 @@ public:
         f.setPointSizeFloat(f.pointSizeFloat() * factor);
       }
     }
-    if (changeHeight) {
-      p.setFont(f);
-      QRect br = p.boundingRect(0, 0, w, drawH, textFlags(), text);
-      if (br.height() > drawH) {
-        drawH = br.height();
-        modHeight = drawH;
-      }
-    }
-    drawBase(p);
-
     // Custom display fonts (e.g. Androgyne): Qt3's own font system here
     // can't load an arbitrary installed OTF/TTF by family name (plain X11
     // core fonts, no Xft/fontconfig), so FontFamily='Androgyne' alone
     // would silently fall back to a default font. Rasterize it ourselves
-    // via FreeType instead; single line only; multi-line (changeHeight or
-    // genuinely wrapped) text falls through to the normal Qt text path so
-    // long body text always gets real word-wrap.
-    if (!wordWrap && !text.stripWhiteSpace().isEmpty()) {
-      QString fontFile = FLKutFreeType::fontFileForFamily(fontFamily);
-      if (!fontFile.isEmpty()) {
-        const int oversample = 3;
-        int pixelHeight = (int)(fontSize * (78.0 / 72.0) * oversample + 0.5);
-        if (pixelHeight > 0) {
-          QImage img;
-          QColor bg = transparent ? Qt::white : backgroundColor;
-          if (FLKutFreeType::renderText(fontFile, text.stripWhiteSpace(),
-                                         pixelHeight, foregroundColor, bg, img)) {
-            double dw = (double)img.width() / oversample;
-            double dh = (double)img.height() / oversample;
-            double dx, dy;
-            switch (hAlignment) {
-              case HCenter: dx = (w - dw) / 2.0; break;
-              case HRight:  dx = w - dw;         break;
-              default:      dx = 0.0;            break;
-            }
-            switch (vAlignment) {
-              case VMiddle: dy = (drawH - dh) / 2.0; break;
-              case VBottom: dy = drawH - dh;         break;
-              default:      dy = 0.0;                break;
-            }
-            QPixmap pm;
-            pm.convertFromImage(img);
-            p.drawPixmap(QRect((int)dx, (int)dy, (int)(dw + 0.5), (int)(dh + 0.5)), pm);
-            return modHeight;
+    // via FreeType instead - both the single-line case and, below,
+    // wordWrap fields (article descriptions) via androgyneWrapLines();
+    // only text with no Androgyne font mapping falls through to the
+    // normal Qt text path.
+    QString androgyneFontFile;
+    int androgynePixelHeight = 0;
+    QStringList androgyneLines;
+    int androgyneLineHeight = 0;
+    if (!text.stripWhiteSpace().isEmpty()) {
+      androgyneFontFile = FLKutFreeType::fontFileForFamily(fontFamily);
+      if (!androgyneFontFile.isEmpty()) {
+        androgynePixelHeight = (int)(fontSize * (78.0 / 72.0) * ANDROGYNE_OVERSAMPLE + 0.5);
+        if (androgynePixelHeight <= 0) {
+          androgyneFontFile = QString::null;
+        } else if (wordWrap) {
+          androgyneLines = androgyneWrapLines(androgyneFontFile, text.stripWhiteSpace(),
+                                               androgynePixelHeight, w);
+          int width = 0, ascent = 0, descent = 0;
+          if (!androgyneLines.isEmpty() &&
+              FLKutFreeType::measureText(androgyneFontFile, androgyneLines.first(),
+                                          androgynePixelHeight, width, ascent, descent)) {
+            androgyneLineHeight = (ascent + descent) / ANDROGYNE_OVERSAMPLE;
+          } else {
+            androgyneFontFile = QString::null;
           }
         }
       }
+    }
+
+    if (changeHeight) {
+      if (!androgyneFontFile.isEmpty() && wordWrap && androgyneLineHeight > 0) {
+        int needed = androgyneLineHeight * (int)androgyneLines.count();
+        if (needed > drawH) {
+          drawH = needed;
+          modHeight = drawH;
+        }
+      } else {
+        p.setFont(f);
+        QRect br = p.boundingRect(0, 0, w, drawH, textFlags(), text);
+        if (br.height() > drawH) {
+          drawH = br.height();
+          modHeight = drawH;
+        }
+      }
+    }
+    drawBase(p);
+
+    if (!androgyneFontFile.isEmpty() && !wordWrap) {
+      QImage img;
+      QColor bg = transparent ? Qt::white : backgroundColor;
+      if (FLKutFreeType::renderText(androgyneFontFile, text.stripWhiteSpace(),
+                                     androgynePixelHeight, foregroundColor, bg, img)) {
+        double dw = (double)img.width() / ANDROGYNE_OVERSAMPLE;
+        double dh = (double)img.height() / ANDROGYNE_OVERSAMPLE;
+        double dx, dy;
+        switch (hAlignment) {
+          case HCenter: dx = (w - dw) / 2.0; break;
+          case HRight:  dx = w - dw;         break;
+          default:      dx = 0.0;            break;
+        }
+        switch (vAlignment) {
+          case VMiddle: dy = (drawH - dh) / 2.0; break;
+          case VBottom: dy = drawH - dh;         break;
+          default:      dy = 0.0;                break;
+        }
+        QPixmap pm;
+        pm.convertFromImage(img);
+        p.drawPixmap(QRect((int)dx, (int)dy, (int)(dw + 0.5), (int)(dh + 0.5)), pm);
+        return modHeight;
+      }
+    } else if (!androgyneFontFile.isEmpty() && wordWrap && androgyneLineHeight > 0) {
+      QColor bg = transparent ? Qt::white : backgroundColor;
+      int totalTextH = androgyneLineHeight * (int)androgyneLines.count();
+      double y;
+      switch (vAlignment) {
+        case VMiddle: y = (drawH - totalTextH) / 2.0; break;
+        case VBottom: y = drawH - totalTextH;         break;
+        default:      y = 0.0;                        break;
+      }
+      for (QStringList::ConstIterator it = androgyneLines.begin(); it != androgyneLines.end(); ++it) {
+        QImage img;
+        if (FLKutFreeType::renderText(androgyneFontFile, *it, androgynePixelHeight,
+                                       foregroundColor, bg, img)) {
+          double dw = (double)img.width() / ANDROGYNE_OVERSAMPLE;
+          double dh = (double)img.height() / ANDROGYNE_OVERSAMPLE;
+          double dx;
+          switch (hAlignment) {
+            case HCenter: dx = (w - dw) / 2.0; break;
+            case HRight:  dx = w - dw;         break;
+            default:      dx = 0.0;            break;
+          }
+          QPixmap pm;
+          pm.convertFromImage(img);
+          p.drawPixmap(QRect((int)dx, (int)y, (int)(dw + 0.5), (int)(dh + 0.5)), pm);
+        }
+        y += androgyneLineHeight;
+      }
+      return modHeight;
     }
 
     p.setFont(f);

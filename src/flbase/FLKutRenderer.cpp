@@ -475,6 +475,18 @@ bool FLKutRenderer::renderToPdf(const QString &pdfFilePath, int initRow, int ini
        << QString::fromLatin1("-dCompatibilityLevel=1.4")
        << QString::fromLatin1("-dFIXEDMEDIA")
        << QString::fromLatin1("-dAutoRotatePages=/None")
+       // Images embedded in the PostScript (the sidebar letterhead, the
+       // logo/product photo, and every Androgyne-rendered text label,
+       // which we hand to Qt as a rasterized pixmap) would otherwise get
+       // pdfwrite's default lossy JPEG recompression, blurring fine print
+       // and glyph edges. Force lossless Flate (zip) encoding instead.
+       << QString::fromLatin1("-dAutoFilterColorImages=false")
+       << QString::fromLatin1("-dColorImageFilter=/FlateEncode")
+       << QString::fromLatin1("-dAutoFilterGrayImages=false")
+       << QString::fromLatin1("-dGrayImageFilter=/FlateEncode")
+       << QString::fromLatin1("-dDownsampleColorImages=false")
+       << QString::fromLatin1("-dDownsampleGrayImages=false")
+       << QString::fromLatin1("-dDownsampleMonoImages=false")
        << (QString::fromLatin1("-dDEVICEWIDTHPOINTS=") + widthPts)
        << (QString::fromLatin1("-dDEVICEHEIGHTPOINTS=") + heightPts)
        << (QString::fromLatin1("-sOutputFile=") + pdfFilePath)

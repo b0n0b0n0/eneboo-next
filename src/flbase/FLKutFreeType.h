@@ -41,6 +41,16 @@ bool renderText(const QString &fontFile, const QString &text,
                  int pixelHeight, const QColor &color, const QColor &bgColor,
                  QImage &out);
 
+/** Measures `text` at `pixelHeight` without rendering: `outWidth` is the
+    ink width on the same oversampled pixel scale renderText's output
+    image uses; `outAscent`/`outDescent` are the face's line metrics
+    (constant for a given font file + pixelHeight, regardless of text).
+    Used for word-wrap line fitting and line-height stacking. Returns
+    false if the font can't be loaded or `text` has no visible glyphs. */
+bool measureText(const QString &fontFile, const QString &text,
+                  int pixelHeight, int &outWidth, int &outAscent,
+                  int &outDescent);
+
 }  // namespace FLKutFreeType
 
 #endif  // FLKUTFREETYPE_H_
