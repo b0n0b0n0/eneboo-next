@@ -177,6 +177,39 @@ void FLKutRenderer::resetLevelAccumulators(int level)
     cf->resetAccumulator();
 }
 
+// Feeds FLKutCalcField::rateBreakdown for the handful of known
+// flfactinfo.pub_porIVA/pub_desglose* FunctionName values (see
+// FLKutCalcField::setCalculatedValue()) from this row's own
+// lineasfacturascli.iva/pvptotal attributes - independent of cf->fieldName
+// (these CallFunction fields are bound to a placeholder 'facturacli' field,
+// not a real one, since the original app computed them via QSA instead).
+// A no-op for any row that isn't a line item (no pvptotal/iva attributes)
+// or any calc field that isn't one of these four.
+static void feedRateBreakdown(FLKutCalcField *cf, const QDomElement &record)
+{
+  static const char *rateFunctions[] = {
+    "flfactinfo.pub_porIVA", "flfactinfo.pub_desgloseBaseImponible",
+    "flfactinfo.pub_desgloseIva", "flfactinfo.pub_desgloseTotal", 0
+  };
+  if (cf->calculationType != FLKutCalcField::CallFunction)
+    return;
+  bool known = false;
+  for (int i = 0; rateFunctions[i]; ++i) {
+    if (cf->functionName == QString::fromLatin1(rateFunctions[i])) {
+      known = true;
+      break;
+    }
+  }
+  if (!known)
+    return;
+  if (!record.hasAttribute(QString::fromLatin1("lineasfacturascli.iva")) ||
+      !record.hasAttribute(QString::fromLatin1("lineasfacturascli.pvptotal")))
+    return;
+  double rate = record.attribute(QString::fromLatin1("lineasfacturascli.iva")).toDouble();
+  double base = record.attribute(QString::fromLatin1("lineasfacturascli.pvptotal")).toDouble();
+  cf->accumulateRate(rate, base);
+}
+
 void FLKutRenderer::feedAccumulators(int level, const QDomElement &record)
 {
   // Every DetailFooter from this level down to the report-wide total
@@ -189,6 +222,7 @@ void FLKutRenderer::feedAccumulators(int level, const QDomElement &record)
       continue;
     QPtrListIterator<FLKutCalcField> it(f->calcFields);
     for (FLKutCalcField *cf; (cf = it.current()); ++it) {
+      feedRateBreakdown(cf, record);
       if (cf->fieldName.isEmpty() || !record.hasAttribute(cf->fieldName))
         continue;
       QString raw = record.attribute(cf->fieldName);
@@ -203,6 +237,7 @@ void FLKutRenderer::feedAccumulators(int level, const QDomElement &record)
 
   QPtrListIterator<FLKutCalcField> itg(tpl_->reportFooter.calcFields);
   for (FLKutCalcField *cf; (cf = itg.current()); ++itg) {
+    feedRateBreakdown(cf, record);
     if (cf->fieldName.isEmpty() || !record.hasAttribute(cf->fieldName))
       continue;
     QString raw = record.attribute(cf->fieldName);

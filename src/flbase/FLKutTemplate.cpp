@@ -256,6 +256,38 @@ static double stdDeviationOf(const QValueList<double> &v)
   return sqrt(varianceOf(v));
 }
 
+// ---------------------------------------------------------------------------
+// Per-IVA-rate VAT breakdown. The original templates call back into QSA
+// script functions for this (flfactinfo.pub_porIVA/pub_desglose*), which
+// this engine doesn't run; these specific, well-known function names are
+// reimplemented natively instead, since FLKutRenderer::feedAccumulators()
+// already has the per-line iva/pvptotal data needed (see
+// FLKutCalcField::rateBreakdown). Each line of the result corresponds to
+// one distinct IVA rate present on the invoice, in the same order across
+// all four functions so the columns line up.
+// ---------------------------------------------------------------------------
+
+enum RateBreakdownMode { RateOnly, RateBase, RateCuota, RateTotal };
+
+static QString formatRateBreakdown(const QMap<double, double> &breakdown, RateBreakdownMode mode)
+{
+  if (breakdown.isEmpty())
+    return QString::null;
+  QStringList lines;
+  for (QMap<double, double>::ConstIterator it = breakdown.begin(); it != breakdown.end(); ++it) {
+    double rate = it.key();
+    double base = it.data();
+    double cuota = base * rate / 100.0;
+    switch (mode) {
+      case RateOnly: lines << QString::number(rate, 'f', 1) + QString::fromLatin1("%"); break;
+      case RateBase: lines << QString::number(base, 'f', 2); break;
+      case RateCuota: lines << QString::number(cuota, 'f', 2); break;
+      case RateTotal: lines << QString::number(base + cuota, 'f', 2); break;
+    }
+  }
+  return lines.join(QString::fromLatin1("\n"));
+}
+
 void FLKutCalcField::setCalculatedValue()
 {
   switch (calculationType) {
@@ -275,15 +307,34 @@ void FLKutCalcField::setCalculatedValue()
       formatNumericValue(this, stdDeviationOf(runningValues));
       break;
     case NoOperation:
-      text = lastStringValue;
+      // Unlike Sum/Average/etc., this is a straight passthrough of a
+      // value the data source already formatted - but BlankZero is still
+      // meant to hide a real, meaningful zero (e.g. no recargo de
+      // equivalencia on this invoice), so honor it here too instead of
+      // only for the computed-numeric cases.
+      if (blankZero && fieldName_dataType != String &&
+          fabs(lastStringValue.toDouble()) < 0.01)
+        text = QString::null;
+      else
+        text = lastStringValue;
       break;
     case CallFunction:
-      // Calling back into the QSA scripting engine is not implemented.
-      // Leaving the design-time placeholder (e.g. '[lineasfacturascli.pvptotal]')
-      // makes it bleed through as garbled/truncated text once laid out (it's
-      // often right-aligned in a box too narrow for the raw placeholder), so
-      // show blank instead until real CallFunction support exists.
-      text = QString::null;
+      if (functionName == QString::fromLatin1("flfactinfo.pub_porIVA"))
+        text = formatRateBreakdown(rateBreakdown, RateOnly);
+      else if (functionName == QString::fromLatin1("flfactinfo.pub_desgloseBaseImponible"))
+        text = formatRateBreakdown(rateBreakdown, RateBase);
+      else if (functionName == QString::fromLatin1("flfactinfo.pub_desgloseIva"))
+        text = formatRateBreakdown(rateBreakdown, RateCuota);
+      else if (functionName == QString::fromLatin1("flfactinfo.pub_desgloseTotal"))
+        text = formatRateBreakdown(rateBreakdown, RateTotal);
+      else
+        // Calling back into the QSA scripting engine for anything else
+        // isn't implemented. Leaving the design-time placeholder (e.g.
+        // '[lineasfacturascli.pvptotal]') makes it bleed through as
+        // garbled/truncated text once laid out (it's often right-aligned
+        // in a box too narrow for the raw placeholder), so show blank
+        // instead.
+        text = QString::null;
       break;
   }
 }

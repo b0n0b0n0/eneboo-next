@@ -26,6 +26,7 @@
 #include <qpixmap.h>
 #include <qimage.h>
 #include <qstringlist.h>
+#include <qmap.h>
 
 #include "FLKutFreeType.h"
 
@@ -48,13 +49,15 @@ static const int ANDROGYNE_OVERSAMPLE = 3;
     still get its tail painted over by that neighboring field's opaque
     background, drawn afterwards. This margin keeps ordinary wrapped
     text comfortably clear of that edge. */
-static QStringList androgyneWrapLines(const QString &fontFile, const QString &text,
-                                       int pixelHeight, int maxWidthPx)
+/** Word-wraps a single paragraph (no embedded newlines) - the actual
+    greedy-fit logic; see androgyneWrapLines() below for the public,
+    newline-aware entry point. */
+static QStringList androgyneWrapParagraph(const QString &fontFile, const QString &text,
+                                           int pixelHeight, int fitThreshold)
 {
   QStringList lines;
   QStringList words = QStringList::split(QString::fromLatin1(" "), text);
   QString line;
-  int fitThreshold = (int)(maxWidthPx * ANDROGYNE_OVERSAMPLE * 0.92);
   for (QStringList::ConstIterator it = words.begin(); it != words.end(); ++it) {
     QString candidate = line.isEmpty() ? *it : line + QString::fromLatin1(" ") + *it;
     int width = 0, ascent = 0, descent = 0;
@@ -71,6 +74,24 @@ static QStringList androgyneWrapLines(const QString &fontFile, const QString &te
     lines.append(line);
   if (lines.isEmpty() && !text.isEmpty())
     lines.append(text);
+  return lines;
+}
+
+static QStringList androgyneWrapLines(const QString &fontFile, const QString &text,
+                                       int pixelHeight, int maxWidthPx)
+{
+  int fitThreshold = (int)(maxWidthPx * ANDROGYNE_OVERSAMPLE * 0.92);
+  // Explicit newlines (e.g. a computed multi-row VAT breakdown, one rate
+  // per line) are a hard break the caller asked for; word-wrap each
+  // resulting paragraph independently rather than treating the whole
+  // string as one, since the '\n' character itself has no glyph to wrap
+  // around.
+  QStringList paragraphs = QStringList::split(QString::fromLatin1("\n"), text, true);
+  if (paragraphs.count() <= 1)
+    return androgyneWrapParagraph(fontFile, text, pixelHeight, fitThreshold);
+  QStringList lines;
+  for (QStringList::ConstIterator it = paragraphs.begin(); it != paragraphs.end(); ++it)
+    lines += androgyneWrapParagraph(fontFile, *it, pixelHeight, fitThreshold);
   return lines;
 }
 
@@ -403,15 +424,33 @@ public:
   QValueList<double> runningValues;
   QString lastStringValue;
 
+  /** Per-IVA-rate running base (taxable amount) totals, keyed by the rate
+      percentage - fed by FLKutRenderer::feedAccumulators() for the known
+      FunctionName values below from each lineasfacturascli row's own
+      iva/pvptotal attributes (never through fieldName/accumulate(), since
+      these CallFunction fields aren't bound to a single field). Used to
+      render the per-rate VAT breakdown ourselves (QSA callbacks aren't
+      implemented) for FunctionName one of: pub_porIVA (lists the rates),
+      pub_desgloseBaseImponible (lists each rate's base),
+      pub_desgloseIva (lists each rate's cuota = base*rate/100),
+      pub_desgloseTotal (lists each rate's base+cuota). Recargo de
+      equivalencia isn't included - no per-line surcharge rate is exposed
+      to the report, only the invoice-wide facturascli.totalrecargo. */
+  QMap<double, double> rateBreakdown;
+
   void resetAccumulator() {
     runningValues.clear();
     lastStringValue = QString::null;
+    rateBreakdown.clear();
   }
   void accumulate(double v) {
     runningValues.append(v);
   }
   void accumulateString(const QString &s) {
     lastStringValue = s;
+  }
+  void accumulateRate(double rate, double base) {
+    rateBreakdown[rate] += base;
   }
 
   /** Formats the current runningValues/lastStringValue per
