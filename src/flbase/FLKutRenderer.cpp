@@ -288,11 +288,24 @@ void FLKutRenderer::drawAddOnFooterNow(int level)
   FLKutSection *aFooter = tpl_->findAddOnFooter(level);
   if (!aFooter)
     return;
-  FLKutSection *dFooter = tpl_->findDetailFooter(level);
   QPtrListIterator<FLKutCalcField> it(aFooter->calcFields);
   for (FLKutCalcField *acf; (acf = it.current()); ++it) {
+    // Mirror the matching DetailFooter calc field's CURRENT running total
+    // (not reset/consumed - the group isn't finished, so its own
+    // accumulator still needs every value for the real DetailFooter
+    // later). feedAccumulators() feeds one row into DetailFooter(level)
+    // down through DetailFooter(0) (a running total kept at an outer
+    // level, like this invoice's page-spanning "Suma Importes" sum kept
+    // at the whole-invoice level, not per detail level); search that same
+    // range here rather than only this exact level, or an AddOnFooter
+    // nested inside a level with no DetailFooter of its own (as here,
+    // there's none at Level=2) would never find its source and always
+    // read as empty.
     FLKutCalcField *src = 0;
-    if (dFooter) {
+    for (int l = level; l >= 0 && !src; --l) {
+      FLKutSection *dFooter = tpl_->findDetailFooter(l);
+      if (!dFooter)
+        continue;
       QPtrListIterator<FLKutCalcField> its(dFooter->calcFields);
       for (FLKutCalcField *c; (c = its.current()); ++its) {
         if (c->fieldName == acf->fieldName) {
@@ -301,9 +314,6 @@ void FLKutRenderer::drawAddOnFooterNow(int level)
         }
       }
     }
-    // Mirror the DetailFooter calc field's current running total rather
-    // than resetting/consuming it - the group isn't finished, so its own
-    // accumulator still needs every value for the real DetailFooter later.
     if (src) {
       acf->runningValues = src->runningValues;
       acf->lastStringValue = src->lastStringValue;
@@ -397,8 +407,11 @@ void FLKutRenderer::drawDetail(int level, uint &currRecord, int initRow, int ini
     int recLevel = record.hasAttribute("level") ? record.attribute("level").toInt() : 0;
 
     if (recLevel == level) {
-      feedAccumulators(level, record);
-
+      // Checked (and, on failure, the page turned) before feeding this
+      // record into the accumulators: otherwise "Suma y sigue"'s running
+      // total - itself read from those same accumulators, just below -
+      // would already include a record that doesn't actually appear
+      // until the next page.
       if (!canDrawDetail(level, currRecord)) {
         if (loops)
           drawAddOnFooterNow(level);
@@ -406,6 +419,8 @@ void FLKutRenderer::drawDetail(int level, uint &currRecord, int initRow, int ini
           drawAddOnFooterNow(level - 1);
         newPage(level, firstRecord);
       }
+
+      feedAccumulators(level, record);
 
       if (detail->mustBeDrawed(record)) {
         setDetailFieldValues(*detail, record);
