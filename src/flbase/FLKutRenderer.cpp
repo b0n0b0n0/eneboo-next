@@ -596,8 +596,22 @@ bool FLKutRenderer::renderToPdf(const QString &pdfFilePath, int initRow, int ini
   // output media to match, gs silently writes a Letter-sized PDF, which is
   // shorter than A4 and clips the top of every page's content.
   const double ptsPerPx78 = 72.0 / 78.0;
-  QString widthPts = QString::number(pageWidth_ * ptsPerPx78, 'f', 2);
-  QString heightPts = QString::number(pageHeight_ * ptsPerPx78, 'f', 2);
+  // pageWidth_/pageHeight_ are the drawing-canvas metrics (width > height
+  // for Landscape, since that's what layout/pagination need). But Qt's PS
+  // driver (qpsprinter.cpp, QPSPrinterPrivate::emitHeader) keeps the
+  // physical PostScript page in its native (Portrait-shaped) size for
+  // Landscape too, and just rotates the content 90 degrees onto it - its
+  // own %%BoundingBox there is swapped back for exactly this reason. Match
+  // that here, or gs's media would be landscape-shaped while the content
+  // assumes a portrait-shaped one and gets clipped along the long edge.
+  double deviceWidth = pageWidth_;
+  double deviceHeight = pageHeight_;
+  if (tpl_->orientation == 1) {  // Landscape
+    deviceWidth = pageHeight_;
+    deviceHeight = pageWidth_;
+  }
+  QString widthPts = QString::number(deviceWidth * ptsPerPx78, 'f', 2);
+  QString heightPts = QString::number(deviceHeight * ptsPerPx78, 'f', 2);
 
   QStringList args;
   args << QString::fromLatin1("-q")
