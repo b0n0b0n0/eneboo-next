@@ -112,6 +112,11 @@ darwin_x11 {
             XMLSEC_NO_MLKEM=1 XMLSEC_NO_SLHDSA=1 XMLSEC_NO_GOST=1 \
             XMLSEC_NO_GOST2012=1 XMLSEC_NO_CRYPTO_DYNAMIC_LOADING=1 \
             XMLSEC_CRYPTO_OPENSSL=1
+        # The cross-built static libxml2.a calls iconv_open/iconv/iconv_close
+        # directly (its own build links -liconv too - see its own xmllint/
+        # xmlcatalog targets); the Homebrew dylib pulls that in transitively
+        # at runtime, but a static archive needs it listed explicitly here.
+        LIBS += -liconv
         INCLUDEPATH += $$XMLSEC1_PREFIX/include/xmlsec1
         LIBS += -L$$XMLSEC1_PREFIX/lib -lxmlsec1-openssl -lxmlsec1
     }
