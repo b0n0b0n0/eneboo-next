@@ -266,6 +266,8 @@ echo "    Libraries:  $QTDIR/lib/"
 echo
 echo "To run it:"
 echo "  open -a XQuartz   # make sure X11 is running"
-echo "  DISPLAY=:0 $QTDIR/bin/eneboo"
+echo "  $QTDIR/bin/eneboo"
+echo "  # XQuartz sets DISPLAY itself (a launchd socket path, not ':0')."
+echo "  # If it's not set in your shell: launchctl getenv DISPLAY"
 echo
 echo "After editing code, use ./mac-arm64-quickbuild.sh for fast rebuilds."

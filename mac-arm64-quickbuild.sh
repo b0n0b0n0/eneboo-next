@@ -44,4 +44,6 @@ echo "    Executable: $QTDIR/bin/eneboo"
 echo
 echo "To run it:"
 echo "  open -a XQuartz   # make sure X11 is running"
-echo "  DISPLAY=:0 $QTDIR/bin/eneboo"
+echo "  $QTDIR/bin/eneboo"
+echo "  # XQuartz sets DISPLAY itself (a launchd socket path, not ':0')."
+echo "  # If it's not set in your shell: launchctl getenv DISPLAY"
