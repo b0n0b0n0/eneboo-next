@@ -96,15 +96,25 @@ darwin_x11 {
     INCLUDEPATH += $$FREETYPE_PREFIX/include/freetype2
     LIBS += -L$$FREETYPE_PREFIX/lib -lfreetype
     # xmlsec1 (openssl backend): used by FLVerifactuSigner for the XAdES-EPES
-    # enveloped signature VeriFactu requires on registros de facturacion. Pulled
-    # in via pkg-config (brew install libxmlsec1) rather than hardcoded paths,
-    # since it drags in its own set of defines plus libxslt/libxml2/crypto.
-    # NOTE: this only resolves for the native Homebrew arch; the x86_64
-    # cross-build will need xmlsec1 (and libxslt) built from source for
-    # x86_64 first, same as OPENSSL_PREFIX/FREETYPE_PREFIX above, with an
-    # analogous XMLSEC1_PREFIX override added here when that's done.
-    QMAKE_CXXFLAGS += $$system(pkg-config --cflags xmlsec1-openssl)
-    LIBS += $$system(pkg-config --libs xmlsec1-openssl)
+    # enveloped signature VeriFactu requires on registros de facturacion.
+    # Native Homebrew arch: pulled in via pkg-config (brew install
+    # libxmlsec1), since that drags in its own set of defines plus
+    # libxslt/libxml2/crypto flags. x86_64 cross-build: Homebrew has no
+    # x86_64 slice, so XMLSEC1_PREFIX points at xmlsec1 (+ its libxml2/
+    # libxslt, built the same way) cross-compiled from source into
+    # .deps-x86_64 - see that directory's own README.
+    isEmpty(XMLSEC1_PREFIX) {
+        QMAKE_CXXFLAGS += $$system(pkg-config --cflags xmlsec1-openssl)
+        LIBS += $$system(pkg-config --libs xmlsec1-openssl)
+    } else {
+        DEFINES += XMLSEC_FUNCTION=__func__ XMLSEC_NO_FTP=1 XMLSEC_NO_HTTP=1 \
+            XMLSEC_NO_MD5=1 XMLSEC_NO_RIPEMD160=1 XMLSEC_NO_MLDSA=1 \
+            XMLSEC_NO_MLKEM=1 XMLSEC_NO_SLHDSA=1 XMLSEC_NO_GOST=1 \
+            XMLSEC_NO_GOST2012=1 XMLSEC_NO_CRYPTO_DYNAMIC_LOADING=1 \
+            XMLSEC_CRYPTO_OPENSSL=1
+        INCLUDEPATH += $$XMLSEC1_PREFIX/include/xmlsec1
+        LIBS += -L$$XMLSEC1_PREFIX/lib -lxmlsec1-openssl -lxmlsec1
+    }
 }
 enable_qwt:LIBS += -lqwt
 enable_digidoc:LIBS += -llibdigidoc \
