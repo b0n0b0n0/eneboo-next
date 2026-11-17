@@ -290,7 +290,7 @@ bool FLReportEngine::renderReportToPdf(const QString &outPdfFile, int initRow, i
   }
 
   FLKutRenderer renderer(&tpl, rd);
-  bool ok = renderer.renderToPdf(outPdfFile, initRow, initCol);
+  bool ok = renderer.renderToPdf(outPdfFile, initRow, initCol, !tpl.singleCopy);
   if (!ok)
     lastError_ = renderer.errorString();
   return ok;

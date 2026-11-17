@@ -708,7 +708,7 @@ public:
   FLKutTemplate() :
     pageSize(0), orientation(0),
     topMargin(0), bottomMargin(0), leftMargin(0), rightMargin(0),
-    customWidthMM(0), customHeightMM(0)
+    customWidthMM(0), customHeightMM(0), singleCopy(false)
   {
     detailHeaders.setAutoDelete(true);
     details.setAutoDelete(true);
@@ -721,6 +721,13 @@ public:
   int orientation;      // QPrinter::Orientation
   int topMargin, bottomMargin, leftMargin, rightMargin;
   int customWidthMM, customHeightMM;
+  /** SinCopia='1' on the root element: skip the automatic second,
+      "COPIA"-watermarked pass renderReportToPdf() otherwise always adds
+      (see FLKutRenderer::renderToPdf's withCopy). Meant for small labels,
+      where a second physical sticker just to say "COPIA" wastes stock -
+      every other report keeps today's default (both copies) unless it
+      opts out the same way. */
+  bool singleCopy;
 
   FLKutSection reportHeader;
   FLKutSection pageHeader;
