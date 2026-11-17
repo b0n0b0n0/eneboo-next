@@ -539,10 +539,30 @@ bool FLKutRenderer::renderToPdf(const QString &pdfFilePath, int initRow, int ini
   printer_->setResolution(78);
   printer_->setColorMode(QPrinter::Color);
 
-  if (tpl_->pageSize >= 0 && tpl_->pageSize <= (int)QPrinter::NPageSize)
+  if (tpl_->pageSize >= 0 && tpl_->pageSize < (int)QPrinter::Custom) {
     printer_->setPageSize((QPrinter::PageSize)tpl_->pageSize);
-  else
+  } else if (tpl_->customWidthMM > 0 && tpl_->customHeightMM > 0) {
+    // Custom paper/label size (e.g. a 57x60mm Zebra label). QPrinter's own
+    // PageSize enum is all fixed named sizes, but AbanQ's QPrinter carries
+    // an explicit Custom slot + customPaperSize_ (see qprinter_unix.cpp's
+    // QPrinter::metric()) for exactly this. Without this branch, any
+    // pageSize outside the named-size range (which FLKutTemplate already
+    // treats as "use CustomWidthMM/CustomHeightMM", see
+    // FLKutTemplate::pagePixelSize()) silently fell through to A4 below -
+    // pageWidth_/pageHeight_ (and the final Ghostscript media box) then
+    // never matched the template's own layout math, so content ended up
+    // positioned near the top of a much taller page and cropped away by
+    // -dDEVICEWIDTHPOINTS/-dDEVICEHEIGHTPOINTS instead of printing.
+    printer_->setPageSize(QPrinter::Custom);
+    // Same unit convention as qprinter_unix.cpp's internal paperSizes[]
+    // table: 72dpi points (its MM() macro). QPrinter::metric() rescales
+    // this to the printer's actual resolution (setResolution(78) below)
+    // itself, same as it does for every named size.
+    printer_->setCustomPaperSize(QSize((tpl_->customWidthMM * 720 + 127) / 254,
+                                        (tpl_->customHeightMM * 720 + 127) / 254));
+  } else {
     printer_->setPageSize(QPrinter::A4);
+  }
   printer_->setOrientation(tpl_->orientation == 1 ? QPrinter::Landscape : QPrinter::Portrait);
 
   painter_ = new QPainter();
