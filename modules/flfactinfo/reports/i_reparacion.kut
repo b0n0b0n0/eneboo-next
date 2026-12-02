@@ -1,0 +1,45 @@
+<!DOCTYPE KugarTemplate SYSTEM "kugartemplate.dtd">
+<KugarTemplate BottomMargin='10' LeftMargin='20' PageOrientation='0' PageSize='0' RightMargin='10' TopMargin='10'>
+	<Detail Height='0' Level='0'></Detail>
+	<DetailHeader Height='120' Level='1'>
+		<Field BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' CommaSeparator='44' Currency='32' DataType='0' DateFormat='11' Field='empresa.nombre' FontFamily='Arial' FontItalic='0' FontSize='9' FontWeight='50' ForegroundColor='0,0,0' HAlignment='0' Height='19' NegValueColor='0,0,0' Precision='2' Text='[empresa.nombre]' VAlignment='1' Width='130' WordWrap='0' X='0' Y='0'></Field>
+		<Label Text='ESC:0A' X='135' Y='0'></Label>
+		<Label BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' FontFamily='Arial' FontSize='9' FontWeight='50' ForegroundColor='0,0,0' HAlignment='0' Height='19' Text='CIF:' VAlignment='1' Width='20' WordWrap='0' X='0' Y='20'></Label>
+		<Field BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' CommaSeparator='44' Currency='32' DataType='0' DateFormat='11' Field='empresa.cifnif' FontFamily='Arial' FontItalic='0' FontSize='9' FontWeight='50' ForegroundColor='0,0,0' HAlignment='0' Height='19' NegValueColor='0,0,0' Precision='2' Text='[empresa.cifnif]' VAlignment='1' Width='100' WordWrap='0' X='20' Y='20'></Field>
+		<Label Text='ESC:0A' X='125' Y='20'></Label>
+		<Field BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' CommaSeparator='44' Currency='32' DataType='0' DateFormat='11' Field='empresa.direccion' FontFamily='Arial' FontItalic='0' FontSize='9' FontWeight='50' ForegroundColor='0,0,0' HAlignment='0' Height='19' NegValueColor='0,0,0' Precision='2' Text='[empresa.direccion]' VAlignment='1' Width='130' WordWrap='0' X='0' Y='40'></Field>
+		<Label Text='ESC:0A' X='135' Y='40'></Label>
+		<Field BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' CommaSeparator='44' Currency='32' DataType='0' DateFormat='11' Field='empresa.ciudad' FontFamily='Arial' FontItalic='0' FontSize='9' FontWeight='50' ForegroundColor='0,0,0' HAlignment='0' Height='19' NegValueColor='0,0,0' Precision='2' Text='[empresa.ciudad]' VAlignment='1' Width='130' WordWrap='0' X='0' Y='60'></Field>
+		<Label Text='ESC:0A,1B,61,00' X='135' Y='60'></Label>
+		<Label BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' FontFamily='Arial' FontSize='9' FontWeight='50' ForegroundColor='0,0,0' HAlignment='0' Height='19' Text='N:' VAlignment='1' Width='10' WordWrap='0' X='0' Y='80'></Label>
+		<Field BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' CommaSeparator='44' Currency='32' DataType='0' DateFormat='11' Field='reparaciones.codrep' FontFamily='Arial' FontItalic='0' FontSize='9' FontWeight='50' ForegroundColor='0,0,0' HAlignment='1' Height='19' NegValueColor='0,0,0' Precision='2' Text='[reparaciones.codrep]' VAlignment='1' Width='70' WordWrap='0' X='10' Y='80'></Field>
+		<Label Text='ESC:0D,1B,61,02' X='50' Y='80'></Label>
+		<Field BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' CommaSeparator='44' Currency='32' DataType='0' DateFormat='11' Field='reparaciones.fechasal' FontFamily='Arial' FontItalic='0' FontSize='9' FontWeight='50' ForegroundColor='0,0,0' HAlignment='2' Height='19' NegValueColor='0,0,0' Precision='2' Text='[reparaciones.fechasal]' VAlignment='1' Width='60' WordWrap='0' X='80' Y='80'></Field>
+		<Label Text='ESC:0A,1B,61,00' X='130' Y='80'></Label>
+		<Label BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' FontFamily='Arial' FontSize='9' FontWeight='50' ForegroundColor='0,0,0' HAlignment='0' Height='19' Text='Le atendi�' VAlignment='1' Width='52' WordWrap='0' X='0' Y='100'></Label>
+		<Field BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' CommaSeparator='44' Currency='32' DataType='0' DateFormat='11' Field='reparaciones.fechasal' FontFamily='Arial' FontItalic='0' FontSize='9' FontWeight='50' ForegroundColor='0,0,0' HAlignment='0' Height='19' NegValueColor='0,0,0' Precision='2' Text='[reparaciones.fechasal]' VAlignment='1' Width='83' WordWrap='0' X='60' Y='100'></Field>
+		<Label Text='ESC:0A' X='100' Y='100'></Label>
+	</DetailHeader>
+	<Detail Height='30' Level='1'>
+		<Field BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' CommaSeparator='44' Currency='32' DataType='0' DateFormat='11' Field='reparaciones.fechasal' FontFamily='Arial' FontItalic='0' FontSize='9' FontWeight='50' ForegroundColor='0,0,0' HAlignment='0' Height='19' NegValueColor='0,0,0' Precision='2' Text='[reparaciones.fechasal]' VAlignment='1' Width='40' WordWrap='0' X='0' Y='2'></Field>
+		<Label Text='ESC:0D,1B,61,01' X='40' Y='2'></Label>
+		<Field BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' CommaSeparator='44' Currency='32' DataType='2' DateFormat='11' Field='reparaciones.fechasal' FontFamily='Arial' FontItalic='0' FontSize='9' FontWeight='50' ForegroundColor='0,0,0' HAlignment='2' Height='19' NegValueColor='0,0,0' Precision='2' Text='[reparaciones.fechasal]' VAlignment='1' Width='30' WordWrap='0' X='45' Y='2'></Field>
+		<Label BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' FontFamily='Arial' FontSize='9' FontWeight='50' ForegroundColor='0,0,0' HAlignment='1' Height='19' Text='x' VAlignment='1' Width='5' WordWrap='0' X='75' Y='2'></Label>
+		<Field BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' CommaSeparator='44' Currency='32' DataType='0' DateFormat='11' Field='reparaciones.fechasal' FontFamily='Arial' FontItalic='0' FontSize='9' FontWeight='50' ForegroundColor='0,0,0' HAlignment='0' Height='19' NegValueColor='0,0,0' Precision='2' Text='[reparaciones.fechasal]' VAlignment='1' Width='13' WordWrap='0' X='82' Y='2'></Field>
+		<Label Text='ESC:0D,1B,61,02' X='95' Y='0'></Label>
+		<Field BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' CommaSeparator='44' Currency='32' DataType='2' DateFormat='11' Field='reparaciones.fechasal' FontFamily='Arial' FontItalic='0' FontSize='9' FontWeight='50' ForegroundColor='0,0,0' HAlignment='2' Height='19' NegValueColor='0,0,0' Precision='2' Text='[reparaciones.fechasal]' VAlignment='1' Width='40' WordWrap='0' X='100' Y='2'></Field>
+		<Label Text='ESC:0A,1B,61,00' X='120' Y='2'></Label>
+	</Detail>
+	<DetailFooter Height='50' Level='1'>
+		<Label Text='ESC:0A' X='2'></Label>
+		<Label BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' FontFamily='Arial' FontSize='9' FontWeight='50' ForegroundColor='0,0,0' HAlignment='0' Height='19' Text='IVA:' VAlignment='1' Width='20' WordWrap='0' X='10' Y='2'></Label>
+		<CalculatedField BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' CalculationType='5' CommaSeparator='44' Currency='32' DataType='2' DateFormat='11' Field='reparaciones.fechasal' FontFamily='Arial' FontItalic='0' FontSize='9' FontWeight='50' ForegroundColor='0,0,0' HAlignment='0' Height='19' NegValueColor='0,0,0' Precision='2' Text='[reparaciones.fechasal]' VAlignment='1' Width='40' WordWrap='0' X='22' Y='2'></CalculatedField>
+		<Label FontSize='9' FontWeight='50' Text='ESC:0D,1B,61,02' X='65' Y='2'></Label>
+		<Label BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' FontFamily='Arial' FontSize='9' FontWeight='50' ForegroundColor='0,0,0' HAlignment='2' Height='19' Text='Neto:' VAlignment='1' Width='30' WordWrap='0' X='70' Y='2'></Label>
+		<CalculatedField BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' CalculationType='5' CommaSeparator='44' Currency='32' DataType='2' DateFormat='11' Field='reparaciones.fechasal' FontFamily='Arial' FontItalic='0' FontSize='9' FontWeight='50' ForegroundColor='0,0,0' HAlignment='2' Height='20' NegValueColor='0,0,0' Precision='2' Text='[reparaciones.fechasal]' VAlignment='1' Width='40' WordWrap='0' X='100' Y='2'></CalculatedField>
+		<Label FontSize='9' FontWeight='50' Text='ESC:0A,1B,45,01' X='45' Y='22'></Label>
+		<Label BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' FontFamily='Arial' FontItalic='1' FontSize='9' FontWeight='50' ForegroundColor='0,0,0' HAlignment='2' Height='19' Text='Total:' VAlignment='1' Width='40' WordWrap='0' X='50' Y='22'></Label>
+		<CalculatedField BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' CalculationType='5' CommaSeparator='44' Currency='32' DataType='2' DateFormat='11' Field='reparaciones.fechasal' FontFamily='Arial' FontItalic='1' FontSize='9' FontWeight='50' ForegroundColor='0,0,0' HAlignment='2' Height='19' NegValueColor='0,0,0' Precision='2' Text='[reparaciones.fechasal]' VAlignment='1' Width='50' WordWrap='0' X='90' Y='22'></CalculatedField>
+		<Label Text='ESC:1B,6D' X='0' Y='22'></Label>
+	</DetailFooter>
+</KugarTemplate>

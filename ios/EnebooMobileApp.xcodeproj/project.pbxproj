@@ -1,0 +1,113 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+ /* Begin PBXBuildFile section */
+		B0100000000000000000000 /* EnebooMobileApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0100000000000000000000 /* EnebooMobileApp.swift */; };
+		B0200000000000000000000 /* AccessTokenStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0200000000000000000000 /* AccessTokenStore.swift */; };
+		B0300000000000000000000 /* Authentication.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0300000000000000000000 /* Authentication.swift */; };
+		B0400000000000000000000 /* Customer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0400000000000000000000 /* Customer.swift */; };
+		B0500000000000000000000 /* CustomerListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0500000000000000000000 /* CustomerListView.swift */; };
+		B0600000000000000000000 /* CustomerRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0600000000000000000000 /* CustomerRepository.swift */; };
+		B0700000000000000000000 /* ModuleManifest.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0700000000000000000000 /* ModuleManifest.swift */; };
+		B0800000000000000000000 /* ModuleResources.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0800000000000000000000 /* ModuleResources.swift */; };
+		B0900000000000000000000 /* QSAHostBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0900000000000000000000 /* QSAHostBridge.swift */; };
+		B1000000000000000000000 /* QSAQuery.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000000 /* QSAQuery.swift */; };
+		B1100000000000000000000 /* QSARecordCursor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1100000000000000000000 /* QSARecordCursor.swift */; };
+		B1200000000000000000000 /* QSAScriptRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1200000000000000000000 /* QSAScriptRuntime.swift */; };
+		B1300000000000000000000 /* RemoteCustomerRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1300000000000000000000 /* RemoteCustomerRepository.swift */; };
+		B1400000000000000000000 /* CustomerEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1400000000000000000000 /* CustomerEditorView.swift */; };
+		B1500000000000000000000 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1500000000000000000000 /* LoginView.swift */; };
+		B1600000000000000000000 /* ModuleRuntimeLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1600000000000000000000 /* ModuleRuntimeLoader.swift */; };
+		B1700000000000000000000 /* ModuleWorkspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1700000000000000000000 /* ModuleWorkspace.swift */; };
+ /* End PBXBuildFile section */
+ /* Begin PBXFileReference section */
+		A00000000000000000000001 /* EnebooMobile.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EnebooMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F0100000000000000000000 /* EnebooMobileApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnebooMobileApp/EnebooMobileApp.swift; sourceTree = "<group>"; };
+		F0200000000000000000000 /* AccessTokenStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessTokenStore.swift; sourceTree = "<group>"; };
+		F0300000000000000000000 /* Authentication.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Authentication.swift; sourceTree = "<group>"; };
+		F0400000000000000000000 /* Customer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Customer.swift; sourceTree = "<group>"; };
+		F0500000000000000000000 /* CustomerListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomerListView.swift; sourceTree = "<group>"; };
+		F0600000000000000000000 /* CustomerRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomerRepository.swift; sourceTree = "<group>"; };
+		F0700000000000000000000 /* ModuleManifest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModuleManifest.swift; sourceTree = "<group>"; };
+		F0800000000000000000000 /* ModuleResources.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModuleResources.swift; sourceTree = "<group>"; };
+		F0900000000000000000000 /* QSAHostBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QSAHostBridge.swift; sourceTree = "<group>"; };
+		F1000000000000000000000 /* QSAQuery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QSAQuery.swift; sourceTree = "<group>"; };
+		F1100000000000000000000 /* QSARecordCursor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QSARecordCursor.swift; sourceTree = "<group>"; };
+		F1200000000000000000000 /* QSAScriptRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QSAScriptRuntime.swift; sourceTree = "<group>"; };
+		F1300000000000000000000 /* RemoteCustomerRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteCustomerRepository.swift; sourceTree = "<group>"; };
+		F1400000000000000000000 /* CustomerEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomerEditorView.swift; sourceTree = "<group>"; };
+		F1500000000000000000000 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		F1600000000000000000000 /* ModuleRuntimeLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModuleRuntimeLoader.swift; sourceTree = "<group>"; };
+		F1700000000000000000000 /* ModuleWorkspace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModuleWorkspace.swift; sourceTree = "<group>"; };
+ /* End PBXFileReference section */
+ /* Begin PBXFrameworksBuildPhase section */
+		A00000000000000000000002 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+ /* End PBXFrameworksBuildPhase section */
+ /* Begin PBXGroup section */
+		A00000000000000000000003 = { isa = PBXGroup; children = ( A00000000000000000000004 /* EnebooMobileApp */, A00000000000000000000005 /* EnebooMobileCore */, A00000000000000000000006 /* Products */, ); sourceTree = "<group>"; };
+		A00000000000000000000004 /* EnebooMobileApp */ = { isa = PBXGroup; children = ( F01000000000000000000000 /* EnebooMobileApp.swift */, ); path = EnebooMobileApp; sourceTree = "<group>"; };
+		A00000000000000000000005 /* EnebooMobileCore */ = { isa = PBXGroup; children = (
+				F0200000000000000000000 /* AccessTokenStore.swift */,
+				F0300000000000000000000 /* Authentication.swift */,
+				F0400000000000000000000 /* Customer.swift */,
+				F0500000000000000000000 /* CustomerListView.swift */,
+				F0600000000000000000000 /* CustomerRepository.swift */,
+				F0700000000000000000000 /* ModuleManifest.swift */,
+				F0800000000000000000000 /* ModuleResources.swift */,
+				F0900000000000000000000 /* QSAHostBridge.swift */,
+				F1000000000000000000000 /* QSAQuery.swift */,
+				F1100000000000000000000 /* QSARecordCursor.swift */,
+				F1200000000000000000000 /* QSAScriptRuntime.swift */,
+				F1300000000000000000000 /* RemoteCustomerRepository.swift */
+				,F1400000000000000000000 /* CustomerEditorView.swift */
+				,F1500000000000000000000 /* LoginView.swift */
+				,F1600000000000000000000 /* ModuleRuntimeLoader.swift */
+				,F1700000000000000000000 /* ModuleWorkspace.swift */
+			); path = EnebooMobileCore/Sources/EnebooMobileCore; sourceTree = "<group>"; };
+		A00000000000000000000006 /* Products */ = { isa = PBXGroup; children = ( A00000000000000000000001 /* EnebooMobile.app */, ); name = Products; sourceTree = "<group>"; };
+ /* End PBXGroup section */
+ /* Begin PBXNativeTarget section */
+		A00000000000000000000007 /* EnebooMobile */ = { isa = PBXNativeTarget; buildConfigurationList = A00000000000000000000010; buildPhases = ( A00000000000000000000008 /* Sources */, A00000000000000000000002 /* Frameworks */, A00000000000000000000009 /* Resources */, ); buildRules = (); dependencies = (); name = EnebooMobile; productName = EnebooMobile; productReference = A00000000000000000000001 /* EnebooMobile.app */; productType = "com.apple.product-type.application"; };
+ /* End PBXNativeTarget section */
+ /* Begin PBXProject section */
+		A00000000000000000000011 /* Project object */ = { isa = PBXProject; attributes = { LastUpgradeCheck = 2630; TargetAttributes = { A00000000000000000000007 = { CreatedOnToolsVersion = 26.3; }; }; }; buildConfigurationList = A00000000000000000000012; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = ( en, es, Base, ); mainGroup = A00000000000000000000003; productRefGroup = A00000000000000000000006; projectDirPath = ""; projectRoot = ""; targets = ( A00000000000000000000007 /* EnebooMobile */, ); };
+ /* End PBXProject section */
+ /* Begin PBXResourcesBuildPhase section */
+		A00000000000000000000009 /* Resources */ = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+ /* End PBXResourcesBuildPhase section */
+ /* Begin PBXSourcesBuildPhase section */
+		A00000000000000000000008 /* Sources */ = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+				B0100000000000000000000 /* EnebooMobileApp.swift in Sources */,
+				B0200000000000000000000 /* AccessTokenStore.swift in Sources */,
+				B0300000000000000000000 /* Authentication.swift in Sources */,
+				B0400000000000000000000 /* Customer.swift in Sources */,
+				B0500000000000000000000 /* CustomerListView.swift in Sources */,
+				B0600000000000000000000 /* CustomerRepository.swift in Sources */,
+				B0700000000000000000000 /* ModuleManifest.swift in Sources */,
+				B0800000000000000000000 /* ModuleResources.swift in Sources */,
+				B0900000000000000000000 /* QSAHostBridge.swift in Sources */,
+				B1000000000000000000000 /* QSAQuery.swift in Sources */,
+				B1100000000000000000000 /* QSARecordCursor.swift in Sources */,
+				B1200000000000000000000 /* QSAScriptRuntime.swift in Sources */,
+				B1300000000000000000000 /* RemoteCustomerRepository.swift in Sources */
+				,B1400000000000000000000 /* CustomerEditorView.swift in Sources */
+				,B1500000000000000000000 /* LoginView.swift in Sources */
+				,B1600000000000000000000 /* ModuleRuntimeLoader.swift in Sources */
+				,B1700000000000000000000 /* ModuleWorkspace.swift in Sources */
+			); runOnlyForDeploymentPostprocessing = 0; };
+ /* End PBXSourcesBuildPhase section */
+ /* Begin XCBuildConfiguration section */
+		A00000000000000000000013 /* Debug */ = { isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CODE_SIGNING_ALLOWED = NO; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_PREVIEWS = YES; INFOPLIST_FILE = EnebooMobileApp/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 16.0; PRODUCT_BUNDLE_IDENTIFIER = com.eneboo.mobile; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+		A00000000000000000000014 /* Release */ = { isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CODE_SIGNING_ALLOWED = NO; INFOPLIST_FILE = EnebooMobileApp/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 16.0; PRODUCT_BUNDLE_IDENTIFIER = com.eneboo.mobile; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+ /* End XCBuildConfiguration section */
+ /* Begin XCConfigurationList section */
+		A00000000000000000000010 = { isa = XCConfigurationList; buildConfigurations = ( A00000000000000000000013 /* Debug */, A00000000000000000000014 /* Release */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A00000000000000000000012 = { isa = XCConfigurationList; buildConfigurations = ( A00000000000000000000013 /* Debug */, A00000000000000000000014 /* Release */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+ /* End XCConfigurationList section */
+ };
+ rootObject = A00000000000000000000011 /* Project object */;
+}
+

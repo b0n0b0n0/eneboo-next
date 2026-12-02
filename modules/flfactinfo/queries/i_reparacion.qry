@@ -1,0 +1,28 @@
+<!DOCTYPE QRY>
+<QRY>
+	<name>i_reparacion</name>
+
+	<tables>empresa,reparaciones,clientes,tipoaparato</tables>
+
+	<group>
+		<level>0</level>
+		<field>reparaciones.codcliente</field>
+	</group>
+
+	<select>
+		empresa.nombre, empresa.cifnif, empresa.direccion, empresa.ciudad,
+		reparaciones.codrep, reparaciones.fechaent, 
+		reparaciones.fechasal, reparaciones.nombrecliente, reparaciones.codcliente
+	</select>
+
+	<from>		
+		empresa, reparaciones INNER JOIN clientes ON reparaciones.codcliente = clientes.codcliente
+	</from>
+
+	<where>
+	</where>
+	
+	<order>
+		reparaciones.codcliente
+	</order>
+</QRY>

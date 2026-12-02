@@ -93,3 +93,9 @@ temp
 *_BASE_*
 *_LOCAL_*
 *_REMOTE_*
+
+# Compilacion local de iOS y dependencias binarias de x86_64 (no son fuente)
+**/.build/
+/.deps-x86_64/
+# Copias de seguridad de .kut/.qry generadas al editar
+**/.backups/

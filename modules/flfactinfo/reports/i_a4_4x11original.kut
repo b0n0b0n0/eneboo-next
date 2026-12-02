@@ -1,0 +1,15 @@
+<!DOCTYPE KugarTemplate SYSTEM "kugartemplate.dtd">
+<KugarTemplate BottomMargin='0' LeftMargin='0' PageOrientation='0' PageSize='0' RightMargin='0' TopMargin='0'>
+	<Detail Cols='4' Height='82' Level='0'>
+		<!--<Line Width="1" Y1="0" Y2="82" X1="0" X2="0" Style="1" Color="100,100,100" />
+	 <Line Width="1" Y1="0" Y2="82" X1="160" X2="160" Style="1" Color="100,100,100" />
+	 <Line Width="1" Y1="0" Y2="0" X1="0" X2="160" Style="1" Color="100,100,100" />
+	 <Line Width="1" Y1="82" Y2="82" X1="0" X2="160" Style="1" Color="100,100,100" />-->
+		<Field BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' CommaSeparator='44' Currency='32' DataType='0' DateFormat='11' Field='descripcion' FontFamily='Arial' FontItalic='0' FontSize='10' FontWeight='50' ForegroundColor='0,0,0' HAlignment='0' Height='10' NegValueColor='0,0,0' Precision='2' Text='' VAlignment='1' Width='150' WordWrap='0' X='5' Y='15'></Field>
+		<Field BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' CodBarType='EAN' CommaSeparator='44' Currency='32' DataType='6' DateFormat='11' Field='barcode' FontFamily='Arial' FontItalic='0' FontSize='12' FontWeight='50' ForegroundColor='0,0,0' HAlignment='1' Height='40' NegValueColor='0,0,0' Precision='2' Text='' VAlignment='1' Width='150' WordWrap='0' X='5' Y='50'></Field>
+		<Field BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' CommaSeparator='44' Currency='32' DataType='0' DateFormat='11' Field='referencia' FontFamily='Arial' FontItalic='0' FontSize='10' FontWeight='50' ForegroundColor='0,0,0' HAlignment='1' Height='10' NegValueColor='0,0,0' Precision='2' Text='' VAlignment='1' Width='150' WordWrap='0' X='5' Y='70'></Field>
+		<Label BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' FontFamily='Arial' FontSize='10' FontWeight='50' ForegroundColor='0,0,0' HAlignment='2' Height='10' Text='P.V.P.' VAlignment='0' Width='45' WordWrap='0' X='5' Y='35'></Label>
+		<Field BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' CommaSeparator='44' Currency='8364' DataType='4' DateFormat='11' Field='pvp' FontFamily='Arial' FontItalic='0' FontSize='14' FontWeight='50' ForegroundColor='0,0,0' HAlignment='0' Height='20' NegValueColor='0,0,0' Precision='2' Text='' VAlignment='2' Width='100' WordWrap='0' X='50' Y='30'></Field>
+		<Field BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' CommaSeparator='44' Currency='8364' DataType='4' DateFormat='11' Field='movilote' FontFamily='Arial' FontItalic='0' FontSize='14' FontWeight='50' ForegroundColor='0,0,0' HAlignment='0' Height='20' NegValueColor='0,0,0' Precision='2' VAlignment='2' Width='30' WordWrap='0' X='0' Y='40'></Field>
+	</Detail>
+</KugarTemplate>

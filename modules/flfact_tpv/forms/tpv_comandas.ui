@@ -1,0 +1,2955 @@
+<!DOCTYPE UI><UI version="3.3" stdsetdef="1">
+<class>Comandas</class>
+<widget class="QWidget">
+    <property name="name">
+        <cstring>Comandas</cstring>
+    </property>
+    <property name="geometry">
+        <rect>
+            <x>0</x>
+            <y>0</y>
+            <width>840</width>
+            <height>754</height>
+        </rect>
+    </property>
+    <property name="caption">
+        <string>Comandas</string>
+    </property>
+    <vbox>
+        <property name="name">
+            <cstring>unnamed</cstring>
+        </property>
+        <widget class="QLayoutWidget">
+            <property name="name">
+                <cstring>layout11</cstring>
+            </property>
+            <hbox>
+                <property name="name">
+                    <cstring>unnamed</cstring>
+                </property>
+                <widget class="QFrame">
+                    <property name="name">
+                        <cstring>gbxDatosVenta</cstring>
+                    </property>
+                    <property name="sizePolicy">
+                        <sizepolicy>
+                            <hsizetype>1</hsizetype>
+                            <vsizetype>1</vsizetype>
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                        </sizepolicy>
+                    </property>
+                    <property name="maximumSize">
+                        <size>
+                            <width>32767</width>
+                            <height>32767</height>
+                        </size>
+                    </property>
+                    <property name="frameShape">
+                        <enum>GroupBoxPanel</enum>
+                    </property>
+                    <property name="frameShadow">
+                        <enum>Sunken</enum>
+                    </property>
+                    <vbox>
+                        <property name="name">
+                            <cstring>unnamed</cstring>
+                        </property>
+                        <widget class="QLayoutWidget">
+                            <property name="name">
+                                <cstring>layout16</cstring>
+                            </property>
+                            <hbox>
+                                <property name="name">
+                                    <cstring>unnamed</cstring>
+                                </property>
+                                <widget class="FLFieldDB">
+                                    <property name="name">
+                                        <cstring>fdbCodigo</cstring>
+                                    </property>
+                                    <property name="fieldName">
+                                        <string>codigo</string>
+                                    </property>
+                                </widget>
+                                <spacer>
+                                    <property name="name">
+                                        <cstring>spacer22</cstring>
+                                    </property>
+                                    <property name="orientation">
+                                        <enum>Horizontal</enum>
+                                    </property>
+                                    <property name="sizeType">
+                                        <enum>Expanding</enum>
+                                    </property>
+                                    <property name="sizeHint">
+                                        <size>
+                                            <width>100</width>
+                                            <height>20</height>
+                                        </size>
+                                    </property>
+                                </spacer>
+                            </hbox>
+                        </widget>
+                        <widget class="QLayoutWidget">
+                            <property name="name">
+                                <cstring>layout17</cstring>
+                            </property>
+                            <hbox>
+                                <property name="name">
+                                    <cstring>unnamed</cstring>
+                                </property>
+                                <widget class="FLFieldDB">
+                                    <property name="name">
+                                        <cstring>fdbCodTpvPuntoventa</cstring>
+                                    </property>
+                                    <property name="sizePolicy">
+                                        <sizepolicy>
+                                            <hsizetype>1</hsizetype>
+                                            <vsizetype>0</vsizetype>
+                                            <horstretch>0</horstretch>
+                                            <verstretch>0</verstretch>
+                                        </sizepolicy>
+                                    </property>
+                                    <property name="minimumSize">
+                                        <size>
+                                            <width>146</width>
+                                            <height>23</height>
+                                        </size>
+                                    </property>
+                                    <property name="fieldName">
+                                        <string>codtpv_puntoventa</string>
+                                    </property>
+                                </widget>
+                                <spacer>
+                                    <property name="name">
+                                        <cstring>spacer13</cstring>
+                                    </property>
+                                    <property name="orientation">
+                                        <enum>Horizontal</enum>
+                                    </property>
+                                    <property name="sizeType">
+                                        <enum>Expanding</enum>
+                                    </property>
+                                    <property name="sizeHint">
+                                        <size>
+                                            <width>51</width>
+                                            <height>20</height>
+                                        </size>
+                                    </property>
+                                </spacer>
+                                <widget class="FLFieldDB">
+                                    <property name="name">
+                                        <cstring>fdbAgente</cstring>
+                                    </property>
+                                    <property name="sizePolicy">
+                                        <sizepolicy>
+                                            <hsizetype>1</hsizetype>
+                                            <vsizetype>0</vsizetype>
+                                            <horstretch>0</horstretch>
+                                            <verstretch>0</verstretch>
+                                        </sizepolicy>
+                                    </property>
+                                    <property name="minimumSize">
+                                        <size>
+                                            <width>123</width>
+                                            <height>23</height>
+                                        </size>
+                                    </property>
+                                    <property name="fieldName">
+                                        <string>codtpv_agente</string>
+                                    </property>
+                                </widget>
+                            </hbox>
+                        </widget>
+                        <widget class="QLayoutWidget">
+                            <property name="name">
+                                <cstring>layout47</cstring>
+                            </property>
+                            <hbox>
+                                <property name="name">
+                                    <cstring>unnamed</cstring>
+                                </property>
+                                <widget class="FLFieldDB">
+                                    <property name="name">
+                                        <cstring>fdbEstado</cstring>
+                                    </property>
+                                    <property name="sizePolicy">
+                                        <sizepolicy>
+                                            <hsizetype>1</hsizetype>
+                                            <vsizetype>0</vsizetype>
+                                            <horstretch>0</horstretch>
+                                            <verstretch>0</verstretch>
+                                        </sizepolicy>
+                                    </property>
+                                    <property name="minimumSize">
+                                        <size>
+                                            <width>85</width>
+                                            <height>25</height>
+                                        </size>
+                                    </property>
+                                    <property name="fieldName">
+                                        <string>estado</string>
+                                    </property>
+                                    <property name="foreignField">
+                                        <string></string>
+                                    </property>
+                                    <property name="fieldRelation">
+                                        <string></string>
+                                    </property>
+                                </widget>
+                                <spacer>
+                                    <property name="name">
+                                        <cstring>spacer14</cstring>
+                                    </property>
+                                    <property name="orientation">
+                                        <enum>Horizontal</enum>
+                                    </property>
+                                    <property name="sizeType">
+                                        <enum>Expanding</enum>
+                                    </property>
+                                    <property name="sizeHint">
+                                        <size>
+                                            <width>30</width>
+                                            <height>20</height>
+                                        </size>
+                                    </property>
+                                </spacer>
+                                <widget class="FLFieldDB">
+                                    <property name="name">
+                                        <cstring>fdbFecha</cstring>
+                                    </property>
+                                    <property name="fieldName">
+                                        <string>fecha</string>
+                                    </property>
+                                </widget>
+                                <widget class="FLFieldDB">
+                                    <property name="name">
+                                        <cstring>fdbHora</cstring>
+                                    </property>
+                                    <property name="fieldName">
+                                        <string>hora</string>
+                                    </property>
+                                </widget>
+                            </hbox>
+                        </widget>
+                    </vbox>
+                </widget>
+                <widget class="QFrame">
+                    <property name="name">
+                        <cstring>frameVisor</cstring>
+                    </property>
+                    <property name="paletteBackgroundColor">
+                        <color>
+                            <red>0</red>
+                            <green>0</green>
+                            <blue>0</blue>
+                        </color>
+                    </property>
+                    <property name="frameShape">
+                        <enum>StyledPanel</enum>
+                    </property>
+                    <property name="frameShadow">
+                        <enum>Raised</enum>
+                    </property>
+                    <grid>
+                        <property name="name">
+                            <cstring>unnamed</cstring>
+                        </property>
+                        <widget class="QLabel" row="0" column="0">
+                            <property name="name">
+                                <cstring>lblPendiente</cstring>
+                            </property>
+                            <property name="minimumSize">
+                                <size>
+                                    <width>120</width>
+                                    <height>0</height>
+                                </size>
+                            </property>
+                            <property name="paletteForegroundColor">
+                                <color>
+                                    <red>255</red>
+                                    <green>255</green>
+                                    <blue>0</blue>
+                                </color>
+                            </property>
+                            <property name="font">
+                                <font>
+                                    <pointsize>20</pointsize>
+                                </font>
+                            </property>
+                            <property name="text">
+                                <string>Pendiente</string>
+                            </property>
+                            <property name="alignment">
+                                <set>AlignVCenter|AlignLeft</set>
+                            </property>
+                        </widget>
+                        <widget class="QLabel" row="1" column="0">
+                            <property name="name">
+                                <cstring>lblEntregado</cstring>
+                            </property>
+                            <property name="minimumSize">
+                                <size>
+                                    <width>120</width>
+                                    <height>0</height>
+                                </size>
+                            </property>
+                            <property name="paletteForegroundColor">
+                                <color>
+                                    <red>255</red>
+                                    <green>255</green>
+                                    <blue>0</blue>
+                                </color>
+                            </property>
+                            <property name="paletteBackgroundColor">
+                                <color>
+                                    <red>0</red>
+                                    <green>0</green>
+                                    <blue>0</blue>
+                                </color>
+                            </property>
+                            <property name="font">
+                                <font>
+                                    <pointsize>20</pointsize>
+                                </font>
+                            </property>
+                            <property name="text">
+                                <string>Entregado</string>
+                            </property>
+                            <property name="alignment">
+                                <set>AlignVCenter|AlignLeft</set>
+                            </property>
+                        </widget>
+                        <widget class="QLabel" row="2" column="0">
+                            <property name="name">
+                                <cstring>lblCambio</cstring>
+                            </property>
+                            <property name="paletteForegroundColor">
+                                <color>
+                                    <red>255</red>
+                                    <green>255</green>
+                                    <blue>0</blue>
+                                </color>
+                            </property>
+                            <property name="paletteBackgroundColor">
+                                <color>
+                                    <red>0</red>
+                                    <green>0</green>
+                                    <blue>0</blue>
+                                </color>
+                            </property>
+                            <property name="font">
+                                <font>
+                                    <pointsize>20</pointsize>
+                                </font>
+                            </property>
+                            <property name="text">
+                                <string>Cambio</string>
+                            </property>
+                            <property name="alignment">
+                                <set>AlignVCenter|AlignLeft</set>
+                            </property>
+                        </widget>
+                        <widget class="QLabel" row="2" column="1">
+                            <property name="name">
+                                <cstring>lblCantCambio</cstring>
+                            </property>
+                            <property name="paletteForegroundColor">
+                                <color>
+                                    <red>255</red>
+                                    <green>255</green>
+                                    <blue>0</blue>
+                                </color>
+                            </property>
+                            <property name="font">
+                                <font>
+                                    <pointsize>20</pointsize>
+                                </font>
+                            </property>
+                            <property name="text">
+                                <string>0</string>
+                            </property>
+                            <property name="alignment">
+                                <set>AlignVCenter|AlignRight</set>
+                            </property>
+                        </widget>
+                        <widget class="QLabel" row="1" column="1">
+                            <property name="name">
+                                <cstring>lblCantEntregada</cstring>
+                            </property>
+                            <property name="minimumSize">
+                                <size>
+                                    <width>100</width>
+                                    <height>0</height>
+                                </size>
+                            </property>
+                            <property name="paletteForegroundColor">
+                                <color>
+                                    <red>255</red>
+                                    <green>255</green>
+                                    <blue>0</blue>
+                                </color>
+                            </property>
+                            <property name="font">
+                                <font>
+                                    <pointsize>20</pointsize>
+                                </font>
+                            </property>
+                            <property name="text">
+                                <string>0</string>
+                            </property>
+                            <property name="alignment">
+                                <set>AlignVCenter|AlignRight</set>
+                            </property>
+                        </widget>
+                        <widget class="QLabel" row="0" column="1">
+                            <property name="name">
+                                <cstring>lblCantPte</cstring>
+                            </property>
+                            <property name="minimumSize">
+                                <size>
+                                    <width>150</width>
+                                    <height>0</height>
+                                </size>
+                            </property>
+                            <property name="paletteForegroundColor">
+                                <color>
+                                    <red>255</red>
+                                    <green>255</green>
+                                    <blue>0</blue>
+                                </color>
+                            </property>
+                            <property name="font">
+                                <font>
+                                    <pointsize>20</pointsize>
+                                </font>
+                            </property>
+                            <property name="text">
+                                <string>0</string>
+                            </property>
+                            <property name="alignment">
+                                <set>AlignVCenter|AlignRight</set>
+                            </property>
+                        </widget>
+                    </grid>
+                </widget>
+            </hbox>
+        </widget>
+        <widget class="QGroupBox">
+            <property name="name">
+                <cstring>gbxDatosPago</cstring>
+            </property>
+            <property name="title">
+                <string></string>
+            </property>
+            <hbox>
+                <property name="name">
+                    <cstring>unnamed</cstring>
+                </property>
+                <widget class="FLFieldDB">
+                    <property name="name">
+                        <cstring>fdbTarifa</cstring>
+                    </property>
+                    <property name="sizePolicy">
+                        <sizepolicy>
+                            <hsizetype>1</hsizetype>
+                            <vsizetype>0</vsizetype>
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                        </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                        <size>
+                            <width>89</width>
+                            <height>23</height>
+                        </size>
+                    </property>
+                    <property name="maximumSize">
+                        <size>
+                            <width>200</width>
+                            <height>32767</height>
+                        </size>
+                    </property>
+                    <property name="font">
+                        <font>
+                        </font>
+                    </property>
+                    <property name="fieldName">
+                        <string>codtarifa</string>
+                    </property>
+                </widget>
+                <spacer>
+                    <property name="name">
+                        <cstring>spacer11</cstring>
+                    </property>
+                    <property name="orientation">
+                        <enum>Horizontal</enum>
+                    </property>
+                    <property name="sizeType">
+                        <enum>Expanding</enum>
+                    </property>
+                    <property name="sizeHint">
+                        <size>
+                            <width>40</width>
+                            <height>20</height>
+                        </size>
+                    </property>
+                </spacer>
+                <widget class="FLFieldDB">
+                    <property name="name">
+                        <cstring>fdbTipoPago</cstring>
+                    </property>
+                    <property name="sizePolicy">
+                        <sizepolicy>
+                            <hsizetype>1</hsizetype>
+                            <vsizetype>0</vsizetype>
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                        </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                        <size>
+                            <width>90</width>
+                            <height>23</height>
+                        </size>
+                    </property>
+                    <property name="maximumSize">
+                        <size>
+                            <width>200</width>
+                            <height>32767</height>
+                        </size>
+                    </property>
+                    <property name="font">
+                        <font>
+                        </font>
+                    </property>
+                    <property name="fieldName">
+                        <string>tipopago</string>
+                    </property>
+                </widget>
+                <widget class="FLFieldDB">
+                    <property name="name">
+                        <cstring>fdbCodPago</cstring>
+                    </property>
+                    <property name="sizePolicy">
+                        <sizepolicy>
+                            <hsizetype>1</hsizetype>
+                            <vsizetype>0</vsizetype>
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                        </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                        <size>
+                            <width>90</width>
+                            <height>23</height>
+                        </size>
+                    </property>
+                    <property name="maximumSize">
+                        <size>
+                            <width>200</width>
+                            <height>32767</height>
+                        </size>
+                    </property>
+                    <property name="font">
+                        <font>
+                        </font>
+                    </property>
+                    <property name="fieldName">
+                        <string>codpago</string>
+                    </property>
+                </widget>
+                <spacer>
+                    <property name="name">
+                        <cstring>spacer9</cstring>
+                    </property>
+                    <property name="orientation">
+                        <enum>Horizontal</enum>
+                    </property>
+                    <property name="sizeType">
+                        <enum>Expanding</enum>
+                    </property>
+                    <property name="sizeHint">
+                        <size>
+                            <width>40</width>
+                            <height>20</height>
+                        </size>
+                    </property>
+                </spacer>
+                <widget class="QPushButton">
+                    <property name="name">
+                        <cstring>pbnPagar</cstring>
+                    </property>
+                    <property name="font">
+                        <font>
+                            <pointsize>11</pointsize>
+                            <bold>1</bold>
+                            <italic>1</italic>
+                        </font>
+                    </property>
+                    <property name="text">
+                        <string>Pagar</string>
+                    </property>
+                    <property name="accel">
+                        <string>F12</string>
+                    </property>
+                    <property name="toolTip" stdset="0">
+                        <string>Pagar (F12)</string>
+                    </property>
+                    <property name="whatsThis" stdset="0">
+                        <string>Permite introducir la cantidad entregada por el cliente</string>
+                    </property>
+                </widget>
+                <spacer>
+                    <property name="name">
+                        <cstring>spacer10_2</cstring>
+                    </property>
+                    <property name="orientation">
+                        <enum>Horizontal</enum>
+                    </property>
+                    <property name="sizeType">
+                        <enum>Fixed</enum>
+                    </property>
+                    <property name="sizeHint">
+                        <size>
+                            <width>20</width>
+                            <height>21</height>
+                        </size>
+                    </property>
+                </spacer>
+                <widget class="QPushButton">
+                    <property name="name">
+                        <cstring>tbnPrintQuick</cstring>
+                    </property>
+                    <property name="sizePolicy">
+                        <sizepolicy>
+                            <hsizetype>1</hsizetype>
+                            <vsizetype>1</vsizetype>
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                        </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                        <size>
+                            <width>32</width>
+                            <height>32</height>
+                        </size>
+                    </property>
+                    <property name="maximumSize">
+                        <size>
+                            <width>32</width>
+                            <height>32</height>
+                        </size>
+                    </property>
+                    <property name="focusPolicy">
+                        <enum>NoFocus</enum>
+                    </property>
+                    <property name="text">
+                        <string></string>
+                    </property>
+                    <property name="accel">
+                        <string>Ctrl+Q</string>
+                    </property>
+                    <property name="iconSet">
+                        <iconset>image23578</iconset>
+                    </property>
+                    <property name="toolTip" stdset="0">
+                        <string>Imprimir rapido (Ctrl + Q)</string>
+                    </property>
+                    <property name="whatsThis" stdset="0">
+                        <string>Imprime el tiquet sin mostrar el preview, por la impresora asignada al punto de ventas actual</string>
+                    </property>
+                </widget>
+                <widget class="QPushButton">
+                    <property name="name">
+                        <cstring>tbnOpenCash</cstring>
+                    </property>
+                    <property name="sizePolicy">
+                        <sizepolicy>
+                            <hsizetype>1</hsizetype>
+                            <vsizetype>1</vsizetype>
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                        </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                        <size>
+                            <width>32</width>
+                            <height>32</height>
+                        </size>
+                    </property>
+                    <property name="maximumSize">
+                        <size>
+                            <width>32</width>
+                            <height>32</height>
+                        </size>
+                    </property>
+                    <property name="focusPolicy">
+                        <enum>NoFocus</enum>
+                    </property>
+                    <property name="text">
+                        <string></string>
+                    </property>
+                    <property name="accel">
+                        <string>Ctrl+O</string>
+                    </property>
+                    <property name="iconSet">
+                        <iconset>image42887</iconset>
+                    </property>
+                    <property name="toolTip" stdset="0">
+                        <string>Abrir cajon  (Ctrl + O)</string>
+                    </property>
+                    <property name="whatsThis" stdset="0">
+                        <string>Abrir cajon portamodenadas</string>
+                    </property>
+                </widget>
+            </hbox>
+        </widget>
+        <widget class="QFrame">
+            <property name="name">
+                <cstring>frmEstadoPago</cstring>
+            </property>
+            <property name="maximumSize">
+                <size>
+                    <width>32767</width>
+                    <height>50</height>
+                </size>
+            </property>
+            <property name="frameShape">
+                <enum>GroupBoxPanel</enum>
+            </property>
+            <property name="frameShadow">
+                <enum>Sunken</enum>
+            </property>
+            <hbox>
+                <property name="name">
+                    <cstring>unnamed</cstring>
+                </property>
+                <widget class="FLFieldDB">
+                    <property name="name">
+                        <cstring>fdbNeto</cstring>
+                    </property>
+                    <property name="sizePolicy">
+                        <sizepolicy>
+                            <hsizetype>1</hsizetype>
+                            <vsizetype>0</vsizetype>
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                        </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                        <size>
+                            <width>66</width>
+                            <height>23</height>
+                        </size>
+                    </property>
+                    <property name="font">
+                        <font>
+                        </font>
+                    </property>
+                    <property name="fieldName">
+                        <string>neto</string>
+                    </property>
+                </widget>
+                <widget class="FLFieldDB">
+                    <property name="name">
+                        <cstring>fdbTotalIva</cstring>
+                    </property>
+                    <property name="sizePolicy">
+                        <sizepolicy>
+                            <hsizetype>1</hsizetype>
+                            <vsizetype>0</vsizetype>
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                        </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                        <size>
+                            <width>81</width>
+                            <height>23</height>
+                        </size>
+                    </property>
+                    <property name="font">
+                        <font>
+                        </font>
+                    </property>
+                    <property name="fieldName">
+                        <string>totaliva</string>
+                    </property>
+                </widget>
+                <widget class="FLFieldDB">
+                    <property name="name">
+                        <cstring>fdbTotalComanda</cstring>
+                    </property>
+                    <property name="sizePolicy">
+                        <sizepolicy>
+                            <hsizetype>1</hsizetype>
+                            <vsizetype>0</vsizetype>
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                        </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                        <size>
+                            <width>68</width>
+                            <height>23</height>
+                        </size>
+                    </property>
+                    <property name="font">
+                        <font>
+                            <bold>1</bold>
+                        </font>
+                    </property>
+                    <property name="fieldName">
+                        <string>total</string>
+                    </property>
+                </widget>
+                <widget class="FLFieldDB">
+                    <property name="name">
+                        <cstring>fdbPagado</cstring>
+                    </property>
+                    <property name="sizePolicy">
+                        <sizepolicy>
+                            <hsizetype>1</hsizetype>
+                            <vsizetype>0</vsizetype>
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                        </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                        <size>
+                            <width>84</width>
+                            <height>23</height>
+                        </size>
+                    </property>
+                    <property name="font">
+                        <font>
+                        </font>
+                    </property>
+                    <property name="fieldName">
+                        <string>pagado</string>
+                    </property>
+                </widget>
+                <widget class="FLFieldDB">
+                    <property name="name">
+                        <cstring>fdbPendiente</cstring>
+                    </property>
+                    <property name="sizePolicy">
+                        <sizepolicy>
+                            <hsizetype>1</hsizetype>
+                            <vsizetype>0</vsizetype>
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                        </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                        <size>
+                            <width>97</width>
+                            <height>23</height>
+                        </size>
+                    </property>
+                    <property name="font">
+                        <font>
+                        </font>
+                    </property>
+                    <property name="fieldName">
+                        <string>pendiente</string>
+                    </property>
+                </widget>
+                <spacer>
+                    <property name="name">
+                        <cstring>spacer51_3</cstring>
+                    </property>
+                    <property name="orientation">
+                        <enum>Horizontal</enum>
+                    </property>
+                    <property name="sizeType">
+                        <enum>Fixed</enum>
+                    </property>
+                    <property name="sizeHint">
+                        <size>
+                            <width>20</width>
+                            <height>25</height>
+                        </size>
+                    </property>
+                </spacer>
+            </hbox>
+        </widget>
+        <widget class="QTabWidget">
+            <property name="name">
+                <cstring>tbwComanda</cstring>
+            </property>
+            <property name="font">
+                <font>
+                    <bold>1</bold>
+                    <italic>1</italic>
+                </font>
+            </property>
+            <widget class="QWidget">
+                <property name="name">
+                    <cstring>lineas</cstring>
+                </property>
+                <attribute name="title">
+                    <string>&amp;Venta</string>
+                </attribute>
+                <vbox>
+                    <property name="name">
+                        <cstring>unnamed</cstring>
+                    </property>
+                    <widget class="QGroupBox">
+                        <property name="name">
+                            <cstring>gbxInsercionRapida</cstring>
+                        </property>
+                        <property name="font">
+                            <font>
+                                <bold>0</bold>
+                            </font>
+                        </property>
+                        <property name="title">
+                            <string>&amp;Inserción rápida</string>
+                        </property>
+                        <hbox>
+                            <property name="name">
+                                <cstring>unnamed</cstring>
+                            </property>
+                            <widget class="QLabel">
+                                <property name="name">
+                                    <cstring>lblCantidad</cstring>
+                                </property>
+                                <property name="font">
+                                    <font>
+                                        <italic>0</italic>
+                                    </font>
+                                </property>
+                                <property name="text">
+                                    <string>Cantidad</string>
+                                </property>
+                            </widget>
+                            <widget class="QLineEdit">
+                                <property name="name">
+                                    <cstring>txtCanArticulo</cstring>
+                                </property>
+                                <property name="font">
+                                    <font>
+                                        <italic>0</italic>
+                                    </font>
+                                </property>
+                                <property name="focusPolicy">
+                                    <enum>StrongFocus</enum>
+                                </property>
+                                <property name="alignment">
+                                    <set>AlignRight</set>
+                                </property>
+                            </widget>
+                            <widget class="FLFieldDB">
+                                <property name="name">
+                                    <cstring>fdbCodBarras</cstring>
+                                </property>
+                                <property name="sizePolicy">
+                                    <sizepolicy>
+                                        <hsizetype>1</hsizetype>
+                                        <vsizetype>0</vsizetype>
+                                        <horstretch>0</horstretch>
+                                        <verstretch>0</verstretch>
+                                    </sizepolicy>
+                                </property>
+                                <property name="minimumSize">
+                                    <size>
+                                        <width>97</width>
+                                        <height>23</height>
+                                    </size>
+                                </property>
+                                <property name="font">
+                                    <font>
+                                        <italic>0</italic>
+                                    </font>
+                                </property>
+                                <property name="fieldName">
+                                    <string>codbarras</string>
+                                </property>
+                            </widget>
+                            <widget class="FLFieldDB">
+                                <property name="name">
+                                    <cstring>fdbReferencia</cstring>
+                                </property>
+                                <property name="sizePolicy">
+                                    <sizepolicy>
+                                        <hsizetype>1</hsizetype>
+                                        <vsizetype>0</vsizetype>
+                                        <horstretch>0</horstretch>
+                                        <verstretch>0</verstretch>
+                                    </sizepolicy>
+                                </property>
+                                <property name="minimumSize">
+                                    <size>
+                                        <width>97</width>
+                                        <height>23</height>
+                                    </size>
+                                </property>
+                                <property name="font">
+                                    <font>
+                                        <italic>0</italic>
+                                    </font>
+                                </property>
+                                <property name="fieldName">
+                                    <string>referencia</string>
+                                </property>
+                            </widget>
+                            <widget class="QLineEdit">
+                                <property name="name">
+                                    <cstring>txtDesArticulo</cstring>
+                                </property>
+                                <property name="minimumSize">
+                                    <size>
+                                        <width>200</width>
+                                        <height>0</height>
+                                    </size>
+                                </property>
+                                <property name="font">
+                                    <font>
+                                        <italic>0</italic>
+                                    </font>
+                                </property>
+                            </widget>
+                            <widget class="QLabel">
+                                <property name="name">
+                                    <cstring>lblPvp</cstring>
+                                </property>
+                                <property name="font">
+                                    <font>
+                                        <italic>0</italic>
+                                    </font>
+                                </property>
+                                <property name="text">
+                                    <string>PVP</string>
+                                </property>
+                            </widget>
+                            <widget class="QLineEdit">
+                                <property name="name">
+                                    <cstring>txtPvpArticulo</cstring>
+                                </property>
+                                <property name="font">
+                                    <font>
+                                        <italic>0</italic>
+                                    </font>
+                                </property>
+                                <property name="alignment">
+                                    <set>AlignRight</set>
+                                </property>
+                            </widget>
+                            <widget class="QPushButton">
+                                <property name="name">
+                                    <cstring>tbnInsertarLinea</cstring>
+                                </property>
+                                <property name="sizePolicy">
+                                    <sizepolicy>
+                                        <hsizetype>1</hsizetype>
+                                        <vsizetype>1</vsizetype>
+                                        <horstretch>0</horstretch>
+                                        <verstretch>0</verstretch>
+                                    </sizepolicy>
+                                </property>
+                                <property name="minimumSize">
+                                    <size>
+                                        <width>32</width>
+                                        <height>32</height>
+                                    </size>
+                                </property>
+                                <property name="maximumSize">
+                                    <size>
+                                        <width>32</width>
+                                        <height>32</height>
+                                    </size>
+                                </property>
+                                <property name="focusPolicy">
+                                    <enum>TabFocus</enum>
+                                </property>
+                                <property name="text">
+                                    <string></string>
+                                </property>
+                                <property name="accel">
+                                    <string>Ctrl+I</string>
+                                </property>
+                                <property name="iconSet">
+                                    <iconset>image56544</iconset>
+                                </property>
+                                <property name="toolTip" stdset="0">
+                                    <string>Insertar línea (Ctrl + I)</string>
+                                </property>
+                                <property name="whatsThis" stdset="0">
+                                    <string>Inserta una línea de venta basándose en los valores de inserción rápida especificados</string>
+                                </property>
+                            </widget>
+                            <spacer>
+                                <property name="name">
+                                    <cstring>spacer10_5</cstring>
+                                </property>
+                                <property name="orientation">
+                                    <enum>Horizontal</enum>
+                                </property>
+                                <property name="sizeType">
+                                    <enum>Expanding</enum>
+                                </property>
+                                <property name="sizeHint">
+                                    <size>
+                                        <width>102</width>
+                                        <height>20</height>
+                                    </size>
+                                </property>
+                            </spacer>
+                        </hbox>
+                    </widget>
+                    <widget class="QGroupBox">
+                        <property name="name">
+                            <cstring>gbxLineas</cstring>
+                        </property>
+                        <property name="font">
+                            <font>
+                                <bold>0</bold>
+                            </font>
+                        </property>
+                        <property name="title">
+                            <string>&amp;Líneas</string>
+                        </property>
+                        <vbox>
+                            <property name="name">
+                                <cstring>unnamed</cstring>
+                            </property>
+                            <widget class="QLayoutWidget">
+                                <property name="name">
+                                    <cstring>layout20</cstring>
+                                </property>
+                                <hbox>
+                                    <property name="name">
+                                        <cstring>unnamed</cstring>
+                                    </property>
+                                    <widget class="QLayoutWidget">
+                                        <property name="name">
+                                            <cstring>layout7</cstring>
+                                        </property>
+                                        <hbox>
+                                            <property name="name">
+                                                <cstring>unnamed</cstring>
+                                            </property>
+                                            <widget class="QToolButton">
+                                                <property name="name">
+                                                    <cstring>toolButtomInsert</cstring>
+                                                </property>
+                                                <property name="sizePolicy">
+                                                    <sizepolicy>
+                                                        <hsizetype>1</hsizetype>
+                                                        <vsizetype>1</vsizetype>
+                                                        <horstretch>0</horstretch>
+                                                        <verstretch>0</verstretch>
+                                                    </sizepolicy>
+                                                </property>
+                                                <property name="minimumSize">
+                                                    <size>
+                                                        <width>32</width>
+                                                        <height>32</height>
+                                                    </size>
+                                                </property>
+                                                <property name="focusPolicy">
+                                                    <enum>NoFocus</enum>
+                                                </property>
+                                                <property name="text">
+                                                    <string></string>
+                                                </property>
+                                                <property name="iconSet">
+                                                    <iconset>image59006</iconset>
+                                                </property>
+                                                <property name="toolTip" stdset="0">
+                                                    <string>Insertar registro (A)</string>
+                                                </property>
+                                                <property name="whatsThis" stdset="0">
+                                                    <string>Para crear un nuevo registro en la tabla</string>
+                                                </property>
+                                            </widget>
+                                            <widget class="QToolButton">
+                                                <property name="name">
+                                                    <cstring>toolButtonEdit</cstring>
+                                                </property>
+                                                <property name="sizePolicy">
+                                                    <sizepolicy>
+                                                        <hsizetype>1</hsizetype>
+                                                        <vsizetype>1</vsizetype>
+                                                        <horstretch>0</horstretch>
+                                                        <verstretch>0</verstretch>
+                                                    </sizepolicy>
+                                                </property>
+                                                <property name="minimumSize">
+                                                    <size>
+                                                        <width>32</width>
+                                                        <height>32</height>
+                                                    </size>
+                                                </property>
+                                                <property name="focusPolicy">
+                                                    <enum>NoFocus</enum>
+                                                </property>
+                                                <property name="text">
+                                                    <string></string>
+                                                </property>
+                                                <property name="iconSet">
+                                                    <iconset>image26770</iconset>
+                                                </property>
+                                                <property name="toolTip" stdset="0">
+                                                    <string>Modificar registro (M)</string>
+                                                </property>
+                                                <property name="whatsThis" stdset="0">
+                                                    <string>Para modificar el registro activo de la tabla</string>
+                                                </property>
+                                            </widget>
+                                            <widget class="QToolButton">
+                                                <property name="name">
+                                                    <cstring>toolButtonDelete</cstring>
+                                                </property>
+                                                <property name="sizePolicy">
+                                                    <sizepolicy>
+                                                        <hsizetype>1</hsizetype>
+                                                        <vsizetype>1</vsizetype>
+                                                        <horstretch>0</horstretch>
+                                                        <verstretch>0</verstretch>
+                                                    </sizepolicy>
+                                                </property>
+                                                <property name="minimumSize">
+                                                    <size>
+                                                        <width>32</width>
+                                                        <height>32</height>
+                                                    </size>
+                                                </property>
+                                                <property name="focusPolicy">
+                                                    <enum>NoFocus</enum>
+                                                </property>
+                                                <property name="text">
+                                                    <string></string>
+                                                </property>
+                                                <property name="iconSet">
+                                                    <iconset>image48307</iconset>
+                                                </property>
+                                                <property name="toolTip" stdset="0">
+                                                    <string>Eliminar registro (E)</string>
+                                                </property>
+                                                <property name="whatsThis" stdset="0">
+                                                    <string>Elimina el registro actual de la tabla</string>
+                                                </property>
+                                            </widget>
+                                            <widget class="QToolButton">
+                                                <property name="name">
+                                                    <cstring>toolButtonZoom</cstring>
+                                                </property>
+                                                <property name="sizePolicy">
+                                                    <sizepolicy>
+                                                        <hsizetype>1</hsizetype>
+                                                        <vsizetype>1</vsizetype>
+                                                        <horstretch>0</horstretch>
+                                                        <verstretch>0</verstretch>
+                                                    </sizepolicy>
+                                                </property>
+                                                <property name="minimumSize">
+                                                    <size>
+                                                        <width>32</width>
+                                                        <height>32</height>
+                                                    </size>
+                                                </property>
+                                                <property name="focusPolicy">
+                                                    <enum>NoFocus</enum>
+                                                </property>
+                                                <property name="text">
+                                                    <string></string>
+                                                </property>
+                                                <property name="iconSet">
+                                                    <iconset>image41573</iconset>
+                                                </property>
+                                                <property name="toolTip" stdset="0">
+                                                    <string>Ver registro (V)</string>
+                                                </property>
+                                                <property name="whatsThis" stdset="0">
+                                                    <string>Para ver registro, sin permitir editar</string>
+                                                </property>
+                                            </widget>
+                                            <widget class="QPushButton">
+                                                <property name="name">
+                                                    <cstring>tbnSelTodo</cstring>
+                                                </property>
+                                                <property name="sizePolicy">
+                                                    <sizepolicy>
+                                                        <hsizetype>1</hsizetype>
+                                                        <vsizetype>1</vsizetype>
+                                                        <horstretch>0</horstretch>
+                                                        <verstretch>0</verstretch>
+                                                    </sizepolicy>
+                                                </property>
+                                                <property name="minimumSize">
+                                                    <size>
+                                                        <width>32</width>
+                                                        <height>32</height>
+                                                    </size>
+                                                </property>
+                                                <property name="maximumSize">
+                                                    <size>
+                                                        <width>32</width>
+                                                        <height>32</height>
+                                                    </size>
+                                                </property>
+                                                <property name="focusPolicy">
+                                                    <enum>NoFocus</enum>
+                                                </property>
+                                                <property name="text">
+                                                    <string></string>
+                                                </property>
+                                                <property name="accel">
+                                                    <string>S</string>
+                                                </property>
+                                                <property name="toggleButton">
+                                                    <bool>true</bool>
+                                                </property>
+                                                <property name="iconSet">
+                                                    <iconset>image44448</iconset>
+                                                </property>
+                                                <property name="toolTip" stdset="0">
+                                                    <string>Seleccionar Todo (S)</string>
+                                                </property>
+                                                <property name="whatsThis" stdset="0">
+                                                    <string>Selecciona todos los registros de la tabla, para que la siguiente accion se realice sobre todos ellos</string>
+                                                </property>
+                                            </widget>
+                                        </hbox>
+                                    </widget>
+                                    <spacer>
+                                        <property name="name">
+                                            <cstring>spacer10</cstring>
+                                        </property>
+                                        <property name="orientation">
+                                            <enum>Horizontal</enum>
+                                        </property>
+                                        <property name="sizeType">
+                                            <enum>Expanding</enum>
+                                        </property>
+                                        <property name="sizeHint">
+                                            <size>
+                                                <width>16</width>
+                                                <height>20</height>
+                                            </size>
+                                        </property>
+                                    </spacer>
+                                    <widget class="QLayoutWidget">
+                                        <property name="name">
+                                            <cstring>layout16</cstring>
+                                        </property>
+                                        <hbox>
+                                            <property name="name">
+                                                <cstring>unnamed</cstring>
+                                            </property>
+                                            <widget class="QPushButton">
+                                                <property name="name">
+                                                    <cstring>tbnUnoMas</cstring>
+                                                </property>
+                                                <property name="sizePolicy">
+                                                    <sizepolicy>
+                                                        <hsizetype>1</hsizetype>
+                                                        <vsizetype>1</vsizetype>
+                                                        <horstretch>0</horstretch>
+                                                        <verstretch>0</verstretch>
+                                                    </sizepolicy>
+                                                </property>
+                                                <property name="minimumSize">
+                                                    <size>
+                                                        <width>32</width>
+                                                        <height>32</height>
+                                                    </size>
+                                                </property>
+                                                <property name="maximumSize">
+                                                    <size>
+                                                        <width>32</width>
+                                                        <height>32</height>
+                                                    </size>
+                                                </property>
+                                                <property name="focusPolicy">
+                                                    <enum>NoFocus</enum>
+                                                </property>
+                                                <property name="text">
+                                                    <string></string>
+                                                </property>
+                                                <property name="accel">
+                                                    <string>+</string>
+                                                </property>
+                                                <property name="iconSet">
+                                                    <iconset>image21263</iconset>
+                                                </property>
+                                                <property name="toolTip" stdset="0">
+                                                    <string>Sumar Uno (+)</string>
+                                                </property>
+                                                <property name="whatsThis" stdset="0">
+                                                    <string>Para sumar uno a la cantidad de la linea o lineas selecciondas</string>
+                                                </property>
+                                            </widget>
+                                            <widget class="QPushButton">
+                                                <property name="name">
+                                                    <cstring>tbnUnoMenos</cstring>
+                                                </property>
+                                                <property name="sizePolicy">
+                                                    <sizepolicy>
+                                                        <hsizetype>1</hsizetype>
+                                                        <vsizetype>1</vsizetype>
+                                                        <horstretch>0</horstretch>
+                                                        <verstretch>0</verstretch>
+                                                    </sizepolicy>
+                                                </property>
+                                                <property name="minimumSize">
+                                                    <size>
+                                                        <width>32</width>
+                                                        <height>32</height>
+                                                    </size>
+                                                </property>
+                                                <property name="maximumSize">
+                                                    <size>
+                                                        <width>32</width>
+                                                        <height>32</height>
+                                                    </size>
+                                                </property>
+                                                <property name="focusPolicy">
+                                                    <enum>NoFocus</enum>
+                                                </property>
+                                                <property name="text">
+                                                    <string></string>
+                                                </property>
+                                                <property name="accel">
+                                                    <string>-</string>
+                                                </property>
+                                                <property name="iconSet">
+                                                    <iconset>image28064</iconset>
+                                                </property>
+                                                <property name="toolTip" stdset="0">
+                                                    <string>Restar Uno (-)</string>
+                                                </property>
+                                                <property name="whatsThis" stdset="0">
+                                                    <string>Para restar uno a la cantidad de la linea o lineas selecciondas</string>
+                                                </property>
+                                            </widget>
+                                            <widget class="QPushButton">
+                                                <property name="name">
+                                                    <cstring>tbnDescuento</cstring>
+                                                </property>
+                                                <property name="sizePolicy">
+                                                    <sizepolicy>
+                                                        <hsizetype>1</hsizetype>
+                                                        <vsizetype>1</vsizetype>
+                                                        <horstretch>0</horstretch>
+                                                        <verstretch>0</verstretch>
+                                                    </sizepolicy>
+                                                </property>
+                                                <property name="minimumSize">
+                                                    <size>
+                                                        <width>32</width>
+                                                        <height>32</height>
+                                                    </size>
+                                                </property>
+                                                <property name="maximumSize">
+                                                    <size>
+                                                        <width>32</width>
+                                                        <height>32</height>
+                                                    </size>
+                                                </property>
+                                                <property name="focusPolicy">
+                                                    <enum>NoFocus</enum>
+                                                </property>
+                                                <property name="text">
+                                                    <string></string>
+                                                </property>
+                                                <property name="accel">
+                                                    <string>D</string>
+                                                </property>
+                                                <property name="iconSet">
+                                                    <iconset>image31910</iconset>
+                                                </property>
+                                                <property name="toolTip" stdset="0">
+                                                    <string>Aplicar descuento (D)</string>
+                                                </property>
+                                                <property name="whatsThis" stdset="0">
+                                                    <string>Aplica un descuento a la linea o lineas selecciondas</string>
+                                                </property>
+                                            </widget>
+                                        </hbox>
+                                    </widget>
+                                </hbox>
+                            </widget>
+                            <widget class="FLTableDB">
+                                <property name="name">
+                                    <cstring>tdbLineasComanda</cstring>
+                                </property>
+                                <property name="sizePolicy">
+                                    <sizepolicy>
+                                        <hsizetype>1</hsizetype>
+                                        <vsizetype>5</vsizetype>
+                                        <horstretch>0</horstretch>
+                                        <verstretch>0</verstretch>
+                                    </sizepolicy>
+                                </property>
+                                <property name="minimumSize">
+                                    <size>
+                                        <width>0</width>
+                                        <height>200</height>
+                                    </size>
+                                </property>
+                                <property name="font">
+                                    <font>
+                                        <italic>0</italic>
+                                    </font>
+                                </property>
+                                <property name="tableName">
+                                    <string>tpv_lineascomanda</string>
+                                </property>
+                                <property name="foreignField">
+                                    <string>idtpv_comanda</string>
+                                </property>
+                                <property name="fieldRelation">
+                                    <string>idtpv_comanda</string>
+                                </property>
+                            </widget>
+                        </vbox>
+                    </widget>
+                </vbox>
+            </widget>
+            <widget class="QWidget">
+                <property name="name">
+                    <cstring>pagos</cstring>
+                </property>
+                <attribute name="title">
+                    <string>Pa&amp;gos</string>
+                </attribute>
+                <vbox>
+                    <property name="name">
+                        <cstring>unnamed</cstring>
+                    </property>
+                    <widget class="QLayoutWidget">
+                        <property name="name">
+                            <cstring>layout10_2</cstring>
+                        </property>
+                        <hbox>
+                            <property name="name">
+                                <cstring>unnamed</cstring>
+                            </property>
+                            <widget class="QLayoutWidget">
+                                <property name="name">
+                                    <cstring>layout7_2</cstring>
+                                </property>
+                                <hbox>
+                                    <property name="name">
+                                        <cstring>unnamed</cstring>
+                                    </property>
+                                    <widget class="QToolButton">
+                                        <property name="name">
+                                            <cstring>toolButtonInsertPago</cstring>
+                                        </property>
+                                        <property name="sizePolicy">
+                                            <sizepolicy>
+                                                <hsizetype>1</hsizetype>
+                                                <vsizetype>1</vsizetype>
+                                                <horstretch>0</horstretch>
+                                                <verstretch>0</verstretch>
+                                            </sizepolicy>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>32</width>
+                                                <height>32</height>
+                                            </size>
+                                        </property>
+                                        <property name="focusPolicy">
+                                            <enum>NoFocus</enum>
+                                        </property>
+                                        <property name="text">
+                                            <string></string>
+                                        </property>
+                                        <property name="iconSet">
+                                            <iconset>image59006</iconset>
+                                        </property>
+                                        <property name="toolTip" stdset="0">
+                                            <string>Insertar registro (A)</string>
+                                        </property>
+                                        <property name="whatsThis" stdset="0">
+                                            <string>Para crear un nuevo registro en la tabla</string>
+                                        </property>
+                                    </widget>
+                                    <widget class="QToolButton">
+                                        <property name="name">
+                                            <cstring>toolButtonEditPago</cstring>
+                                        </property>
+                                        <property name="sizePolicy">
+                                            <sizepolicy>
+                                                <hsizetype>1</hsizetype>
+                                                <vsizetype>1</vsizetype>
+                                                <horstretch>0</horstretch>
+                                                <verstretch>0</verstretch>
+                                            </sizepolicy>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>32</width>
+                                                <height>32</height>
+                                            </size>
+                                        </property>
+                                        <property name="focusPolicy">
+                                            <enum>NoFocus</enum>
+                                        </property>
+                                        <property name="text">
+                                            <string></string>
+                                        </property>
+                                        <property name="iconSet">
+                                            <iconset>image26770</iconset>
+                                        </property>
+                                        <property name="toolTip" stdset="0">
+                                            <string>Modificar registro (M)</string>
+                                        </property>
+                                        <property name="whatsThis" stdset="0">
+                                            <string>Para modificar el registro activo de la tabla</string>
+                                        </property>
+                                    </widget>
+                                    <widget class="QToolButton">
+                                        <property name="name">
+                                            <cstring>toolButtonDeletePago</cstring>
+                                        </property>
+                                        <property name="sizePolicy">
+                                            <sizepolicy>
+                                                <hsizetype>1</hsizetype>
+                                                <vsizetype>1</vsizetype>
+                                                <horstretch>0</horstretch>
+                                                <verstretch>0</verstretch>
+                                            </sizepolicy>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>32</width>
+                                                <height>32</height>
+                                            </size>
+                                        </property>
+                                        <property name="focusPolicy">
+                                            <enum>NoFocus</enum>
+                                        </property>
+                                        <property name="text">
+                                            <string></string>
+                                        </property>
+                                        <property name="iconSet">
+                                            <iconset>image48307</iconset>
+                                        </property>
+                                        <property name="toolTip" stdset="0">
+                                            <string>Eliminar registro (E)</string>
+                                        </property>
+                                        <property name="whatsThis" stdset="0">
+                                            <string>Elimina el registro actual de la tabla</string>
+                                        </property>
+                                    </widget>
+                                    <widget class="QToolButton">
+                                        <property name="name">
+                                            <cstring>toolButtonZoomPago</cstring>
+                                        </property>
+                                        <property name="sizePolicy">
+                                            <sizepolicy>
+                                                <hsizetype>1</hsizetype>
+                                                <vsizetype>1</vsizetype>
+                                                <horstretch>0</horstretch>
+                                                <verstretch>0</verstretch>
+                                            </sizepolicy>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>32</width>
+                                                <height>32</height>
+                                            </size>
+                                        </property>
+                                        <property name="focusPolicy">
+                                            <enum>NoFocus</enum>
+                                        </property>
+                                        <property name="text">
+                                            <string></string>
+                                        </property>
+                                        <property name="iconSet">
+                                            <iconset>image41573</iconset>
+                                        </property>
+                                        <property name="toolTip" stdset="0">
+                                            <string>Ver registro (V)</string>
+                                        </property>
+                                        <property name="whatsThis" stdset="0">
+                                            <string>Para ver registro, sin permitir editar</string>
+                                        </property>
+                                    </widget>
+                                </hbox>
+                            </widget>
+                            <spacer>
+                                <property name="name">
+                                    <cstring>spacer10_3</cstring>
+                                </property>
+                                <property name="orientation">
+                                    <enum>Horizontal</enum>
+                                </property>
+                                <property name="sizeType">
+                                    <enum>Expanding</enum>
+                                </property>
+                                <property name="sizeHint">
+                                    <size>
+                                        <width>424</width>
+                                        <height>20</height>
+                                    </size>
+                                </property>
+                            </spacer>
+                        </hbox>
+                    </widget>
+                    <widget class="FLTableDB">
+                        <property name="name">
+                            <cstring>tdbPagos</cstring>
+                        </property>
+                        <property name="sizePolicy">
+                            <sizepolicy>
+                                <hsizetype>1</hsizetype>
+                                <vsizetype>5</vsizetype>
+                                <horstretch>0</horstretch>
+                                <verstretch>0</verstretch>
+                            </sizepolicy>
+                        </property>
+                        <property name="minimumSize">
+                            <size>
+                                <width>0</width>
+                                <height>200</height>
+                            </size>
+                        </property>
+                        <property name="font">
+                            <font>
+                                <bold>0</bold>
+                                <italic>0</italic>
+                            </font>
+                        </property>
+                        <property name="tableName">
+                            <string>tpv_pagoscomanda</string>
+                        </property>
+                        <property name="foreignField">
+                            <string>idtpv_comanda</string>
+                        </property>
+                        <property name="fieldRelation">
+                            <string>idtpv_comanda</string>
+                        </property>
+                    </widget>
+                </vbox>
+            </widget>
+            <widget class="QWidget">
+                <property name="name">
+                    <cstring>vales</cstring>
+                </property>
+                <attribute name="title">
+                    <string>V&amp;ales</string>
+                </attribute>
+                <vbox>
+                    <property name="name">
+                        <cstring>unnamed</cstring>
+                    </property>
+                    <widget class="QLayoutWidget">
+                        <property name="name">
+                            <cstring>layoutVale</cstring>
+                        </property>
+                        <hbox>
+                            <property name="name">
+                                <cstring>unnamed</cstring>
+                            </property>
+                            <widget class="QLayoutWidget">
+                                <property name="name">
+                                    <cstring>layoutBotVale</cstring>
+                                </property>
+                                <hbox>
+                                    <property name="name">
+                                        <cstring>unnamed</cstring>
+                                    </property>
+                                    <widget class="QToolButton">
+                                        <property name="name">
+                                            <cstring>toolButtonInsertVale</cstring>
+                                        </property>
+                                        <property name="sizePolicy">
+                                            <sizepolicy>
+                                                <hsizetype>1</hsizetype>
+                                                <vsizetype>1</vsizetype>
+                                                <horstretch>0</horstretch>
+                                                <verstretch>0</verstretch>
+                                            </sizepolicy>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>32</width>
+                                                <height>32</height>
+                                            </size>
+                                        </property>
+                                        <property name="focusPolicy">
+                                            <enum>NoFocus</enum>
+                                        </property>
+                                        <property name="text">
+                                            <string></string>
+                                        </property>
+                                        <property name="iconSet">
+                                            <iconset>image59006</iconset>
+                                        </property>
+                                        <property name="toolTip" stdset="0">
+                                            <string>Insertar registro (A)</string>
+                                        </property>
+                                        <property name="whatsThis" stdset="0">
+                                            <string>Para crear un nuevo registro en la tabla</string>
+                                        </property>
+                                    </widget>
+                                    <widget class="QToolButton">
+                                        <property name="name">
+                                            <cstring>toolButtonEditVale</cstring>
+                                        </property>
+                                        <property name="sizePolicy">
+                                            <sizepolicy>
+                                                <hsizetype>1</hsizetype>
+                                                <vsizetype>1</vsizetype>
+                                                <horstretch>0</horstretch>
+                                                <verstretch>0</verstretch>
+                                            </sizepolicy>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>32</width>
+                                                <height>32</height>
+                                            </size>
+                                        </property>
+                                        <property name="focusPolicy">
+                                            <enum>NoFocus</enum>
+                                        </property>
+                                        <property name="text">
+                                            <string></string>
+                                        </property>
+                                        <property name="iconSet">
+                                            <iconset>image26770</iconset>
+                                        </property>
+                                        <property name="toolTip" stdset="0">
+                                            <string>Modificar registro (M)</string>
+                                        </property>
+                                        <property name="whatsThis" stdset="0">
+                                            <string>Para modificar el registro activo de la tabla</string>
+                                        </property>
+                                    </widget>
+                                    <widget class="QToolButton">
+                                        <property name="name">
+                                            <cstring>toolButtonDeleteVale</cstring>
+                                        </property>
+                                        <property name="sizePolicy">
+                                            <sizepolicy>
+                                                <hsizetype>1</hsizetype>
+                                                <vsizetype>1</vsizetype>
+                                                <horstretch>0</horstretch>
+                                                <verstretch>0</verstretch>
+                                            </sizepolicy>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>32</width>
+                                                <height>32</height>
+                                            </size>
+                                        </property>
+                                        <property name="focusPolicy">
+                                            <enum>NoFocus</enum>
+                                        </property>
+                                        <property name="text">
+                                            <string></string>
+                                        </property>
+                                        <property name="iconSet">
+                                            <iconset>image48307</iconset>
+                                        </property>
+                                        <property name="toolTip" stdset="0">
+                                            <string>Eliminar registro (E)</string>
+                                        </property>
+                                        <property name="whatsThis" stdset="0">
+                                            <string>Elimina el registro actual de la tabla</string>
+                                        </property>
+                                    </widget>
+                                    <widget class="QToolButton">
+                                        <property name="name">
+                                            <cstring>toolButtonZoomVale</cstring>
+                                        </property>
+                                        <property name="sizePolicy">
+                                            <sizepolicy>
+                                                <hsizetype>1</hsizetype>
+                                                <vsizetype>1</vsizetype>
+                                                <horstretch>0</horstretch>
+                                                <verstretch>0</verstretch>
+                                            </sizepolicy>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>32</width>
+                                                <height>32</height>
+                                            </size>
+                                        </property>
+                                        <property name="focusPolicy">
+                                            <enum>NoFocus</enum>
+                                        </property>
+                                        <property name="text">
+                                            <string></string>
+                                        </property>
+                                        <property name="iconSet">
+                                            <iconset>image41573</iconset>
+                                        </property>
+                                        <property name="toolTip" stdset="0">
+                                            <string>Ver registro (V)</string>
+                                        </property>
+                                        <property name="whatsThis" stdset="0">
+                                            <string>Para ver registro, sin permitir editar</string>
+                                        </property>
+                                    </widget>
+                                </hbox>
+                            </widget>
+                            <spacer>
+                                <property name="name">
+                                    <cstring>spacerVale1</cstring>
+                                </property>
+                                <property name="orientation">
+                                    <enum>Horizontal</enum>
+                                </property>
+                                <property name="sizeType">
+                                    <enum>Expanding</enum>
+                                </property>
+                                <property name="sizeHint">
+                                    <size>
+                                        <width>220</width>
+                                        <height>20</height>
+                                    </size>
+                                </property>
+                            </spacer>
+                            <widget class="QPushButton">
+                                <property name="name">
+                                    <cstring>tbnImprimirVale</cstring>
+                                </property>
+                                <property name="sizePolicy">
+                                    <sizepolicy>
+                                        <hsizetype>1</hsizetype>
+                                        <vsizetype>1</vsizetype>
+                                        <horstretch>0</horstretch>
+                                        <verstretch>0</verstretch>
+                                    </sizepolicy>
+                                </property>
+                                <property name="minimumSize">
+                                    <size>
+                                        <width>32</width>
+                                        <height>32</height>
+                                    </size>
+                                </property>
+                                <property name="maximumSize">
+                                    <size>
+                                        <width>32</width>
+                                        <height>32</height>
+                                    </size>
+                                </property>
+                                <property name="focusPolicy">
+                                    <enum>NoFocus</enum>
+                                </property>
+                                <property name="text">
+                                    <string></string>
+                                </property>
+                                <property name="accel">
+                                    <string>I</string>
+                                </property>
+                                <property name="iconSet">
+                                    <iconset>image18064</iconset>
+                                </property>
+                                <property name="toolTip" stdset="0">
+                                    <string>Imprimir vale (I)</string>
+                                </property>
+                                <property name="whatsThis" stdset="0">
+                                    <string>Para imprimir el vale seleccionado</string>
+                                </property>
+                            </widget>
+                            <spacer>
+                                <property name="name">
+                                    <cstring>spacerVale2</cstring>
+                                </property>
+                                <property name="orientation">
+                                    <enum>Horizontal</enum>
+                                </property>
+                                <property name="sizeType">
+                                    <enum>Expanding</enum>
+                                </property>
+                                <property name="sizeHint">
+                                    <size>
+                                        <width>220</width>
+                                        <height>20</height>
+                                    </size>
+                                </property>
+                            </spacer>
+                        </hbox>
+                    </widget>
+                    <widget class="FLTableDB">
+                        <property name="name">
+                            <cstring>tdbVales</cstring>
+                        </property>
+                        <property name="sizePolicy">
+                            <sizepolicy>
+                                <hsizetype>1</hsizetype>
+                                <vsizetype>5</vsizetype>
+                                <horstretch>0</horstretch>
+                                <verstretch>0</verstretch>
+                            </sizepolicy>
+                        </property>
+                        <property name="minimumSize">
+                            <size>
+                                <width>0</width>
+                                <height>200</height>
+                            </size>
+                        </property>
+                        <property name="font">
+                            <font>
+                                <bold>0</bold>
+                                <italic>0</italic>
+                            </font>
+                        </property>
+                        <property name="tableName">
+                            <string>tpv_vales</string>
+                        </property>
+                        <property name="foreignField">
+                            <string>idtpv_comanda</string>
+                        </property>
+                        <property name="fieldRelation">
+                            <string>idtpv_comanda</string>
+                        </property>
+                        <property name="whatsThis" stdset="0">
+                            <string></string>
+                        </property>
+                    </widget>
+                </vbox>
+            </widget>
+            <widget class="QWidget">
+                <property name="name">
+                    <cstring>recibos</cstring>
+                </property>
+                <attribute name="title">
+                    <string>&amp;Factura y recibos</string>
+                </attribute>
+                <vbox>
+                    <property name="name">
+                        <cstring>unnamed</cstring>
+                    </property>
+                    <widget class="QGroupBox">
+                        <property name="name">
+                            <cstring>gbxFactura</cstring>
+                        </property>
+                        <property name="sizePolicy">
+                            <sizepolicy>
+                                <hsizetype>5</hsizetype>
+                                <vsizetype>1</vsizetype>
+                                <horstretch>0</horstretch>
+                                <verstretch>0</verstretch>
+                            </sizepolicy>
+                        </property>
+                        <property name="font">
+                            <font>
+                            </font>
+                        </property>
+                        <property name="title">
+                            <string>F&amp;actura</string>
+                        </property>
+                        <vbox>
+                            <property name="name">
+                                <cstring>unnamed</cstring>
+                            </property>
+                            <widget class="QLayoutWidget">
+                                <property name="name">
+                                    <cstring>layoutFactura</cstring>
+                                </property>
+                                <hbox>
+                                    <property name="name">
+                                        <cstring>unnamed</cstring>
+                                    </property>
+                                    <spacer>
+                                        <property name="name">
+                                            <cstring>spacerFactura</cstring>
+                                        </property>
+                                        <property name="orientation">
+                                            <enum>Horizontal</enum>
+                                        </property>
+                                        <property name="sizeType">
+                                            <enum>Expanding</enum>
+                                        </property>
+                                        <property name="sizeHint">
+                                            <size>
+                                                <width>560</width>
+                                                <height>20</height>
+                                            </size>
+                                        </property>
+                                    </spacer>
+                                    <widget class="QLabel">
+                                        <property name="name">
+                                            <cstring>lblFactura</cstring>
+                                        </property>
+                                        <property name="font">
+                                            <font>
+                                                <bold>0</bold>
+                                                <italic>0</italic>
+                                            </font>
+                                        </property>
+                                        <property name="text">
+                                            <string>Código</string>
+                                        </property>
+                                    </widget>
+                                    <widget class="FLFieldDB">
+                                        <property name="name">
+                                            <cstring>fdbCodFactura</cstring>
+                                        </property>
+                                        <property name="sizePolicy">
+                                            <sizepolicy>
+                                                <hsizetype>1</hsizetype>
+                                                <vsizetype>0</vsizetype>
+                                                <horstretch>0</horstretch>
+                                                <verstretch>0</verstretch>
+                                            </sizepolicy>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>22</width>
+                                                <height>22</height>
+                                            </size>
+                                        </property>
+                                        <property name="maximumSize">
+                                            <size>
+                                                <width>130</width>
+                                                <height>32767</height>
+                                            </size>
+                                        </property>
+                                        <property name="font">
+                                            <font>
+                                                <bold>0</bold>
+                                                <italic>0</italic>
+                                            </font>
+                                        </property>
+                                        <property name="fieldName">
+                                            <string>codigo</string>
+                                        </property>
+                                        <property name="tableName">
+                                            <string>facturascli</string>
+                                        </property>
+                                        <property name="foreignField">
+                                            <string>idfactura</string>
+                                        </property>
+                                        <property name="fieldRelation">
+                                            <string>idfactura</string>
+                                        </property>
+                                        <property name="showAlias">
+                                            <bool>false</bool>
+                                        </property>
+                                    </widget>
+                                    <widget class="QToolButton">
+                                        <property name="name">
+                                            <cstring>toolButtonZoomFactura</cstring>
+                                        </property>
+                                        <property name="sizePolicy">
+                                            <sizepolicy>
+                                                <hsizetype>1</hsizetype>
+                                                <vsizetype>1</vsizetype>
+                                                <horstretch>0</horstretch>
+                                                <verstretch>0</verstretch>
+                                            </sizepolicy>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>32</width>
+                                                <height>32</height>
+                                            </size>
+                                        </property>
+                                        <property name="focusPolicy">
+                                            <enum>NoFocus</enum>
+                                        </property>
+                                        <property name="text">
+                                            <string></string>
+                                        </property>
+                                        <property name="iconSet">
+                                            <iconset>image41573</iconset>
+                                        </property>
+                                        <property name="toolTip" stdset="0">
+                                            <string>Ver registro (V)</string>
+                                        </property>
+                                        <property name="whatsThis" stdset="0">
+                                            <string>Para ver registro, sin permitir editar</string>
+                                        </property>
+                                    </widget>
+                                </hbox>
+                            </widget>
+                            <widget class="QLayoutWidget">
+                                <property name="name">
+                                    <cstring>layoutCliente</cstring>
+                                </property>
+                                <hbox>
+                                    <property name="name">
+                                        <cstring>unnamed</cstring>
+                                    </property>
+                                    <widget class="FLFieldDB">
+                                        <property name="name">
+                                            <cstring>fdbCodCliente</cstring>
+                                        </property>
+                                        <property name="sizePolicy">
+                                            <sizepolicy>
+                                                <hsizetype>1</hsizetype>
+                                                <vsizetype>0</vsizetype>
+                                                <horstretch>0</horstretch>
+                                                <verstretch>0</verstretch>
+                                            </sizepolicy>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>26</width>
+                                                <height>22</height>
+                                            </size>
+                                        </property>
+                                        <property name="font">
+                                            <font>
+                                                <bold>0</bold>
+                                                <italic>0</italic>
+                                            </font>
+                                        </property>
+                                        <property name="fieldName">
+                                            <string>codcliente</string>
+                                        </property>
+                                    </widget>
+                                    <widget class="FLFieldDB">
+                                        <property name="name">
+                                            <cstring>fdbNombreCliente</cstring>
+                                        </property>
+                                        <property name="sizePolicy">
+                                            <sizepolicy>
+                                                <hsizetype>1</hsizetype>
+                                                <vsizetype>0</vsizetype>
+                                                <horstretch>0</horstretch>
+                                                <verstretch>0</verstretch>
+                                            </sizepolicy>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>26</width>
+                                                <height>22</height>
+                                            </size>
+                                        </property>
+                                        <property name="font">
+                                            <font>
+                                                <bold>0</bold>
+                                                <italic>0</italic>
+                                            </font>
+                                        </property>
+                                        <property name="fieldName">
+                                            <string>nombrecliente</string>
+                                        </property>
+                                        <property name="foreignField">
+                                            <string>nombre</string>
+                                        </property>
+                                        <property name="fieldRelation">
+                                            <string>codcliente</string>
+                                        </property>
+                                    </widget>
+                                    <widget class="FLFieldDB">
+                                        <property name="name">
+                                            <cstring>fdbCifNif</cstring>
+                                        </property>
+                                        <property name="sizePolicy">
+                                            <sizepolicy>
+                                                <hsizetype>1</hsizetype>
+                                                <vsizetype>0</vsizetype>
+                                                <horstretch>0</horstretch>
+                                                <verstretch>0</verstretch>
+                                            </sizepolicy>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>26</width>
+                                                <height>22</height>
+                                            </size>
+                                        </property>
+                                        <property name="font">
+                                            <font>
+                                                <bold>0</bold>
+                                                <italic>0</italic>
+                                            </font>
+                                        </property>
+                                        <property name="fieldName">
+                                            <string>cifnif</string>
+                                        </property>
+                                        <property name="foreignField">
+                                            <string>cifnif</string>
+                                        </property>
+                                        <property name="fieldRelation">
+                                            <string>codcliente</string>
+                                        </property>
+                                    </widget>
+                                </hbox>
+                            </widget>
+                            <widget class="QLayoutWidget">
+                                <property name="name">
+                                    <cstring>layoutDir1</cstring>
+                                </property>
+                                <hbox>
+                                    <property name="name">
+                                        <cstring>unnamed</cstring>
+                                    </property>
+                                    <widget class="FLFieldDB">
+                                        <property name="name">
+                                            <cstring>fdbCodDir</cstring>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>26</width>
+                                                <height>22</height>
+                                            </size>
+                                        </property>
+                                        <property name="maximumSize">
+                                            <size>
+                                                <width>79</width>
+                                                <height>32767</height>
+                                            </size>
+                                        </property>
+                                        <property name="font">
+                                            <font>
+                                                <bold>0</bold>
+                                                <italic>0</italic>
+                                            </font>
+                                        </property>
+                                        <property name="fieldName">
+                                            <string>coddir</string>
+                                        </property>
+                                    </widget>
+                                    <widget class="FLFieldDB">
+                                        <property name="name">
+                                            <cstring>fdbDireccion</cstring>
+                                        </property>
+                                        <property name="sizePolicy">
+                                            <sizepolicy>
+                                                <hsizetype>7</hsizetype>
+                                                <vsizetype>0</vsizetype>
+                                                <horstretch>0</horstretch>
+                                                <verstretch>0</verstretch>
+                                            </sizepolicy>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>26</width>
+                                                <height>22</height>
+                                            </size>
+                                        </property>
+                                        <property name="font">
+                                            <font>
+                                                <bold>0</bold>
+                                                <italic>0</italic>
+                                            </font>
+                                        </property>
+                                        <property name="fieldName">
+                                            <string>direccion</string>
+                                        </property>
+                                        <property name="foreignField">
+                                            <string>direccion</string>
+                                        </property>
+                                        <property name="fieldRelation">
+                                            <string>coddir</string>
+                                        </property>
+                                    </widget>
+                                </hbox>
+                            </widget>
+                            <widget class="QLayoutWidget">
+                                <property name="name">
+                                    <cstring>layoutDir2</cstring>
+                                </property>
+                                <hbox>
+                                    <property name="name">
+                                        <cstring>unnamed</cstring>
+                                    </property>
+                                    <spacer>
+                                        <property name="name">
+                                            <cstring>spacerDir2</cstring>
+                                        </property>
+                                        <property name="orientation">
+                                            <enum>Horizontal</enum>
+                                        </property>
+                                        <property name="sizeType">
+                                            <enum>Fixed</enum>
+                                        </property>
+                                        <property name="sizeHint">
+                                            <size>
+                                                <width>79</width>
+                                                <height>20</height>
+                                            </size>
+                                        </property>
+                                    </spacer>
+                                    <widget class="FLFieldDB">
+                                        <property name="name">
+                                            <cstring>fdbCiudad</cstring>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>26</width>
+                                                <height>22</height>
+                                            </size>
+                                        </property>
+                                        <property name="font">
+                                            <font>
+                                                <bold>0</bold>
+                                                <italic>0</italic>
+                                            </font>
+                                        </property>
+                                        <property name="fieldName">
+                                            <string>ciudad</string>
+                                        </property>
+                                        <property name="foreignField">
+                                            <string>ciudad</string>
+                                        </property>
+                                        <property name="fieldRelation">
+                                            <string>coddir</string>
+                                        </property>
+                                    </widget>
+                                    <widget class="FLFieldDB">
+                                        <property name="name">
+                                            <cstring>fdbProvincia</cstring>
+                                        </property>
+                                        <property name="sizePolicy">
+                                            <sizepolicy>
+                                                <hsizetype>1</hsizetype>
+                                                <vsizetype>0</vsizetype>
+                                                <horstretch>0</horstretch>
+                                                <verstretch>0</verstretch>
+                                            </sizepolicy>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>26</width>
+                                                <height>22</height>
+                                            </size>
+                                        </property>
+                                        <property name="font">
+                                            <font>
+                                                <bold>0</bold>
+                                                <italic>0</italic>
+                                            </font>
+                                        </property>
+                                        <property name="fieldName">
+                                            <string>provincia</string>
+                                        </property>
+                                        <property name="tableName">
+                                            <string></string>
+                                        </property>
+                                        <property name="foreignField">
+                                            <string>provincia</string>
+                                        </property>
+                                        <property name="fieldRelation">
+                                            <string>idprovincia</string>
+                                        </property>
+                                    </widget>
+                                    <widget class="FLFieldDB">
+                                        <property name="name">
+                                            <cstring>fdbIdProvincia</cstring>
+                                        </property>
+                                        <property name="sizePolicy">
+                                            <sizepolicy>
+                                                <hsizetype>1</hsizetype>
+                                                <vsizetype>0</vsizetype>
+                                                <horstretch>0</horstretch>
+                                                <verstretch>0</verstretch>
+                                            </sizepolicy>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>22</width>
+                                                <height>22</height>
+                                            </size>
+                                        </property>
+                                        <property name="maximumSize">
+                                            <size>
+                                                <width>79</width>
+                                                <height>32767</height>
+                                            </size>
+                                        </property>
+                                        <property name="font">
+                                            <font>
+                                                <bold>0</bold>
+                                                <italic>0</italic>
+                                            </font>
+                                        </property>
+                                        <property name="focusPolicy">
+                                            <enum>StrongFocus</enum>
+                                        </property>
+                                        <property name="fieldName">
+                                            <string>idprovincia</string>
+                                        </property>
+                                        <property name="foreignField">
+                                            <string>idprovincia</string>
+                                        </property>
+                                        <property name="fieldRelation">
+                                            <string>coddir</string>
+                                        </property>
+                                        <property name="showAlias">
+                                            <bool>false</bool>
+                                        </property>
+                                    </widget>
+                                </hbox>
+                            </widget>
+                            <widget class="QLayoutWidget">
+                                <property name="name">
+                                    <cstring>layoutDir3</cstring>
+                                </property>
+                                <hbox>
+                                    <property name="name">
+                                        <cstring>unnamed</cstring>
+                                    </property>
+                                    <spacer>
+                                        <property name="name">
+                                            <cstring>spacerDir3</cstring>
+                                        </property>
+                                        <property name="orientation">
+                                            <enum>Horizontal</enum>
+                                        </property>
+                                        <property name="sizeType">
+                                            <enum>Fixed</enum>
+                                        </property>
+                                        <property name="sizeHint">
+                                            <size>
+                                                <width>79</width>
+                                                <height>20</height>
+                                            </size>
+                                        </property>
+                                    </spacer>
+                                    <widget class="FLFieldDB">
+                                        <property name="name">
+                                            <cstring>fdbCodPostal</cstring>
+                                        </property>
+                                        <property name="sizePolicy">
+                                            <sizepolicy>
+                                                <hsizetype>7</hsizetype>
+                                                <vsizetype>0</vsizetype>
+                                                <horstretch>0</horstretch>
+                                                <verstretch>0</verstretch>
+                                            </sizepolicy>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>26</width>
+                                                <height>22</height>
+                                            </size>
+                                        </property>
+                                        <property name="font">
+                                            <font>
+                                                <bold>0</bold>
+                                                <italic>0</italic>
+                                            </font>
+                                        </property>
+                                        <property name="fieldName">
+                                            <string>codpostal</string>
+                                        </property>
+                                        <property name="foreignField">
+                                            <string>codpostal</string>
+                                        </property>
+                                        <property name="fieldRelation">
+                                            <string>coddir</string>
+                                        </property>
+                                    </widget>
+                                    <spacer>
+                                        <property name="name">
+                                            <cstring>spacerCP</cstring>
+                                        </property>
+                                        <property name="orientation">
+                                            <enum>Horizontal</enum>
+                                        </property>
+                                        <property name="sizeType">
+                                            <enum>Expanding</enum>
+                                        </property>
+                                        <property name="sizeHint">
+                                            <size>
+                                                <width>54</width>
+                                                <height>20</height>
+                                            </size>
+                                        </property>
+                                    </spacer>
+                                    <widget class="FLFieldDB">
+                                        <property name="name">
+                                            <cstring>fdbCodPais</cstring>
+                                        </property>
+                                        <property name="sizePolicy">
+                                            <sizepolicy>
+                                                <hsizetype>7</hsizetype>
+                                                <vsizetype>0</vsizetype>
+                                                <horstretch>0</horstretch>
+                                                <verstretch>0</verstretch>
+                                            </sizepolicy>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>26</width>
+                                                <height>22</height>
+                                            </size>
+                                        </property>
+                                        <property name="font">
+                                            <font>
+                                                <bold>0</bold>
+                                                <italic>0</italic>
+                                            </font>
+                                        </property>
+                                        <property name="fieldName">
+                                            <string>codpais</string>
+                                        </property>
+                                        <property name="foreignField">
+                                            <string>codpais</string>
+                                        </property>
+                                        <property name="fieldRelation">
+                                            <string>idprovincia</string>
+                                        </property>
+                                    </widget>
+                                    <widget class="FLFieldDB">
+                                        <property name="name">
+                                            <cstring>fdbBandera</cstring>
+                                        </property>
+                                        <property name="sizePolicy">
+                                            <sizepolicy>
+                                                <hsizetype>7</hsizetype>
+                                                <vsizetype>0</vsizetype>
+                                                <horstretch>0</horstretch>
+                                                <verstretch>0</verstretch>
+                                            </sizepolicy>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>26</width>
+                                                <height>22</height>
+                                            </size>
+                                        </property>
+                                        <property name="font">
+                                            <font>
+                                                <bold>0</bold>
+                                                <italic>0</italic>
+                                            </font>
+                                        </property>
+                                        <property name="focusPolicy">
+                                            <enum>StrongFocus</enum>
+                                        </property>
+                                        <property name="fieldName">
+                                            <string>bandera</string>
+                                        </property>
+                                        <property name="tableName">
+                                            <string>paises</string>
+                                        </property>
+                                        <property name="foreignField">
+                                            <string>codpais</string>
+                                        </property>
+                                        <property name="fieldRelation">
+                                            <string>codpais</string>
+                                        </property>
+                                    </widget>
+                                </hbox>
+                            </widget>
+                        </vbox>
+                    </widget>
+                    <widget class="QGroupBox">
+                        <property name="name">
+                            <cstring>gbxRecibos</cstring>
+                        </property>
+                        <property name="sizePolicy">
+                            <sizepolicy>
+                                <hsizetype>5</hsizetype>
+                                <vsizetype>7</vsizetype>
+                                <horstretch>0</horstretch>
+                                <verstretch>0</verstretch>
+                            </sizepolicy>
+                        </property>
+                        <property name="title">
+                            <string>&amp;Recibos</string>
+                        </property>
+                        <vbox>
+                            <property name="name">
+                                <cstring>unnamed</cstring>
+                            </property>
+                            <widget class="QLayoutWidget">
+                                <property name="name">
+                                    <cstring>layoutRecibos</cstring>
+                                </property>
+                                <property name="maximumSize">
+                                    <size>
+                                        <width>32767</width>
+                                        <height>32767</height>
+                                    </size>
+                                </property>
+                                <hbox>
+                                    <property name="name">
+                                        <cstring>unnamed</cstring>
+                                    </property>
+                                    <widget class="QToolButton">
+                                        <property name="name">
+                                            <cstring>toolButtonZoomRecibo</cstring>
+                                        </property>
+                                        <property name="sizePolicy">
+                                            <sizepolicy>
+                                                <hsizetype>1</hsizetype>
+                                                <vsizetype>1</vsizetype>
+                                                <horstretch>0</horstretch>
+                                                <verstretch>0</verstretch>
+                                            </sizepolicy>
+                                        </property>
+                                        <property name="minimumSize">
+                                            <size>
+                                                <width>32</width>
+                                                <height>32</height>
+                                            </size>
+                                        </property>
+                                        <property name="focusPolicy">
+                                            <enum>NoFocus</enum>
+                                        </property>
+                                        <property name="text">
+                                            <string></string>
+                                        </property>
+                                        <property name="iconSet">
+                                            <iconset>image41573</iconset>
+                                        </property>
+                                        <property name="toolTip" stdset="0">
+                                            <string>Ver registro (V)</string>
+                                        </property>
+                                        <property name="whatsThis" stdset="0">
+                                            <string>Para ver registro, sin permitir editar</string>
+                                        </property>
+                                    </widget>
+                                    <spacer>
+                                        <property name="name">
+                                            <cstring>spacerRecibos</cstring>
+                                        </property>
+                                        <property name="orientation">
+                                            <enum>Horizontal</enum>
+                                        </property>
+                                        <property name="sizeType">
+                                            <enum>Expanding</enum>
+                                        </property>
+                                        <property name="sizeHint">
+                                            <size>
+                                                <width>380</width>
+                                                <height>20</height>
+                                            </size>
+                                        </property>
+                                    </spacer>
+                                </hbox>
+                            </widget>
+                            <widget class="FLTableDB">
+                                <property name="name">
+                                    <cstring>tdbRecibos</cstring>
+                                </property>
+                                <property name="sizePolicy">
+                                    <sizepolicy>
+                                        <hsizetype>1</hsizetype>
+                                        <vsizetype>7</vsizetype>
+                                        <horstretch>0</horstretch>
+                                        <verstretch>0</verstretch>
+                                    </sizepolicy>
+                                </property>
+                                <property name="minimumSize">
+                                    <size>
+                                        <width>0</width>
+                                        <height>160</height>
+                                    </size>
+                                </property>
+                                <property name="font">
+                                    <font>
+                                        <bold>0</bold>
+                                        <italic>0</italic>
+                                    </font>
+                                </property>
+                                <property name="tableName">
+                                    <string>reciboscli</string>
+                                </property>
+                                <property name="foreignField">
+                                    <string>idfactura</string>
+                                </property>
+                                <property name="fieldRelation">
+                                    <string>idfactura</string>
+                                </property>
+                            </widget>
+                        </vbox>
+                    </widget>
+                </vbox>
+            </widget>
+        </widget>
+    </vbox>
+</widget>
+<images>
+    <image name="image23578">
+        <data format="PNG" length="2108">89504e470d0a1a0a0000000d4948445200000020000000200806000000737a7af40000080349444154789c9d57616c53d715fe00c36ed4c05e34a3bea8417324dacd085a9c81845d2871da1fd4506d7544ab38620c538670c5b4ce49d5ccc90f96f0230b41454b260542ab6cf1a4062f936812aab0982dcca6324aa285c54ce9e42040264adad8d0c879642edf7edce724a649403b7f3eddf7eebde73bdf39f7dcf710cf058401cb9ac580555681ef663d349a9ec366e71e28a667975fbdbcadea59036869407bb4f424e73a515a240c87aea4d27f03f00d00e005c7abeae14f3e4d6ff9f141c3f73fb4a7d74d9ab0d2b01ad35fdec7a3f4cc5333303f41010160a4d87c89c5f1870ab07bee7931dfb1b4917692563f39354b9aeaf94819e4184c8e9f3dadff9519274b59492e8a36bdee7875a6b07c8d434129801cf9a6c2287e0ae45c00f25dc03b9f01b6f7b1c23274cfa494757f8c6dde7a40ac79228327d5008b4d2d0c77915132b01977045004004a0f1bec1d2449ba7a24ba7b253acf93a63829ca5a3b2094ef2d4bc0928bef98049e01b0e25bef0436b0de9d20499e7493fb54da73e103001cea3a6727e9b848ba487a82297a75749374340fd04e52ad0a5c41aeba6169020a0a42c5e2328b95bfb66f137fe456d1e8d988f75980b703c56a2b49f276889c2279c44a6e13ff7215e0287b39d47ea2818c9103351eb29ff4350748929e1e92a979654cf57dd761343dbf98ff1500e03289775bed6a534e6e1e000d300840d300b51038e603d6db80b3ef02776f01d309c09897bdcbdd04aabfccc3cd7ddd2834cf00db7370ef6c10f879096c9333185c9f83cedf764793bfab3c80bb3707172362e00ee563565ac918c9930e324eb2d12943186c97d8ec96e8f7eae823e364eb7eb9cea3d7806f50a2dddf47a64867b33c2d4a65e0ae50d46ddf5200008401f9336faa97b0b5e825280a6080544208c0d50c5ca800f603f854006fd401974e01934984ff1144a30803bbc660de5f087c01d43d0f1cfe4310c9f11240f34328e5d0d261843fb7a5c7ff927710e9e427c8f493856656f00a2396099e71c8103a3c127b7d12830d1223b23478c24906497bf3808c3c9aad80fbbc444f27c909526c760e01b04186b7b835ed11674992d12eb93a5c4bb296ecaf5d40c6479e719007cc741c6fa0c74f7a7be32449ef30e923e9ed9f92642229fa485a6a0608a3b911403e16397100004701b6921c67c662ad0b48900cea4ab4b9c8093b794490c3647ba724dbde21b1f662b612de20a9f6f02b00af0358b5a87355602d1badd7c9945c35dc2023edf72d1837cc93f0bbc87a0b434704d94286c2320d7dbd7d24c9d6b6001b48fa7aa7e86821b1d9d90da07049e9193635f301b323edd1ab3da28f237a0df478e649c4ccec3a6e9263bd060622924c97ae8cb3aa95504c1f0058fdb8df550050fb9a38fccaaeb76af1fc5e244edb90333e867b57cf636d6a12988e002fe7004383c08f2a90f8fd5ee4dcbd8944a80d39b31a1251035e9cfe0fba4341bcf0d6418c7d31864d5b3661f04614bb77bf8ce0e5203ec82dc59d676ee48ec5c6ae689a3695c560aa00053ca6f4b147bdde7ac49ce26db2abd1433e2043675c7ae4ba129d1e324a36d5b8c9093270d245c6c8ae2a3b1931b3ab4d57e8b68491684651bd16def3fe5351941f6611100608013c6bdd613d49323d321a9332466555a73a1c243d64af973ce360d3098fbeb99c178a8c48b9f5dcc762725dfc763c6b5e5f304492741f727f2e0c42cd22a11855e33c6f72ae164675ec951d315065cd8a3053af73985937a5633c5b89ae1e92b3a47587f574d6697095b98ec6e37255ea81dc2da62b31120e907470e48c95ac71b3af7f80cb594a27333595ca526260502ad5ee0fd073dc3b01035e9c23e0abf29d935ef55d32b9cb8c2fbac99885ad2d4d723c988948567957a7bc05031dfa9d71516f621905750cf5cb34f86a6aa9aaaa1bd03b122bf951f08df0a1925d3684af0dc2662d42f446149bb66cc2d89d040a37e4c1ff9bbdb8093b443a896aad0e15a8060c02090868860a68f0434339903e0f058721b43ae41934a8aa828a5f55207c2d0c9bd506ff9ffe8cf27f9722ff5c7ee5f8f8f8870000e74f9cbf243957ad21fd1c672931417a8f79c838693f33c2d414696921ad24ed7e39cddea17f23b6915329d2dc485a22a4abcc458e92818e00394b7a8e7bd34aae523e5707aa513535b5b44e92f39d2cd3d9468665eefa8221f23d0f1d3501fa48ba7ae597902b48ba497ac2a487a4bb5f8e5dbda493a45a3540cb6b4ebaca9c643d597ba296f69df6ab00b6649d04eb4efbd176bfcc25f57b3d4382c37ace7b650e037aa1b9fb257a333d5f9fe78d48747592f151d25ae62587496fa58fdcc79830883200b98f77c515f69df65f37b5b4ce2e2cb03ebd7006227a01e94e7c51d2bbc0a96f94ace5fc95ecd195309f8cd15246baca9c69eb36ebdf61c0db008c4bde09a68da652cf71ef0067c980decbbb7a645a3cfa5770837e3a32646a471f43fdb9bb93b44c90ca1eef578aa2d40178e9f1c817bf97817cd346f39bb6ed1667e14673519d5a9d5797f6e3de2fca619b0486d603b80a9cda05545f07b01dc075a06e3b50710d105640bb0accec02ae9d4e60e872f32d7c56530a60d1efc1e54c1142ec3015a8472cfd0cd5eaf2ba32ff039d129d19d49f3bfd0be6cd92a2ac7d1a06615dccc1520a649b4131a895dd21b3d1b67dec56f021b4924472f2541269edbe369dfc1ae99994a6251f0a086ac04a917b5ec050bd4e595f6714c6e07349ad44495ec83f80e478fbff4720575d2b0aee956be385df607a3c8eb4761fc0d700520066003c04f05f00d4f73440fef1ad8541e4c158f8034c276e617afc2a80f453f95cc29efcafb7b4ad86fe2fbad0fe079c5992afea2f14f40000000049454e44ae426082</data>
+    </image>
+    <image name="image42887">
+        <data format="PNG" length="1190">89504e470d0a1a0a0000000d4948445200000020000000200806000000737a7af40000046d49444154789cbd976f6855651cc73fd71ddb135eeb5197dcc9ac130cdf14d26881a62fbce90b19423689d8c217ce20bc601143422ebe5a03c725c2d8406912e2d5c0e686e33a4cda90eade17ea664c2cffe032c913990eb4ba9ef4cab717f75eb76bf7e2e6e6be2fceeff09cf37b9ecfefcf73fe04241108047858c63165c0621caafd8c1f3098cb7ec6bf0a64fe77f3634812008162002668d601ef03cfe37307908f3f07b84686fdc0a1a982940208d80adbeafbfe067c8efa197f00f080bbc05c6019b011f819f800b8395580b113c05a1b35c60c030dc022a0ac88ef62a01b38023c3b1500496300c698a5d6daf3c07bc08247f80771380e7c02cc9a1e80a0d9691c7318a89ee01caf0143c0cb5301c8d3cf36985a3fe3ff005c9be01ca770b8601cb39ee2a59a909cdc31e867fcf9c0efc09d8938363634be65ad5d71e6ec990d9595950bbb7bbaa364f86bd204b9122c30c60c01f513f169dedabc4dd2fdae435dd25a29d1979052eac17964ef14ac3bbe07ca71384176ef9794316676ac2df6b9f2da2bd5adab932425534945b6468e1bc72c7a1c008c633e03be046617730855846c7c5ffcb0c629ba3d2a9d94349a1b48491ad2f7c61877d200c0ebc079e0d5876f765dd7ed1fe84f8d5f7cf4faa8ead6d4297e209e1db8ab0799886e8b9e3641b364b20000bb8163c033f981f4b274ad867569fce2baaa7fd5a73bd6dacb92ee3d18bf9db3df49baa8b3d6da925bb414c07ca01fe8012ac2abc261cff36e8c8ff0dcf0b9fbe195e1ebc0b1f0caf0d723232392a4743a2d49f23c4f92d47fbc5f75ebeaf653a2a4a500002a8183c0e9f881f848416492d4271ff8265d9bdeab9f74ab2033d77336eba5f09af061c04e1600a0dc18b3491dca7857bd8208bb0e75dd8a7d1a3bef79dedd829e181d2dc8404b6b8b67826623f0f4e300804359f3b6e68182c8d22a541e219fa1dc6e886e8f5eb241bb1958587cf28900006e95bba2734fe76d29dbf59294be9d2eb0f9c8f336ba237acf06ed87645fdf2535210080f0aaf0c789be443634efa15ae76d2ef2f65ded92a4e68f9a4f18c7948c7e52004079644be468f2bb64b6bf2e663b2cdffdf99ac75a6352db5826225b235f0173a603005b615f92272f99ca42683817f94549d2df8d0d8dbf65a90a5bc4ad76df9d1600809a576a366baf941cc8420c9e1c943af48febba3b81d52dad2da7c6674892225b220781a7a6050008d4bf5dbf4f9212bd0969443742a1d076e00580504568697c5ffc17491a1c1acc12a474d3ad72d74e1700c698e76a6a6b5a962f5bfe8531e61db20fad075fb46e95fb46a2377143cabda2b33037dd2a77f5b400e4340b0802a6d8456b6d6dd3a6a68392d4d5dda51cccafe195e1cd8c2bc754001e29e39879edbbda7f94a4ce3d9d92a4642a793f54157a734600006cd02e89b5c52e4852674716a26963530f306f460000ead7d7b7e59f1f89de447e6b46660c0007ab94be559fc620566937e0cc0c006082e6c5c686c6dee88ee89fea90ead7d71f0516e4018afe9c3e01cd358ea9b61576a931a6fcca952b4724fd013cf90c14d12ca02c9f81ff009b3b60e78133c1480000000049454e44ae426082</data>
+    </image>
+    <image name="image56544">
+        <data format="PNG" length="1205">89504e470d0a1a0a0000000d4948445200000020000000200806000000737a7af40000047c49444154789ca5974f881c4514c69f7f905a3cf8965c268838fe5971c180737340210d11c28468d88387f5163c2d78901ce341cc317a10d65b400f09c82634b18c43583643504c70250a895971a2836c60372e61465ba85ddac3cf43d54c4fcff4cccec6be3caabbbaea7ddffbde7b55425a12ea2aa41a6c49b04670c6dbdefbbeefb9b10a563f23d5af8bbf8f1f0bb6bb88e92ee6378f25ef446fdee07cf336a9016b20d5e787e78db7c5080719b05a304f056b1e2111583b0d5c026bde1c0233725c1a6440f7ce4022cb2ccf0240a30289bc9b73dea9148ef30c4ca0013bf85d05678e100bd9731b62f97c57cdb8fc7a0fa601a7c292fc0b0b906e00e07e3c0e895c1dcd58713826d780936cde929c873224017cfb92b74bf2cfd86cc9319069601fa9be8a35e52c6632cc401c9cb5f21a89c0fa198f7ce3acdfbc750212016b1e2b646c0c032d9f420662d922919b2cc97912f990580ee2cc934170fee7b674b856f39b7637df3a05389f8a4ecb4359638b18e869c07c0265702dbf58f33430ef554dd92f9a089c933f680b34bceaddd685c0c0496001d79a074a109b6379c493682096eb7083a1a71d6ccbd3cddac980f84260e0a49fd49a075ad02881335f0c55d04206faeb8033c23949600ed2eee65edd5d665c723b203f0b9c86f513c0715c6b0ea8d16e464005620389f9186b9eee211eaf815e5eef6729e475cf89c0ca5650f9c662b02702f239e006ac5581089a117005964b90aa77c6e945acbe47aa2f0d0972a80e3873347322e4f7c6a560178153b0be00cce39a3520c2ddac0255da5ddb8c80288c2bb84619d25210a8e9109b2b387d07ab8f0fd701aff60f7a15ae9be75de4eb0bc006346b1e79d8d433d0c744771c9cf1f606ac5680d98ca1ba1e7b08ab228745e4b204bb237270e74bb9aa6fc8d18e6c6f7e2a53fb3765fbeea64c3db523db77fe92a9996de9dcda91e903229d5b32c61ae9fcb223d3b3463a7744a667a6a4f3d3a64c573645beda11392caf8feaef4222bff24d35203fbe37e443e320d0ba8253b0ba48aa8f8eee863e35df82326e23c47c2dcac77aac8d7a5a70abb384fa004e3fc2aaf60bb1b86b591512739146d9abbd1901df4d8ebc59f5d9502f05c4c692ea13799063cf03fa02b109f95ddb1bf2b5aa47bc64c0e959acce0c55c63c03051a884d1dcad0aaf5219b24e6a10ec406529de9211d44de57070ab2409e9543f2fbf66fcfc8d4019d50ed99eab7afdf93a99737ebb22247e49088acc8e0fa927b5f70d2b945a334595e177e9f85d8ac149f3376d380d3c8c7be9255b4b581cab65c02caa10276639e69c05d2b8333df8e3d0d8fd480353f64b18f32f537cafdb5fd0cb1f99954435614f482d8dc7d907bc12ba41a1045b86bb3be86fbeef63dd61ccb75b3d8d44975808908b75a0167ee3dc8bde03e815eac82d3bfb1fa3ea93e577c4352c19ae58c89db8181ca0003e399e8f7e87ea0b981d36a2e5663fa39b177c26ba0e6ad336055276460ccb9bd206f4730719954b36cf07560df1e353002e16e0cf4334189f6cd4ab7e1ecdba3064ac367b6c19f76bf255ff6870f85545fdcab06fe1f0399b5a4fa27561f9e8481ff00a8b76727a4de93a20000000049454e44ae426082</data>
+    </image>
+    <image name="image59006">
+        <data format="PNG" length="1512">89504e470d0a1a0a0000000d4948445200000020000000200806000000737a7af4000005af49444154789cc5575f485b77183d69d3f2b394e266bb4510760b3ef48e169ad23de85eea602fbac196e1c39476547143c18ecc7563b5b2392bb4733284dc41e06610b8eea18d16c4f6c1a1034b52e8480a76666041bb3ea8b36dfc53d0ac4d397bf8fd6ecc4ddb68dd6017e4f0e5dedcef7ce73bdff78b2e92f83f2f77fe072e97cb2584d893cea4b70bb770a5336908b7403a9376a9984214ef4c8bd25791c19f026ba9f4d29d174e9c2d9ca4e34f08b1c70c99bf935c62820f48a6e289788ae422135c26b93c3931b942f2715573645e7b8fc39e63eddf1497f34db8c55305152240f2690270e365920bab2bab24c9d55589b441c5b377a749923ebf49ed43d2eb9f7ce26de66fc5471b3e8128deb36502428897adb0f51749724126e50a1d249852383549926cefb6a893acf0cbd8dbcadb9ec3fc08c0f6ad2910e6c2ececaccc99ca53e291e2b0205944635192645bb749cf3ba4b7354adf05d2d7bb4afd3847c45efd8dad28b0e0a8d4aefc511eca2e70746454b6a3d5a446526f96a45ac224c945515e5dbb7505569c95db97fdb9adc0f05084ec23b55a8b7a13a9374559e1271b42abac33b8567cc077fcdf2b907f29053822c10a5b2449ed24a993f4d446a891ac6a252bc887a2ace2583e816df9d2a43369d4a3de35373707bc04ac3d5c038a003c763eb7f6700dd80fc4aec780b7812b9707507fa21e950d21a41701bc6f40dffd018eb47c8f5200a5a78cddfad1eaf3708b579ed98b1c054aacb075cfa1409efcf90ad81e885c8cc8de779832ee8f38eef7f406e829d38e6fe4811286796fb31e8827e28e24c343c312af3a313a1e250dd253e6f91480fbb90484102556c8babf1905e2b607c6551c93641893601bd48e0346809aa6f901ec28ac4088f767ef1656c0be843f4e86c8e9a45c4293364e284c488cdf889341d253e6f16fa880193237a5806f48ba5df7cb5e6737e75d85537490308326354d6b2b48c056607a5aea9b4a4916b329e72c5a49b28164c3088966d21c941eb037643c39eb50221a8bda0a9cde8c020f722b6a0993c524f55e19d7f59355244d75dfd32995f05d94b11e243d24bb42d2804c3057812f73093c730f34a21133b767807dc0e2bd45182700712681b90cb0ff47606c1e48ff0c34ee033ebf091c2907f0d31a666a81b72e0358024a3f367056d4c83de10562d76268442390816bc33d9055c0eea5f282de2db141b9be4bf5b86d42628f8af526b911f3a741297066335390b2dd9c9d869444ad37c50692ed13eb24ba72927b4f8fb2ad938c8e8d3a928f8e8c924152d3b4b3050908214acca0296b562fb59588aaa411c985ed494542ed838aa0f48a7d26c46fa8bda0ce0ad330c972766cac4090297bc34d26e5db27a7a6e9236929326d095979974d628a6c21293aa659f5d5ba02a363391b522af0f5460aec3583e6224952556cb7c33724e36ae5f66c1b94cb7d83723aa07e0f7064783db952403fa077e61278ee14c4aec7804340f26602c6cdd751f44512896b40e9a92b98b906ecff3689c543c0b95bc08c17286d1940e217e08f960114a312457521e0560dae5c1e40cdbb3518b83420a700d806e44c422105ec1e768555a5177aa40742f2b4ab1e949f7b3b548ffb02f2b94ef95c4b877a5e9d920123401ee4b98d3cb097412e8de6b938ebea71195b57a3ac0891d5c1143d27d7c9ad1fcd16d94f5afd0ac3166990fa01bd1bc0cec21e30cc2592d953ce4e6acfb57dead5a98d57d5d42e6f8cd1d173bb727b2a024680de83def3050964151871ba381fa3e312b566935d9d5d1c1e94c92236f647d62b0fc9254483d40feadf6da4c03e33682ee7ca69cf717e6c576a294f0c0f3ebb7233686615e061f66c48800697cd904906d59743a419cac1b07a795825cfbd1f94df0b1801d220037d01b28fece9ed210dd27bd8fb432e0117e9fcefb86847d12eef51ef6731c45eabcc54126e001920e68ea11295d9e76278e1d85589ca6d3377667e9d9f9fbf44f26f004f1370b95c2e35a7bb1cf3fadf5d04b046f20900fc0364f8f05f25a4e4a20000000049454e44ae426082</data>
+    </image>
+    <image name="image26770">
+        <data format="PNG" length="1574">89504e470d0a1a0a0000000d4948445200000020000000200806000000737a7af4000005ed49444154789cc5975f685bd71dc77f4eb470564aaafcd976cd3c76051ee4863c54c30caca718b6176fd04e238c2678308730e2e216cf64ffd2308c12a8a78662d07d105c3d18e4974ef3c0b87930b8830c6ba0220dbcc91e7990875b1ccf4d65c7199696397cf670ce5124d9ae9bf46117c4977375effdfd7e9ff33dbf736f0720ffcfa363bf734aa9e3f5ddfa5115521df5ddbaa89092fa6ebdc38c512a7cacae3abf26f5da9a0ac983fabfd79fc86efd99021f58b852ea789009fe0e6c51e253a05a2c15abc026251e020fcb8be56de071ff486ed3853f3be71337c3ddc424a442cf92c0fe4984e424b0b1b3bd034043775a756db502c0d058167700a223e527d1ab7c18ee19fc99a8f0f1e74e402975323b99fd17001be863dbe88ed1aad17b5a12b7b3b8af42ef481980e830f79c1eae8a0abff47c0426d9585b5bd3b1aad596ca796c72d8d0e78b852200a3b7029c1f40747881f838c42776885ee5afeab4f79de721b0d152a9adfc719bae6a999f9b07203e1ce002ded505000633006caaeefe0bcf4dc07aa011d4e664ce174b9ac0ec4c0e26c0bd90c5bb02de9505a2233098d9e1a24f2d7c263ef0c509b41f8600735ab2935900dc9f8207b8afe57081be61e88547aaabf77c7b0247da13a8efd6e5925ceab87fffbec80991daa39ac89745e4bfadd7d51ed544be2152fab024f23d91f7fff807b9f4934b121bcc487d53a4f6435f3a433f926f0fbd239d22d2f986ffa2d7d3ffb684d457f7f344338153d9c9ec27c053f7b7e16f2730ff81f640eebd1c004337023d9ed244ac4792b753385deec0611e78894936d656b507ac17f678c0ac8af262b925c8ecccacd63badba7077017c70ba9c3745247460028ee37c2be5a7b61b3701e4b558c335c8585d34ffe75baf5f681ba7fc14aeeb8e88c897f64da0ef7cdf40ca4f7dd45cc9fc9df996e0562d764baa724f77c6f252b9858cd562a1086970ba9c913d049452478077b2193d6743c343005cbc7051eb6b5a93e3c9d6caeef0f4e1f0b473dad5613a65b9a49308d201aeeb8e3627d0212232383038e19df3de58fec7f293e5e5e5d54824f2f54877e4d8cdf04df143bed4ea3559f97845b61e6c89524a225d113971fa84bcbefeba5c5ebf2c999e8c2cf5be2f67a3df97cde58c9cf02ecbcaca7d89443a65697949ce7a6725ff97bcc4fe1693ce44e72fd63f5e7f17d8b573de3d74656887eff2897a51bda542ea95e4ad64b5a51253596e5abb3cfe6abc45594c010a0a613d2e78868c2155a299c02fdba7e068381c7e4529f56311e992907492e1819dd3ea9ad90bb69b5c3fae835fff758272210784212f8007abfdc020547a813e163e685a056970bbdc5f1db40a8e1a3f9c0c32c1a7fb11687444e3feec947e38730238507000174a8ef1422f00b3c6c886c06f0e5c05a60f9c2243d5bab9523124365a49d8641666129011766c124b1ed007f7fa8028956907264d9f4883ebba6f7d66024aa953413ad0d18c8bf790b07b84ed037329330d4a8f2b3a388b614091ba9d6810a09b1b87134853b5ebbd9d44e33dc11069bc17cc5dd7cf5c72010f4a0a102a530ac621373d6b09fcf63002a78374b009343a9c4d824a1b9176cdbb680f2840c15d01dc46ff08fc00ef8c37761881d3a4d9b4cda641c276364ba4d1f90c99c2751d7cd10184ea8c68fc637de09b8dca07ef8c971091639f8b40316f3a5c819624ecba2e2fdaca6775f025477b615ab4bea73d61df13527e0ace71f3f310d8b21b9155db6e8b8532304479dad37a3701c48d01c354a674f0ea1d811b1e89b1244c992434815b8713f0832d00eed292841ddbad97098d59572ce0378f5d46af8dee21103d177dfb3313b0046c10bbebb5ebec8c5ed7a95b71b8d14be25a1f8cc5c98e47495ceb67f4da75f04df08c59823e78e7bcdf1d46e02b413a78d852e95c5be5666c3b5c762a672acd994ab32d9507e9e0a9075e26796802f83c0c3201a4cdcd1908324d3a691edeaeb6d2b409e6436a22051390bc9d041fa22f47df6d4e60cfc7a90aa917a23dd19fe725ffcdd86e0c0989c8ae483e949798c41ad7e5e599c71d31891d59f9e7ca9fd6d7d77f0ffc47e480af63f37be180ffbfe88188d480272222ff03c6b205719db4f14e0000000049454e44ae426082</data>
+    </image>
+    <image name="image48307">
+        <data format="PNG" length="1952">89504e470d0a1a0a0000000d4948445200000020000000200806000000737a7af40000076749444154789ca5976f6c93d715c67f0147bade12edbe93595fb761b3379870041241a0618b0f71462514372b235aa7a6425583d8a47830a174da34c2a42e45da20742a22dd9f922fddda4a9440556a90e848e998c25a0d472aad611dc26ca03a2d085f15afbe03d3b30fd74e4846026c47b28e5ef9ea9efb9c73eef39c5bc7bdd91ce001e0eb401868046e0057810f803cf0af7bd9b0ee2ed77d15784405543b8aa55ae9468b450514b662a102a664fe4d858bc071603f700ca8fcbf0708033fd20dfaf1a25ffc624227504a61b18c324aa29200c0562cd94a96a889624a06630c54380eec008efcaf07e8504a3d135b145bd0d2d282520a2a306ec6e106586b012857ca040952ae94013025833596fc781e5bb237815f03db0073bb20736608bed9f7fd03ddebbb1764c7b2b4b5b631f8dc20046078df30d443e64806dda8195123a060448f105441b2a12cbeef135b14c3f7fdb92aa07e001c00be7cb719d81c591079f6c92d4f92ee49337a6294c45882f4b934d658acb5582c7ec867f0b941fa7ed647e1420173ed16801528968a586bc95fc8333e3e0e70127804b8344bd6698f34456eecdcb5534444e41de77a37f58a8848d7a35d2222b2ee3bebdc1f9f38b7ffc07e1111e9ded8edfe5fbb4e64ad48fbea7689af8c8b1ff20510e055a061a60cdca71ad4dbbd5b7abff2f4cf9f26732843aa9822fdd7740d012aa09c578a0d1b37908827285e2ee2cdf3c88e6559d6b28c811d030ef595712843d116b1c63276760c5bb2003f017e793bf4bb92ad4907e94fcec9c7cef53fd53f0579ffb67e9962d7abfebc73afbff6ba8888f46cea111191e4eaa4c416c58400027c042c991e3ca2b536fddbfbe554f694dbebfcf9299b1f3b7a4cb66edb2a5debbb6436bbfae155111179ffddf75dd9d677b952ac8a8bef4f94e2574cbb003f96a5227b7fbb770a02b93a0d613523f2c1ac6798b0fea7fa25d99a94f687da45d688c416c7442925c0796021d553cc554a75a4fc141b4a1b18d83140aa2345b158040fcad7ca508f23dc79d5e32eac7ecf62998319c6c6c62000ba51d3a93ad10ddaf109448195b5b50f68adafc95a91de2daedbe5e83428d7ff0bdcec56ad5e72b5eba9ee27ba27be239188a88012600f505f07b4f94dfe1f972d5e56e7877d4cd1a0828ac4aa04e99ef4ec306f6765e01548bd9c427b1aad35e018d2140df973790a970a9892390a74cd01ee57a8ba4c2583291a862bc3142e17481f4c93de9c9edcf46e2d08035706c81cc9a0949a60d0175f78118572250800f025a0b10ef87e2412f94dd80fe3690f70f7dde2544e352a86570e93efc8135d18bd7302ca6582c1a0e391d329d2e369a8802d59cc35c39973675c068cf91bf0ad3940a5269a655b26430680cca10cdad30cef1ba6f34427d1855172a7736ee14c0d780382c1201421d59122d7916370f7209ef6187a61086b2db940aeb6fa3340ea8087234d9157bd90e7ea15004f791000155413ece7853c069e1970e508de3e38f5502e96097a41f2f93cd16894dc991ccdb166867e3744f6bd2c274f9c247f218f31e66de0bb00cd3aa4afcb5291f8aab8c86a91f635ed2232c9fdb52e9eb80dd37dcd6abcf161d5bfebdca9771cb9eddfe734a3ca0507817973800b58fed15c69860ab455da00e8fc7627008f753d8652caa5bf1e8a978b0e698d1f6e350f0a850284217726074b60f4e428cb562c63e4c8089d673a8946a3b539e92ce0860a023c1f5b1093f8f2b8486b35036b27b97fe7f6aa3ad698b0e6ab19d8f3ec9ea9c8ab3c706ad4219711e75a96b7886ed042804f814e606e4d0d57eb907e23da14452985d750ed01a5a0de0d21b5ee2e5c2c109e1fa65028100e87c91ccaf0d2ef5fc2940df1789cc48a046d0fb6913b9da37949b39b27fe9e207530c5e85f46dd3c51b22780ef55b30040bd52ea786c514ce22be3926c4d8aac99ec851aa25a4d27b420378df1d6bb5ed9b3ab9a91aaaaf66cec914824223aa445297513e8053e0f53e78107fd907fc4f3bdb95a6b5440115441fcf93e434b87c8cccf90ea484de87ee16281f09b61522fa7504ae1877d06d5201bcc06acb5e8906670d1207de37d1c3e7898fc781e2c9892790bd804bc8753c629b63bd2149196e52d925c9574c8d688533311d93bb4774a267a36f688b44ede929afe773fd13dd943ad22beef8b0e69013e061e053e570b387d26fc020186234d916f7ada4337385e0806dcd41b0e87892d8ed1f7d33e069e19e0f0a1c3041b82f8611f00c52def846b86e29522f94b798c3118632cb01d781e3794cc68f309f0e74853445a96563351ed89646b5264adc8d66d5b454424be323ea5f6b56165dd430e796c51cccd8301cac02f80c874d033bd0bee0776eb90ee0c87c25318b25c291354418aa5229ef2500d6a725ea84ec3a664288c17b0c6624ae6239cf4fe01f8278e82ef7800aa75ea514afd5037e8264fbb6059952541c2517400460223b455dab0d6624a8672a98c31066bed4d6bed5bd594bf095c9e1efc4e07a8d962e071e061a5d442a5546daa71b25a713f638d533d6baf01a780d7803770e3d7a7336d7eb78fd33ae06bc0378015b8d7f17d3859fa0cf8042800b96af0b3b80748e96e36be57abc73dcb1b9954831bb867b9c5e9e5cdbbddec3fb351574834becdd20000000049454e44ae426082</data>
+    </image>
+    <image name="image41573">
+        <data format="PNG" length="1638">89504e470d0a1a0a0000000d4948445200000020000000200806000000737a7af40000062d49444154789cad575d6c9355187e181fec0c86167f66358845f92b6117d369a8d1c4e212498dd18c70c18837ecc24045b314126763cc825c908964a6c5ccf4531bd7c460f182d45d6846223a4070bbc0300c6ab3e052ea1c1b1118cda83c5e9cf37eddf76d434d7c6f9e7ee7ef3deff33ee73da7f3e131a514cae5b2b7b9d26fa9baf2adf24d9fcfb70c166a6b17d656ab85ea397f9deffa8a8757bd7a65eccac9fa75f54f14c78b575085b2aa5228df9a7bbdf9de8632ca4015805b337d2b4bdd0185355695b5c5b2ac49abcadae4bb4b5d7d745dfdae7b1f58becab2ac171fac5bb2402df2bd5c1c2be6ebd7d73f33521cf9b9615d435d71b4786dce5d7819f0d83c0096b2d422a5d41b4aa9c7836b83bd240f65333da7498eb6d8e7ca24ff6ae8e014c95b7bf7755e22f94ba83194096d08bd125c1f7cd357eb5bac2c5533dbe26eb31c2aa65b58596ae9c6a68d8f455e883c1bdd195d73e3ea84af66c952acf810585a0ba805c0a5096078f8121ad4fd78377c021b9f7e722a792839cffed8fe4c59ea8ff33f9dffb0542efd52ba56faebbf3000007792fc9605baac21ad319bd7d8d2ab11bbcc00197f82247925fc4cf8201bb9fdb62980358d8569b673c7ce7692e4a45e33776192419b4c9d2d90ed64f8a910834dcddc7e749cc103a4dadae3da6cfe82de654363830d60d6282b0c5858a02c550d0bd5ca52d500aafc7efff2ece1ecafd3170dda1a633bb69324234d619264739af4914c65727ac0a8864457e27a6059e075008bc55fd574e7a1c6d0b3b13db14f79932752e9d4f74cf3542a9d3ac50c07ded9f7ce91cd37372f193c330800f8f2c709dcb8066c7c6f08833f17d1dab219504bb1edfd2f811280161bad2dcf63626202b817c87c94c1e00f83a3c5b1e21080eb332227f936f3bcbd19fa79da6860ff399264b8830c918cb46bda036dfabbefab3e92644f5ab7c7df8a93e46f8140a0c9e53cd214d99acf6bef937f6a2fe3e3e3ae6fa77d54b7f71fd78bfbdafae9ef2003fbf20c7690be1d39fab792f18e4e9264ca4e9107c854774a7f77a7c83dcc2ba5d6e99c5baa2ad195f84eaf6e22143cabe1dc591d2987340c9c1e2049664d64a15d090648fa5f4e304432d61e2749761ed09b4824137ae2050d8903097203f70300fc7eff03ccf06ae162c115a13819181c706dc28bd9c33d6437b977df5eb283dcdb1167e7fe4eed3c49660f67cdb86c653d9b6c7ea9f96b0075e04aae49d929cdaf51ab44ca8b0647ff014d64fdc7fbf58f6386b921c39cd18cb3994c96244f02781881406035bb39e94436682619f36a411675b43139bb460a05cda89cffbe635a3322cce62dcd27013c82e0cae0ea54b7614022fe936e13f51b6d389a301a917449e48e862ebac77bd2a137e0306022979ccfb029f762726ac4b930230c080a03929edcd19c9b01ae648501a9031281d7a45f4e87a4ebb886fe134603c2a0dc05831a4cee6767c0ab7aaf49ae677c4fcd3ece6160689a0632b330e0d28051f30c06a6e640af49bbcc378c49703d195d376ecfc0e93918302a977e391da289f182bb7e485d91febede3e325d11e2ac1a70cead9c6f6f64c29039d74ecebfd220f43ab9977a62342277c2b43a506140543a170312b19c6f192f9bf6462eea97f6dcd11c699b3464bc1a481a0d18b57a5f3e8eaabd7785a08c973ae2614a8a8f5c48460b6e06a45239e5d46312999c126fc52be40bb33222eb660f67c96e733ba6bd1a300c3839f5326072e96844bff12a9bf56ac0f48bf3dc17ba5d6e45a305c3c0cac01a767352689249de4a2791cb38a7b2f5e62a98a9f40b8af3949d22bb4c1a6cb2794bf329bd816581e589aec435924e2d97c9f2dd7fcc5d461d348bcbd112954bbfb75dde07460bdf00580158a88eef899f118188f3ec1759177a9d3bfd9efb5e54de93ee216de32c49e77d204c841a439f00b85b3f463784764edb99e3c4f58cfa1728394e74b9d11339636db1715fad6f1b8085f2cf68616453e450381c6eada9ad41b4360abb6ca315ad1aad56d8d0984106dbb06d067ac7274b49441145b29c44d48a228924a2e528768fecbe71e4f323078787873f003052f93f60a945c1b5c1d7489e89b5c57e277939b6273646724c30de1eff57e89d176b8b5d263912d914e9f3dfe38f027848fe12ccfc6f08dca72cf56009a51a0585124af81f705ea95cba09a0086014c0240002c0df6d70d5dedbe428b30000000049454e44ae426082</data>
+    </image>
+    <image name="image44448">
+        <data format="PNG" length="2189">89504e470d0a1a0a0000000d4948445200000020000000200806000000737a7af40000085449444154789cad97616c53d719865fd25338a6ce763d516657d0391b141c11a966306154244c332df25a6d4bc42492318958ed443c98a89d69a94d2784d1541154a1daa022bb55d6789b0a89a62ef0830dd0da125a5a2e155ded8e30df0822ec65696c419a78e196773fee8ded8480b469df9f57dff5bde7dcef39eff98eef439813524ae8ba3ef772e5772197ea77f53b8aa22c8380d5bad0ba482e94dfb32f55bea8fbe6ca9f17c78a171aea1bbe931fcf1751035dd648e877ef3fde43732fe8d0811a0077ef9d5b0af91548ac123562ab106252d48826e56bf2f6dafa865d8f3ef6f84a21c40f962fad7d582e56b6e7c7f2d986350d9b47f22343ee7af7d2fc687ee2be6f3197c09c5800404821174b297f25a55cef5aed3ac5ab3c7222d57b91e4686bf2539de497ee7d9c267977ff8183394ef39a679d27e5d9e0f9996b8deb45c5aa3c2285b4cc37f8ec106514d5e19542dab6346ef9b6ef59dfd3818ec0aaa9db05c5526b43dd31c06605e4c340ae000c0fe7e0960e747b07b165d3c6e9f891f882e41bc93f4821ff95f92c73aca497ae95264a5ffe370400e0ab9ce6bbbcc959e1ee31f444d6d0d653866217c949b27cff20c97116bd9bbdaf701ddb1fb804105514aaa263674717690e4c72e0ea245d493271e526d9457a9ff2d0d5d8ccf6b7c7e93a44ca6dbdb35e367bd5784bf73a7712c0bc555608083c2c855c04814552c845006aec76fbe327de3af18fea415d4992d36470673b49d2d7e825a7c9e61e52b942265203c68da386c40ec7be702e73fe02c02333f3d5544fee59e7793ad8197c93773898e8497cc01ebe9fe849bccf142f450f44fb5aeeb4d4aa1faa0080939f143035016c79350d75280f7f6b0b206d683b7a122801f84d12fed6efa35028008f02a9d753503f5247f363f934802feea99c57f86b66f9e030f1f3a2e981973f25497af7911e95f47519d89d7b484f963c73fa0c49b2b7a7979c26c37bc3e42dde703a9d8db326f735fab665b3c6ec93b78c59262727e7cdc747c749929706cf9324953de769df473a0f64e9da472a3b0768df46860f1cac4c7e984c241324c9c46b09b293592965bdb1e642d6c40ec7de3346372b3435168f197a2836b38624c983070e9237c9d86163126f6782ce2ce9dc11a3f72a19deb79f24b97fdf7e5225839d4163409370ec508cdcc097016081dd6e7f2c7728f7f7dca69cd5b1dc815c2e87d49b299c3b770e856201a552c9d8153a208544492f198a1224246c4b24ec0e070009292480124a3aa0ddd050cc178dfb8444ddca3af4bdd587f42769d47f588f963fb5fca5ff8ffd6d35396bae36594a3ee458ee000a80c3e140e65a0627fb4fc2b6c40655a8904242b12a8004544585b44a43158993fa59684339689a86cc5006f1a12432431940071ccb1c48dbd3284c1490b99c41db4fdb50df508fbeda3ef4bdd86705605de0743a9fd0bab48fd39eb4a5bea11ea1dd21746fe8065a01bc0eac3dba168aa200002cd2020909980dd5a8181522421a1db4aa8f14278ad0321a72c51cea96d521b02b80b6d636b4fcb8e5fdfee3fd3f816b85eb89c46b09c361aab14ebda9de8a1754d2dbe8257f48366f6d26af90eddbdbc9ab64c7731d6496ecd8d9415e2783bb82e44db263574745d3e6f36b48f7936e92e440ff00a9f202806fdd43c0ffbc1fc90d494c6d9d82a5d602f5b28af82b71144b4563198459b900e2228e10426502dde8367298b9de0dff841ff91b79e446728000fc3bfc08ec0e54087005cb042e5dbc44662b5b66267a53bd649a6cdfd15ea974d474f73819ee0a93b7e6e8b8f97b96f435f9e87ed2fd6002ea7ad5b2d6bdb64260db142c160ba66e1b2442bf0c61aa380548b372112a7b202aa2882052ae3c8a28227a040050281630ac0d431bd12085847fbb1f811702f7f1c020e72530706a809cacac6db9f2bd6172d2dcefd3a64e92fbf71a1aee0a93d70d027cb2e28113fd27e621e0562d6bd79b049e323d504520f25204d1621401046093364018954745b4ecf8888820aa1b7949374804c6020681610d524ab46e6f45e885d0fc1e38ffce79631724671fa53cc55904c29de65acf47a08ac40c016fa397ee35ee0713186c18b46cf46c7c208142b1000088cb38222252f640444410451509440c0fe8406e2c076d488336a2c166b5a1756b2b422f86e678206e7ae034e72530706a80bc4eb63f67ee823db3dd3fb3e6b33c30b31bae929ea73ce4ea2a0fbc351f01d7a065e3a67b09140a05c45f8de3f2df2e43b12a9052c2222c8000ba45372222523e2ba2c274ff4c8e28fc793f32990c72f91c6c8a0dcd3f6a46e4a5c81c0f980406de1e3008f4cc26d0fc8cd90177b4573adf4d93c4a8e989f17b35b82748a649f73a379d4ea74160d2ec2b65022b9cabb44eedf2d9bab3962ddfdd62105092883be3d03e330e18a57676079cd5fbef1325dd382d2180fc8d3c063f1e84c3ee40f3b3cd883823681968f9a0ff787f1b9ccb9c8fc70ec7264892ef901c25bd9bbde406e3cdbd8d5ea3973799fb79469f217dcfdc479baab4c95cfb15e6b834fbcc45fe1540dd02082c0aef09bf57b7a26e9dff793f52bf4ba1fff7fdd04634e3bfc0ff1ae6a938559a020460536c50bd2a92ab93f04ff8b1f1cd8d3d173eba10ac818e7f9f7df7ec1bfee7fd481e4ba2adb50dbe677d507fabc26eb7236d4fc3bec40ebbdd0efb9207e7ca12a5922f3372cda9a17e753dd4d32a922b92f0b7fb111a0e15329f65fe0ce0f6cc97d1425f93ef88d7ebf55bac1604ac01a49042db441bba4bdd088910e28823200288eba6228e00aa72bd2a4700dd7a771946c86a3eaf07101a094df51def7b657878f8288091f24d52c8c5aed5aeddbcc20f837b82ffe4383f0f7786c738ceb17057788cb7e6d1bdf7b9de653e673e1fec0c7eceeb1cf135f9ced897d80300be01f393e0de6f43e0eb52c8e525942c33a7dbff411794f4d21d007900a30026011000fe0330044c8981ca6b070000000049454e44ae426082</data>
+    </image>
+    <image name="image21263">
+        <data format="PNG" length="1057">89504e470d0a1a0a0000000d4948445200000020000000200806000000737a7af4000003e849444154789cd5974f685c5514c67fd3ded43312ca1d48f0cda290208a0db84831126506c652a1a1443a6816eaae6e4c090869ed22080afe0145a2822e5aa46eaa8b0e65a8a12074d160b2a88d58154c36c5a946a808250f51e6686e725ddc3793cc90b679ca28decde1e3be77eef7befb9d73ef83fff3b0c3ecb6c3722fb0e3efe6c8a45eb464f3eaf44d313c80238fa11bc72f187ec23115cfeb1769f29994eb67d4e979310ce58b1689841517438c8de7f47e1cef01c32973a61825c496e487bed723efbdf767beffd07b1ff9bd9f46becf475e0af25dda94e9f64ec9a8836c37acacaef06cff730c548151605a91f48aa62310393262c86020d795e3c2f239a40ccc406d5200767694003d64d46906131438b4e7493451a0ff2d854e2ba04a468c64604381c544014e48c8f7105d1d23208e8c3a5a14687a2028b033b2ecea1801bd8d071a0aa8a623d0b267b620e38a8e08e214d605d6145d17644dd175901deab86bb3022f5627a00cbca1005d8a4cd812b13ad6c5e0d4e10456155cc07a5de7b9d258b3d909edb0f4a961410c3db8404d1dc816b6ca1fb52c8edde0c2f2390eed99606006ea07e1e7fd7178befdfdcd187e557847e7f595160252e05d415ec88f581e997a149d032982ce291405e6148aa097401e83f757cf90ebca3150cd0705aa8458511813ea9f2859049c0242dd29a8105763702cc5bdfa2015d636e42fc9597b58bcf7defb3ffdb6e2abdf1ef38349276c74c43be1a463fe6e0b32d8e20175e46c5ed87f711ffb1e1f8405787b4838be0032045c85d7063fe0a5abc79141589aabb154fc2af48132a11acadc11672b8a18ee56c71321eb860217a371d9f697b4e08f23bfd747beefa4f53e89b7c3b620de9664aacd037256f28ce59fb6ad7bba8d58afe9d635768b11573556a3433acbb5661f10c3756e40fd80523fa52c96a17e2a2cd28ea9b0d101cbe1fddaa490ed11b249ac4d0a591b3036392b04e24b8a424d67b9d6ae40afc0378ae60521781714a51d47a396ec7dd2747d7d19b0107fa45b3edf867f13232fc7b33add4200c016e42086a792baf59bead82775dc2b86c37644c89d1074061647a17f5ac94e0ab5628c183ec7711e8351871143973a4c72541b8c5c8967e34a63cd5457325b9087152e47a392b9b5029cd4797d7ebb39d31dc7062f060f9b3c302600d48e842826dd47a523e0f0ea82e39ba76025e0fed32136e63b4300f562c403cd53703151207b24315a725fe81001f1eac216346e4203899deaa735b8dca5cb98ee3ec0561e0873ff8a07846d79a0a3265c116425fe524309261ec846a124130fdc4c9332f5af9914645ce019457ba55b72c02e94589dc6827c1d3b3dca65ea1d23d042e680dc238eddb1e88f7cc61fff24d77f36fe023778431f34b523040000000049454e44ae426082</data>
+    </image>
+    <image name="image28064">
+        <data format="PNG" length="621">89504e470d0a1a0a0000000d4948445200000020000000200806000000737a7af40000023449444154789ced94316814511086bf8b9b308ae246104e04d122c559258548d268636971a88d62a395011b0936a634a488a408c422108b14220411b5b4d0422e85422045524489d85868728b46df9fbb679ec56e2e17c98968d0663f58fef7ef7beccecece0ce4e4e4e4e4fc677635ad3b320dff3280c2c6c2621e0b4e5964ebf20a860591a957b0c882bcd62d322f54b7c8eaf2aa596435500dac065a03ab0bad192679ad596492e41a8a39490e7800ac441b01088e84eac8fe874b873877ec12938be35ced72dc591003a541066707a0c7a119e17a41cf12740696a6164856ab382ff0061ef0863c983724300c49400c12c973fba6379a035eb299017b1f6ae18fb852b918422886d29362e8c9b4952f8562285e8f6bc079804606cc6c0fed9bffa6f2b142dfc13e2617c7a9765549663f70bb07065e094e809b017ac5ccd30a3a2b8e3f02caa04c5b7937212ca69d88c3f8a662b0d89647e66e8510c26f7dc9dff8a34371b0d846b7142131cba56af10059a43baed3820b861b1524f06e38b98967a4ad9181c80adccf0e4f89f9323095a5ed5eeadd841a699c2f83bb9bf9b1cc8f09570637daac4a75e3e5374009753c6fb7b661379f8b97e37ddb366b445addd1b6bb5bf77fd62676633844f2425f93699d065e6f06b09715ebb6b42c940ea3b48508f280a7801760e06933334b56131956905430acd0981b886c7e90cd8ff439102cb2ef928438097c2a3405d84b3a19eb59fcadae3ae0fbaff57774c69df5a1e1a12fd9fdf516f9c9c9c9c9c9f9253f00b05aba8500d6e98b0000000049454e44ae426082</data>
+    </image>
+    <image name="image31910">
+        <data format="PNG" length="1247">89504e470d0a1a0a0000000d4948445200000020000000200806000000737a7af4000004a649444154789cad975f681c5514c67f69a7ed574861221536284b56ea43422b2610ff3116ab56101b75d13e687d69a3452c8a84b60f1a4430084a9a87823e44db079122d41aec1f94561b698656ad5430900a8a2de94323053390d83db663c78799d9ec98ddfc297b5f2e77b9f77cdff9ceb7e7de696091c3f524e001e01e8350f0377015b86870da7cbbbe98780d0bdd288f8d42bb0d3c810c4308030424eb29836f0483816f5fd78d803cf508fad3fd29683aaaacc7052d816fd17cb197cc0fce5d82f7ac0c6e71c64e0a96acc9acf306ebe74f6d2104d0bd80234005288de468ee71691d7669ee71298de470378bdc485a0e25e7c8d7858041733c1b4d0fb93c33dc41a158c086802214060c426000dc75aa5462795d08089ad3cc4a661cda708ce72f7433560486809e64638fc0a55c0ea1157521605863b9c626769ced664ba19bb6440106928d038694f1c4b2ba10109a8a67c08c0f3af7c175505981c4ff3d8093f1c0bf7521603015cf71ad7b7fde09cb287b8081a4ea03316a85076ed4858060aaec6e83bef67e80d80347c87a808c07eaa5808569500ba16fb41720f64017190fe0643c501f0215358d4bb0ae2f5e270a5ca8f440767f7d4a50d9e16046014b14287c58e181ecfe0daea7797bc1423cb0b6b2c3f5aeebe3f49593650fac7c25554010829cb2075e007e713dbd234fadb5e22fad09ec697963de79dbb01dc2693040b7394cdcf21bdd77be4edbd01e780a4a8306d780332100c11fd3287430c081d586ad17cecbe49d7c63de3965e3a155e25455c0f5d4293867d02bd49028816e87fece7d6c197962c603dbb31e70f7bba9729577c35241b7c1fbffc7aa7a1dbb9e460d5b1bdff7865cc1add0bcdf8d9b4fda848ac041a374a9e27018a35b00fc6e041732ef851b06f7996f676b2ae07abac3606d5af3c2488ee6ed2e93fb5d3832e3fed403da2c561634f36fd81d93d05b42778bdce1cc2db944f0e89c0ac86399d098c11a017a5c34bda1d999d7984b7b93dbb162044356f9727acc7c4ed454c07cae036f969bcfb0c101182b5ee6d3c9638c15555d89d413af653dc1d624b138dec94af0aa049271d0b03302cc60f23ba36fb4978ea60e769c7d18ba66fa40da11cb7d6130db17269e0ce2c4b0bf042fd5c09b3d5c4f6b5c4fd3aea7489ea29628171d1dff3c8aa2286a3d9c8ba22817b51ece45edc91c45b9a8f58b5cd412b951cb1e376a897291bb4951723e743d6dac8633e7a3d4f5f4a2611f09412314beca7168ea183b57ede2fcd0b9d91eb802a5e95881e027834b65f7ef0a7cebaf863167270c7cfb58e84b00a6e1f2b6090aabdad87669db2c0f504cc07bc07e4dc141e8402df079150090a7d58251c37242a81d3af6b6a361717ec3f9acfb81e0fb4ce6670c1e31df4a374d2021b15e701c5801a007c5e5775dda8e18ea82c94183ed22e80a20287f279c023605be4dcd157b115f46da2cf8ccb02542a8139a065c4a9f185c84891301e5ce894e183c6dbe5d9d2fee820924245e15ec9df9017080e97899647e147836f0ed9f85c4ac791b561be178f82379470e7886e1840e762de61067ee1c30786edab76b0b8db9280209896fc93bab84733fd01083f3a770b606bef585e3e1825e42374d2021719cbcf383032b0d1b114e31f0eddccdc4fa0f6796026de31931770000000049454e44ae426082</data>
+    </image>
+    <image name="image18064">
+        <data format="PNG" length="1699">89504e470d0a1a0a0000000d4948445200000020000000200806000000737a7af40000066a49444154789cad577f6c5bd515feda3ce88de6a8d75bc29e553a9c49657557608998da57b209178975cd86581088b86268ee90985127c0a9c4666fda1623ad329da8d4a2454da581ea4e724dfe48bd4c2ab22b12d585a476b74c4eaa64335d40899742e205e3beb66ebefdf1de23b59b406671fef9747def3d3fbe73ce7dc775a8559cdabd50effd268a973f4259bf5aab9aba5a2f8a075f7abef1f1578f965d0f7b940d3d5af9f6c90d80b28862be00e07aad7a572d32c5a35a847493d4222449aa2f7351a49886aa750058b31a3db533b078cfdebb835b36df7612b03f09f49f029a7f8a35e2d48ca378d7f34fe8d78a5fc2ec85412c966fd46a636551449d9ae3d0eea811b967c040af89bb7b48e71c293a7b4f42c8af7c96aada18b8dd261abffcf48b1b9f6d688c9e026ced40ff10201e02fafe3a0fdb623deacf67a0febe7d8b5edab4adf8b7c104ae15176ab2b5acd8d4f5a5122f77f49b910f1ae8cf18e8ebaf64c67930711e8dce4d5f9c034eb7b3a587450f49cf69d247d2376c180b8c927e929e9e043d240fcf96e825290fc6c770a7b3f58b7260bb465eef3023f4a54ce363269a4cb823099264c711a35be4fef8bf6153efbf59d5da9a1cb0d99bf00614f17d60cf5b0034a0eb020017109c04422dc0de1349d83fd889c77e17812803f63fa4202eb57f15babe0935779f024805409bff6992b46a602506bcc7ccfd3e920ba4d8da9101f080a1e95395ab32bc564ab9bed9e9bacbd5ecb85357d51f3ef7c67b78536946d7c931d81fdf82ae33f378c56d47f01f005a80aea1791cf3da111cb902fb8fead1faeb0cf4fc7812400e407955765555bd83493e1b3e101e2079393e90b84e9234ab3e71dac871bc3f4e92ec8d1ad83d50c9843f49aa495e06b01bab49bb94b2c1fb8cf7972467b2a35992a485e9ccf27876385de154efeb318649064ecf71770f89ad1d7100cd9f6b5c6bd35a63d1d8059264c9888053264e2c8f596b3d6a40da7426de6730d2b1bf97a2d1f9123e2fe5ee07dd0fa787d31ff126999e9e2649e67255385585e6efd9895c056389d30932427a9ff1be236d72e5c748dbae6d4b67b21fde6c9cd326e6aa98985d01a72bcf65cdaeb06ac6ff82ffef52cacdb7e6bc51ae8ff5c5d39591cf554466ade7664d5c2855e25ca9627fda64263b66789f489e25497a7fe24d0945a8150ef87ee6fbc567466eade74c5c30b154850b55e7a62b99889bdda16dd70ec29a17844dd493b4c85a8adccca515891559c932b68258fb1623d67dab5b8e4762f4edf3cf40c17d00006ee5e6f800af905caa6ecb1d8b012bc75664e6cb67f57fbc2f46928c458f1b1be6efd5dd7276d04843e057dd5455d50b006b5c9b5d5bc7c6c7ce278752eb767e6707322319b47ebb1563e3ef618bab1933efcfc0b1d181d4b90c768cb722782988901e421782b8a208e8b043579e430111007b80f23148ec85d043b02b3a5455a2ebc52ee3bed68ac88937b1e7e263701c75eccfe7f3af424ab9beb7a7f79f243fadd6f470b6c2f3ec98c146f8b7017281d40e91bc46b6f4185f39b73919b9a3e68cf8bab1761d205b46494fa7879c2263518329df3eff5569931e007575baae5fb5d5dbee1036fb77ef7ea819c93329ec78a01599910c1cf7384c26ec38f2e72398ccbd8fd73e7060c7cf1d383200383c40c31960633b30700e68fa1ed03004343d0244df02ec3f06c60f65a04f9ec1602a8aa0f80d42891046de4d9dbb3871f14f00f246210ad1c4298ec4078c6794498b09b333cd17aeb7cfc861ccacf6ea49c86f9ef39bc389274a96a648add34f4e90fefd01f207fc97504427005be55b20a5cbff42e0bc4593e58c5538e9d45906481e9e5a32e6bfc9686082ece6d227d937487a49ba5eceb1a593f4747a6e68f76b6f43c11300961f5485223670175f0b1f087f6254b751cdd607c69a7abbcddae81ead5a9bc6bbad79a08f6c5920e52effbc943204e0be5b225f461429659bd6e6fea36f1f27c307c237d8437a0e19e9e89d322337e90f0c93011349d29f5adaf7916c393847b1ab3b07e0ff9e0715005f57a57cd4f52d2d4c523f3cb1945b92f4f419d811adc248e539d179fcbf5084b69c9155fd7d12db7d9d2d4f854ee81fda319fff4b51d7db0bfafc2bf3d0f5055d2f7c0cfd4a492f17ca0202ba823a218ead83126c904da146a126bf5628eeb4154e3a9e42211fa9c90138b536514e6dd30b8e59e885ffa0ac7f0ca008e013003a80ab581ab3d69aecad03d00045d8d1d8fc0d14e72fa1981fc26ac7b165e436ac76865cf9fe2de3d8ff0073280021e49016650000000049454e44ae426082</data>
+    </image>
+</images>
+<connections>
+    <connection>
+        <sender>toolButtomInsert</sender>
+        <signal>clicked()</signal>
+        <receiver>tdbLineasComanda</receiver>
+        <slot>insertRecord()</slot>
+    </connection>
+    <connection>
+        <sender>toolButtonEdit</sender>
+        <signal>clicked()</signal>
+        <receiver>tdbLineasComanda</receiver>
+        <slot>editRecord()</slot>
+    </connection>
+    <connection>
+        <sender>toolButtonDelete</sender>
+        <signal>clicked()</signal>
+        <receiver>tdbLineasComanda</receiver>
+        <slot>deleteRecord()</slot>
+    </connection>
+    <connection>
+        <sender>toolButtonZoom</sender>
+        <signal>clicked()</signal>
+        <receiver>tdbLineasComanda</receiver>
+        <slot>browseRecord()</slot>
+    </connection>
+    <connection>
+        <sender>toolButtonInsertPago</sender>
+        <signal>clicked()</signal>
+        <receiver>tdbPagos</receiver>
+        <slot>insertRecord()</slot>
+    </connection>
+    <connection>
+        <sender>toolButtonEditPago</sender>
+        <signal>clicked()</signal>
+        <receiver>tdbPagos</receiver>
+        <slot>editRecord()</slot>
+    </connection>
+    <connection>
+        <sender>toolButtonDeletePago</sender>
+        <signal>clicked()</signal>
+        <receiver>tdbPagos</receiver>
+        <slot>deleteRecord()</slot>
+    </connection>
+    <connection>
+        <sender>toolButtonZoomPago</sender>
+        <signal>clicked()</signal>
+        <receiver>tdbPagos</receiver>
+        <slot>browseRecord()</slot>
+    </connection>
+    <connection>
+        <sender>toolButtonZoomRecibo</sender>
+        <signal>clicked()</signal>
+        <receiver>tdbRecibos</receiver>
+        <slot>browseRecord()</slot>
+    </connection>
+    <connection>
+        <sender>toolButtonInsertVale</sender>
+        <signal>clicked()</signal>
+        <receiver>tdbVales</receiver>
+        <slot>insertRecord()</slot>
+    </connection>
+    <connection>
+        <sender>toolButtonEditVale</sender>
+        <signal>clicked()</signal>
+        <receiver>tdbVales</receiver>
+        <slot>editRecord()</slot>
+    </connection>
+    <connection>
+        <sender>toolButtonDeleteVale</sender>
+        <signal>clicked()</signal>
+        <receiver>tdbVales</receiver>
+        <slot>deleteRecord()</slot>
+    </connection>
+    <connection>
+        <sender>toolButtonZoomVale</sender>
+        <signal>clicked()</signal>
+        <receiver>tdbVales</receiver>
+        <slot>browseRecord()</slot>
+    </connection>
+</connections>
+<tabstops>
+    <tabstop>txtCanArticulo</tabstop>
+    <tabstop>fdbCodBarras</tabstop>
+    <tabstop>fdbReferencia</tabstop>
+    <tabstop>txtDesArticulo</tabstop>
+    <tabstop>txtPvpArticulo</tabstop>
+    <tabstop>tbnInsertarLinea</tabstop>
+    <tabstop>fdbCodTpvPuntoventa</tabstop>
+    <tabstop>fdbEstado</tabstop>
+    <tabstop>fdbAgente</tabstop>
+    <tabstop>tdbLineasComanda</tabstop>
+    <tabstop>fdbFecha</tabstop>
+    <tabstop>fdbCodigo</tabstop>
+    <tabstop>fdbTarifa</tabstop>
+    <tabstop>fdbTipoPago</tabstop>
+    <tabstop>fdbCodPago</tabstop>
+    <tabstop>pbnPagar</tabstop>
+    <tabstop>fdbNeto</tabstop>
+    <tabstop>fdbTotalIva</tabstop>
+    <tabstop>fdbTotalComanda</tabstop>
+    <tabstop>fdbPagado</tabstop>
+    <tabstop>fdbPendiente</tabstop>
+    <tabstop>tbwComanda</tabstop>
+    <tabstop>tdbPagos</tabstop>
+    <tabstop>tdbRecibos</tabstop>
+    <tabstop>tdbVales</tabstop>
+    <tabstop>fdbCodFactura</tabstop>
+    <tabstop>fdbCodCliente</tabstop>
+    <tabstop>fdbNombreCliente</tabstop>
+    <tabstop>fdbCifNif</tabstop>
+    <tabstop>fdbCodDir</tabstop>
+    <tabstop>fdbDireccion</tabstop>
+    <tabstop>fdbCiudad</tabstop>
+    <tabstop>fdbProvincia</tabstop>
+    <tabstop>fdbCodPostal</tabstop>
+    <tabstop>fdbCodPais</tabstop>
+    <tabstop>fdbBandera</tabstop>
+</tabstops>
+<layoutdefaults spacing="3" margin="3"/>
+<includehints>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>fltabledb.h</includehint>
+    <includehint>fltabledb.h</includehint>
+    <includehint>fltabledb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>flfielddb.h</includehint>
+    <includehint>fltabledb.h</includehint>
+</includehints>
+</UI>

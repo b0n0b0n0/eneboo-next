@@ -1,0 +1,99 @@
+openapi: 3.0.3
+info:
+  title: Eneboo Mobile API
+  version: 0.1.0
+  description: >-
+    API mínima para la aplicación móvil. El servidor debe ejecutar las reglas
+    de negocio Eneboo en el servidor y nunca exponer acceso SQL directo al móvil.
+servers:
+  - url: https://eneboo.example.invalid/api/v1
+security:
+  - bearerAuth: []
+paths:
+  /customers:
+    get:
+      operationId: searchCustomers
+      parameters:
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 100
+      responses:
+        '200':
+          description: Clientes encontrados
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Customer'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /customers/{codcliente}:
+    put:
+      operationId: updateCustomer
+      parameters:
+        - name: codcliente
+          in: path
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 6
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Customer'
+      responses:
+        '204':
+          description: Cliente actualizado
+        '400':
+          description: Datos no válidos
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: Cliente no encontrado
+        '503':
+          $ref: '#/components/responses/Unavailable'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  responses:
+    Unauthorized:
+      description: Token ausente o inválido
+    Unavailable:
+      description: Servicio Eneboo no disponible
+  schemas:
+    Customer:
+      type: object
+      required: [codcliente, nombre, cifnif, codserie]
+      properties:
+        codcliente:
+          type: string
+          maxLength: 6
+        nombre:
+          type: string
+        cifnif:
+          type: string
+        nombreComercial:
+          type: string
+          nullable: true
+        telefono1:
+          type: string
+          nullable: true
+        email:
+          type: string
+          nullable: true
+        codserie:
+          type: string
+        debaja:
+          type: boolean
