@@ -2,7 +2,7 @@
 
 ## Estado inicial
 
-El núcleo de Eneboo está en este repositorio. Los módulos funcionales se encuentran en el equipo `192.168.0.210`, bajo `/Users/b0n0/Docker`, y no se copiarán ni modificarán automáticamente desde aquí.
+El núcleo de Eneboo está en este repositorio. Los módulos funcionales se encuentran en un equipo de desarrollo interno y no se copiarán ni modificarán automáticamente desde aquí.
 
 Módulos localizados:
 
