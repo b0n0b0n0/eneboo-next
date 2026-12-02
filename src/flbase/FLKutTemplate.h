@@ -708,7 +708,7 @@ public:
   FLKutTemplate() :
     pageSize(0), orientation(0),
     topMargin(0), bottomMargin(0), leftMargin(0), rightMargin(0),
-    customWidthMM(0), customHeightMM(0), singleCopy(false)
+    customWidthMM(0), customHeightMM(0), singleCopy(true)
   {
     detailHeaders.setAutoDelete(true);
     details.setAutoDelete(true);
@@ -721,12 +721,11 @@ public:
   int orientation;      // QPrinter::Orientation
   int topMargin, bottomMargin, leftMargin, rightMargin;
   int customWidthMM, customHeightMM;
-  /** SinCopia='1' on the root element: skip the automatic second,
-      "COPIA"-watermarked pass renderReportToPdf() otherwise always adds
-      (see FLKutRenderer::renderToPdf's withCopy). Meant for small labels,
-      where a second physical sticker just to say "COPIA" wastes stock -
-      every other report keeps today's default (both copies) unless it
-      opts out the same way. */
+  /** Only the sales documents (albaranes and facturas de cliente) print a
+      second, "COPIA"-watermarked pass; see FLKutRenderer::renderToPdf's
+      withCopy. A template gets that pass only if its root element says
+      Copia='1'. Every other report is single-copy, so this stays true
+      unless Copia='1' is set. */
   bool singleCopy;
 
   FLKutSection reportHeader;

@@ -664,8 +664,7 @@ bool FLKutTemplate::parse(const QDomDocument &doc)
     customWidthMM = root.attribute("CustomWidthMM").toInt();
   if (root.hasAttribute("CustomHeightMM"))
     customHeightMM = root.attribute("CustomHeightMM").toInt();
-  if (root.hasAttribute("SinCopia"))
-    singleCopy = root.attribute("SinCopia").toInt() != 0;
+  singleCopy = !(root.hasAttribute("Copia") && root.attribute("Copia").toInt() != 0);
 
   int pw, ph;
   pagePixelSize(pw, ph);

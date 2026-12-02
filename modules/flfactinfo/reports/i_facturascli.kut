@@ -1,5 +1,5 @@
 <!DOCTYPE KugarTemplate SYSTEM "kugartemplate.dtd">
-<KugarTemplate BottomMargin='50' LeftMargin='30' PageOrientation='0' PageSize='0' RightMargin='30' TopMargin='50'>
+<KugarTemplate Copia="1" BottomMargin='50' LeftMargin='30' PageOrientation='0' PageSize='0' RightMargin='30' TopMargin='50'>
 	<Detail Height='0' Level='0'></Detail>
 	<PageHeader Height='0' PrintFrequency='1'>
 		<!--Membrete general B.P. Sevilla: franja lateral a sangre, repetida

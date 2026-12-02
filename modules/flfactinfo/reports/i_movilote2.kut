@@ -1,5 +1,5 @@
 <!DOCTYPE KugarTemplate SYSTEM "kugartemplate.dtd">
-<KugarTemplate BottomMargin='4' CustomHeightMM='60' CustomWidthMM='57' LeftMargin='4' PageOrientation='0' PageSize='-1' RightMargin='4' SinCopia='1' TopMargin='4'>
+<KugarTemplate BottomMargin='4' CustomHeightMM='60' CustomWidthMM='57' LeftMargin='4' PageOrientation='0' PageSize='-1' RightMargin='4' TopMargin='4'>
 	<DetailHeader Height='52' Level='0'>
 		<!--EMPRESA-->
 		<CalculatedField BackgroundColor='255,255,255' BorderColor='0,0,0' BorderStyle='0' BorderWidth='1' CalculationType='6' CommaSeparator='44' Currency='32' DataType='5' DateFormat='11' Field='empresa.logo' FontFamily='Arial' FontItalic='0' FontSize='5' FontWeight='50' ForegroundColor='0,0,0' FunctionName='flfactinfo.pub_logo' HAlignment='0' Height='34' NegValueColor='0,0,0' Precision='2' Text='[empresa.logo]' VAlignment='1' Width='50' WordWrap='0' X='1' Y='1'></CalculatedField>
