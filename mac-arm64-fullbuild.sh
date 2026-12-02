@@ -21,6 +21,9 @@ set -euo pipefail
 cd "$(dirname "$0")"
 ROOT="$PWD"
 QTDIR="$ROOT/src/qt"
+# Exported for the whole script: qmake.conf's install_name reads $$(QTDIR),
+# and Qt's Makefiles are generated in later steps too, not only in configure.
+export QTDIR
 
 FORCE=0
 for arg in "$@"; do
@@ -86,7 +89,10 @@ say "2/6  Bootstrapping qmake + the bundled Qt 3.3.8 (X11)"
 if [ "$FORCE" = "1" ] && [ -x "$QTDIR/bin/qmake" ]; then
   echo "--> --force: removing previous Qt/qmake build"
   find "$QTDIR/bin" -mindepth 1 -maxdepth 1 -not -name syncqt -exec rm -rf {} +
-  rm -rf "$QTDIR/lib" "$QTDIR/include" "$QTDIR/plugins" "$QTDIR/.qmake.cache"
+  # Remove only build outputs (git-ignored files). Tracked files in these
+  # folders (fonts, READMEs, plugin sources) are part of the repo.
+  (cd "$ROOT" && git clean -fdXq -- src/qt/lib src/qt/include src/qt/plugins)
+  rm -f "$QTDIR/.qmake.cache"
 fi
 
 if [ -x "$QTDIR/bin/qmake" ] && [ -f "$QTDIR/lib/libqt-mt.dylib.3.3.8" ]; then
