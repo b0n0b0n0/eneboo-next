@@ -640,8 +640,12 @@ bool FLKutRenderer::renderToPdf(const QString &pdfFilePath, int initRow, int ini
        << QString::fromLatin1("-dSAFER")
        << QString::fromLatin1("-sDEVICE=pdfwrite")
        << QString::fromLatin1("-dCompatibilityLevel=1.4")
-       << QString::fromLatin1("-dFIXEDMEDIA")
-       << QString::fromLatin1("-dAutoRotatePages=/None")
+       // No -dFIXEDMEDIA and no -dAutoRotatePages=/None: Qt's PostScript for
+       // Landscape carries %%Orientation: Landscape over a Portrait-shaped
+       // BoundingBox (see qpsprinter.cpp emitHeader). Letting gs honour that
+       // DSC writes /Rotate 90 into the PDF page, so the report is shown
+       // landscape and upright. With FIXEDMEDIA and AutoRotate None the page
+       // stayed vertical and the report's content ran sideways across it.
        // Images embedded in the PostScript (the sidebar letterhead, the
        // logo/product photo, and every Androgyne-rendered text label,
        // which we hand to Qt as a rasterized pixmap) would otherwise get
