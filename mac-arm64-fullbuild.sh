@@ -100,8 +100,13 @@ else
       -thread -stl -no-pch -no-exceptions -release -shared
   )
 
-  echo "--> Generating include/ symlink tree (syncqt)"
-  (cd "$QTDIR" && bin/syncqt)
+  # No separate syncqt step here: configure's own run above already
+  # invoked bin/syncqt (with the -inc argument it requires) to populate
+  # include/ -- calling it again with no arguments just hits its
+  # "Usage: syncqt -inc <includedir>" and aborts the build.
+
+  # configure's own make may drop bin/qmake; recreate the link it expects.
+  [ -e "$QTDIR/bin/qmake" ] || ln -sf ../qmake/qmake "$QTDIR/bin/qmake"
 
   echo "--> Building libqt-mt + moc/uic (this is the slow part, 15-30+ minutes)"
   (cd "$QTDIR/src" && "$QTDIR/bin/qmake" -o Makefile qt.pro && make)
@@ -110,6 +115,77 @@ fi
 if [ ! -f "$QTDIR/lib/libqt-mt.dylib.3.3.8" ]; then
   echo "error: Qt build did not produce $QTDIR/lib/libqt-mt.dylib.3.3.8 -- check the log above." >&2
   exit 1
+fi
+
+if [ ! -x "$QTDIR/bin/uic" ]; then
+  # Unlike moc, uic links against libqt-mt itself, so it can't be part
+  # of qt.pro's own build (that library doesn't exist yet while it's
+  # building) - it needs its own explicit build, once libqt-mt is done.
+  echo "--> Building uic (tools/designer/uic)"
+  (
+    export QTDIR
+    export PATH="$QTDIR/bin:$PATH"
+    cd "$QTDIR/tools/designer/uic"
+    qmake -o Makefile uic.pro && make
+  )
+fi
+if [ ! -x "$QTDIR/bin/uic" ]; then
+  echo "error: build did not produce $QTDIR/bin/uic -- check the log above." >&2
+  exit 1
+fi
+
+if [ ! -f "$QTDIR/lib/libqui.a" ]; then
+  # Same story as uic, same directory's other target: libqui (the
+  # designer's "uilib", runtime .ui loader) is what flbase links
+  # against (-lqui) - also never built by qt.pro itself.
+  echo "--> Building libqui (tools/designer/uilib)"
+  (
+    export QTDIR
+    export PATH="$QTDIR/bin:$PATH"
+    cd "$QTDIR/tools/designer/uilib"
+    qmake -o Makefile uilib.pro && make
+  )
+fi
+if [ ! -f "$QTDIR/lib/libqui.a" ]; then
+  echo "error: build did not produce $QTDIR/lib/libqui.a -- check the log above." >&2
+  exit 1
+fi
+
+if ! ls "$QTDIR/lib/libqsa.dylib."* >/dev/null 2>&1; then
+  # QSA (Qt Script for Applications, "quickinterpreter" and friends) --
+  # flbase.pro's -lqsa. Same story again: it's its own tree outside
+  # src/qt, never touched by qt.pro.
+  echo "--> Building libqsa (src/qsa)"
+  (
+    export QTDIR
+    export PATH="$QTDIR/bin:$PATH"
+    cd "$ROOT/src/qsa/src"
+    qmake -o Makefile src.pro && make
+  )
+fi
+if ! ls "$QTDIR/lib/libqsa.dylib."* >/dev/null 2>&1; then
+  echo "error: build did not produce $QTDIR/lib/libqsa.dylib.* -- check the log above." >&2
+  exit 1
+fi
+
+# flbase/fllite etc. reach QSA's headers (<qsinterpreter.h> and friends)
+# through plain "-I$(QTDIR)/include", not a dedicated INCLUDEPATH of
+# their own: the .pro files' own attempt to add one is gated on the
+# "mac" CONFIG scope, which (like everywhere else in this darwin_x11
+# build) never applies. These are the same symlinks by the same names.
+if [ ! -e "$QTDIR/include/qsinterpreter.h" ]; then
+  echo "--> Symlinking QSA headers into $QTDIR/include"
+  for pair in \
+    "qsaglobal.h:qsa/qsaglobal.h" "qsargument.h:qsa/qsargument.h" \
+    "qsconfig.h:qsa/qsconfig.h" "qseditor.h:qsa/qseditor.h" \
+    "qsinputdialogfactory.h:qsa/qsinputdialogfactory.h" \
+    "qsinterpreter.h:qsa/qsinterpreter.h" "qsobjectfactory.h:qsa/qsobjectfactory.h" \
+    "qsproject.h:qsa/qsproject.h" "qsscript.h:qsa/qsscript.h" \
+    "qsutilfactory.h:qsa/qsutilfactory.h" "qsworkbench.h:ide/qsworkbench.h" \
+    "qswrapperfactory.h:qsa/qswrapperfactory.h"
+  do
+    ln -sf "../../qsa/src/${pair#*:}" "$QTDIR/include/${pair%%:*}"
+  done
 fi
 echo "    Qt build: OK"
 
@@ -218,6 +294,10 @@ fi
 
 # ---------------------------------------------------------------------------
 say "4/6  Building Eneboo (flbase, flmail, advance, plugins, ...)"
+# src/libmysql must be a symlink to libmysql_macosx (the build can replace it with an empty dir).
+if [ ! -f "$ROOT/src/libmysql/libmysql.pro" ]; then
+  rm -rf "$ROOT/src/libmysql" && ln -s libmysql_macosx "$ROOT/src/libmysql"
+fi
 # ---------------------------------------------------------------------------
 export QTDIR
 export PATH="$QTDIR/bin:$PATH"
